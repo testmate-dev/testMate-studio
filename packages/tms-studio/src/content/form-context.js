@@ -72,6 +72,37 @@ export function getFieldType(element) {
   return tagName
 }
 
+/**
+ * A click on a <label> (or on text inside one) acts on the label's field,
+ * e.g. clicking "Afternoon" next to a radio button selects the radio.
+ *
+ * @param element the element a line acted on
+ * @returns {Element} the label's field, or the element itself
+ */
+export function resolveField(element) {
+  if (!element || typeof element.closest !== 'function') return element
+  const label = element.closest('label')
+  if (label && label.control && label.control !== element) return label.control
+  return element
+}
+
+/**
+ * @param element the element a line acted on
+ * @returns {Element|null} the button the element is (or is inside), if any
+ */
+export function getButton(element) {
+  if (!element || typeof element.closest !== 'function') return null
+  return element.closest(BUTTON_SELECTOR)
+}
+
+const submitsForm = button => {
+  if (!button || !button.form) return false
+  const tagName = button.tagName.toLowerCase()
+  const type = (button.getAttribute('type') || '').toLowerCase()
+  if (tagName === 'button') return type === '' || type === 'submit'
+  return tagName === 'input' && (type === 'submit' || type === 'image')
+}
+
 const isFillable = element => {
   const fieldType = getFieldType(element)
   if (['select', 'textarea', 'contenteditable'].includes(fieldType)) return true
@@ -129,17 +160,23 @@ const getGroupLabel = container => {
 /**
  * Builds the context recorded alongside a line.
  *
- * @param element the element the line acted on
+ * @param target the element the line acted on; a label stands for its field
  * @param buildLocator function returning a locator string for an element
  * @returns {Object} context with only the fields that have values
  */
-export function getFieldContext(element, buildLocator) {
+export function getFieldContext(target, buildLocator) {
+  const element = resolveField(target)
+  const button = getButton(element)
   const context = {
     fieldName: element.getAttribute('name') || element.id || '',
     fieldType: getFieldType(element),
     autocomplete: (element.getAttribute('autocomplete') || '').trim().toLowerCase(),
     label: getFieldLabel(element),
     isFillable: isFillable(element),
+    // Only clicking a button (or pressing Enter) commits a form; clicks on
+    // hint text or links in the middle of a form don't
+    isButton: Boolean(button),
+    submitsForm: submitsForm(button),
   }
   if (context.fieldType === 'number') {
     context.step = element.getAttribute('step') || ''
@@ -223,6 +260,19 @@ export class FormCommitWatcher {
     if (size >= MAX_TRACKED_FIELDS) return
     if (!this.fields.has(context.groupKey)) this.fields.set(context.groupKey, new Set())
     this.fields.get(context.groupKey).add(element)
+  }
+
+  /**
+   * After a click was recorded: a button that doesn't submit a real form
+   * (e.g. a "Send" button in a <div> form handled by script) still commits
+   * the fields filled in its group.
+   *
+   * @param context the clicked element's field context
+   */
+  buttonClicked(context) {
+    if (!context || !context.isButton || context.submitsForm || !context.groupKey) return
+    if (!this.fields.has(context.groupKey)) return
+    this.report({ trigger: 'click', groupKey: context.groupKey })
   }
 
   onSubmit(event) {

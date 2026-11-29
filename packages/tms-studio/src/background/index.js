@@ -529,7 +529,9 @@ function sanitizeContext(context) {
   CONTEXT_STRING_FIELDS.forEach(field => {
     if (typeof context[field] === 'string' && context[field]) sanitized[field] = context[field]
   })
-  if (typeof context.isFillable === 'boolean') sanitized.isFillable = context.isFillable
+  ;['isFillable', 'isButton', 'submitsForm'].forEach(field => {
+    if (typeof context[field] === 'boolean') sanitized[field] = context[field]
+  })
   return Object.keys(sanitized).length ? sanitized : undefined
 }
 
@@ -662,8 +664,24 @@ browser.runtime.onMessage.addListener((message, sender) => {
   )
 })
 
+// The frame the latest field was filled in. A form inside a frame (e.g. an
+// HTML preview) navigates only that frame when submitted. Other frames, such
+// as ads, are ignored.
+let lastFillFrame = null
+browser.runtime.onMessage.addListener((message, sender) => {
+  if (!message || typeof message.command !== 'string' || !sender || !sender.tab) return
+  if (message.context && message.context.isFillable === true) {
+    lastFillFrame = { tabId: sender.tab.id, frameId: sender.frameId }
+  }
+})
+
 const onNavigation = details => {
-  if (details.frameId !== 0 || details.transitionType === 'reload') return
+  if (details.transitionType === 'reload') return
+  const isFillFrame =
+    lastFillFrame &&
+    lastFillFrame.tabId === details.tabId &&
+    lastFillFrame.frameId === details.frameId
+  if (details.frameId !== 0 && !isFillFrame) return
   onFormCommit(details.tabId, 'navigation')
 }
 if (browser.webNavigation) {

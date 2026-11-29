@@ -37,6 +37,8 @@ export const COMMIT_TRIGGER_WEIGHTS = {
   submit: 3,
   removed: 2,
   navigation: 2,
+  // A button that isn't a form submit: weaker, as it may not finish the form
+  click: 2,
 }
 const STRONG_GROUP_KINDS = ['form', 'fieldset', 'dialog']
 export const FORM_SCORE_THRESHOLD = 5
@@ -51,15 +53,24 @@ const isFillLine = item =>
 
 /**
  * @param item a recording item
- * @returns {boolean} whether the line commits a form: a click on something
- * other than a field, or Enter
+ * @returns {boolean} whether the line commits a form: a click on a button,
+ * or Enter. Clicks on labels, hint text or links don't. Lines recorded
+ * before buttons were flagged fall back to "a click on anything but a field".
  */
 export function isCommitLine(item) {
   if (!item || isFunctionItem(item)) return false
   if (item.command === 'sendKeys') {
     return typeof item.value === 'string' && item.value.includes('KEY_ENTER')
   }
-  return CLICK_COMMANDS.includes(item.command) && contextOf(item).isFillable !== true
+  if (!CLICK_COMMANDS.includes(item.command)) return false
+  const context = contextOf(item)
+  if (typeof context.isButton === 'boolean') return context.isButton
+  return context.isFillable !== true
+}
+
+const lastFillIndex = lines => {
+  for (let i = lines.length - 1; i >= 0; i--) if (isFillLine(lines[i])) return i
+  return -1
 }
 
 const autocompleteTokens = context =>
@@ -101,12 +112,15 @@ export function detectFormRun(items, { groupKey } = {}) {
     }
   }
   if (end < 0) return null
+  // Walk back to the previous commit. Commit lines after the run's last
+  // filled field (the button click, then e.g. a mouseOver on it) belong to
+  // this run; a commit before a filled field ends an earlier one.
   let start = end
-  while (
-    start - 1 >= floor &&
-    contextOf(items[start - 1]).groupKey === key &&
-    !isCommitLine(items[start - 1])
-  ) {
+  let seenFill = isFillLine(items[end])
+  while (start - 1 >= floor && contextOf(items[start - 1]).groupKey === key) {
+    const previous = items[start - 1]
+    if (seenFill && isCommitLine(previous)) break
+    if (isFillLine(previous)) seenFill = true
     start--
   }
 
@@ -129,7 +143,8 @@ export function detectFormRun(items, { groupKey } = {}) {
     }),
     autocompleteCount: fillLines.filter(line => autocompleteTokens(contextOf(line)).length > 0)
       .length,
-    endsWithCommit: isCommitLine(items[end]),
+    // A line after the commit (e.g. a mouseOver on the button) still counts
+    endsWithCommit: lines.slice(lastFillIndex(lines) + 1).some(isCommitLine),
   }
 }
 
@@ -139,7 +154,8 @@ export function detectFormRun(items, { groupKey } = {}) {
  * meaning (autocomplete), a commit line, and the number of fields.
  *
  * @param run a run from detectFormRun
- * @param trigger what closed the run: 'submit', 'removed' or 'navigation'
+ * @param trigger what closed the run: 'submit', 'removed', 'navigation' or
+ * 'click'
  * @returns {number}
  */
 export function scoreFormRun(run, trigger) {

@@ -75,10 +75,48 @@ describe('form detection', () => {
     expect(scoreFormRun({ ...weak, fillCount: 3 }, 'navigation')).toBe(FORM_SCORE_THRESHOLD)
   })
 
-  it('treats clicks on non-fields and Enter as commits', () => {
+  it('treats button clicks and Enter as commits', () => {
+    const button = { ...submit, context: { ...submit.context, isButton: true } }
+    expect(isCommitLine(button)).toBe(true)
+    expect(isCommitLine(field('click', 'id=user', '', { isButton: false }))).toBe(false)
+    expect(isCommitLine({ command: 'sendKeys', value: '${KEY_ENTER}' })).toBe(true)
+  })
+
+  it('does not treat clicks on labels, hint text or links as commits', () => {
+    const hint = { command: 'click', target: [['css=.hint']], value: '', context: { isFillable: false, isButton: false, groupKey: 'id=login' } }
+    expect(isCommitLine(hint)).toBe(false)
+  })
+
+  it('falls back to "any click on a non-field" for lines without the button flag', () => {
     expect(isCommitLine(submit)).toBe(true)
     expect(isCommitLine(field('click', 'id=user', ''))).toBe(false)
-    expect(isCommitLine({ command: 'sendKeys', value: '${KEY_ENTER}' })).toBe(true)
+  })
+
+  it('keeps a form together across a click on a label or hint text', () => {
+    const radioLabel = { command: 'click', target: [['css=.text-sm:nth-child(2)']], value: '', context: { isFillable: false, isButton: false, groupKey: 'id=login', groupKind: 'form' } }
+    const button = { ...submit, context: { ...submit.context, isButton: true } }
+    const items = [
+      field('type', 'id=first', 'Jane'),
+      field('type', 'id=last', 'Cooper'),
+      radioLabel,
+      field('type', 'id=notes', 'hi'),
+      button,
+    ]
+    expect(detectFormRun(items)).toMatchObject({ start: 0, end: 4, fillCount: 3, endsWithCommit: true })
+  })
+
+  it('counts a commit followed by a mouseOver on the button', () => {
+    const button = { ...submit, context: { ...submit.context, isButton: true } }
+    const hover = { ...button, command: 'mouseOver' }
+    const items = [field('type', 'id=a', '1'), field('type', 'id=b', '2'), button, hover]
+    expect(detectFormRun(items)).toMatchObject({ end: 3, endsWithCommit: true })
+  })
+
+  it('lets a button click commit a 3-field form without a <form>', () => {
+    const run = { groupKind: 'container', hasPassword: false, autocompleteCount: 0, endsWithCommit: true, fillCount: 3 }
+    expect(scoreFormRun(run, 'click')).toBe(FORM_SCORE_THRESHOLD)
+    expect(scoreFormRun({ ...run, fillCount: 2 }, 'click')).toBeLessThan(FORM_SCORE_THRESHOLD)
+    expect(scoreFormRun(run, 'click')).toBeLessThan(scoreFormRun(run, 'submit'))
   })
 
   it('names well-known flows, else from the form label', () => {

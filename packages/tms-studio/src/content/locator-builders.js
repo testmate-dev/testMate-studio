@@ -478,7 +478,8 @@ LocatorBuilders.add('xpath:position', function xpathPosition(
     }
     path = currentPath + path
     let locator = '/' + path
-    if (e == this.findElement(locator)) {
+    // findElement needs the strategy prefix; without it this never matched
+    if (e == this.findElement('xpath=' + locator)) {
       return 'xpath=' + locator
     }
     current = current.parentNode
