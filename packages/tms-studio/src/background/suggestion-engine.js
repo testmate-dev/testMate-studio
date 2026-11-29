@@ -75,7 +75,7 @@ export default class SuggestionEngine {
    * After a form was submitted, the page navigated, or the filled fields
    * disappeared.
    *
-   * @param trigger 'submit', 'removed' or 'navigation'
+   * @param trigger 'submit', 'removed', 'navigation' or 'click'
    * @param groupKey the committed form's group, if known
    * @returns {boolean} whether the suggestion changed
    */

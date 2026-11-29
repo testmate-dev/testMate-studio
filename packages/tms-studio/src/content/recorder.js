@@ -19,7 +19,17 @@ import browser from 'webextension-polyfill'
 import {handlers, observers} from './record-handlers'
 import {attach, detach} from './prompt-injector'
 import LocatorBuilders from './locator-builders'
-import {FormCommitWatcher, getFieldContext} from './form-context'
+import {FormCommitWatcher, getFieldContext, resolveField} from './form-context'
+
+const BUTTON_CLICK_COMMANDS = ['click', 'clickAt']
+const GROUP_LOCATOR_ORDER = [
+	'id',
+	'name',
+	'css:data-attr',
+	'xpath:attributes',
+	'xpath:idRelative',
+	'xpath:position',
+]
 
 /**
  * @param {Window} window
@@ -90,14 +100,20 @@ export default class Recorder {
 
 	/* record */
 	record(command, target, value, insertBeforeLastCommand, actualFrameLocation) {
+		const context = this.getContext(target)
 		return browser.runtime
 			.sendMessage({
 				command: command,
 				target: target,
 				value: value,
-				context: this.getContext(target),
+				context: context,
 				insertBeforeLastCommand: insertBeforeLastCommand,
 				frameLocation: actualFrameLocation !== undefined ? actualFrameLocation : this.frameLocation,
+			})
+			.then(response => {
+				// After the line is sent, so the background sees it before the commit
+				if (BUTTON_CLICK_COMMANDS.includes(command)) this.formCommitWatcher.buttonClicked(context)
+				return response
 			})
 			.catch(() => {
 				this.detach()
@@ -120,7 +136,7 @@ export default class Recorder {
 			const element = this.locatorBuilders.findElement(target[0][0])
 			if (!element || element.nodeType !== 1) return undefined
 			const context = getFieldContext(element, this.buildGroupLocator)
-			this.formCommitWatcher.track(element, context)
+			this.formCommitWatcher.track(resolveField(element), context)
 			return context
 		} catch (e) {
 			return undefined
@@ -132,8 +148,15 @@ export default class Recorder {
 	 * @returns {string} its locator, or '' if none could be built
 	 */
 	buildGroupLocator(container) {
-		const locator = this.locatorBuilders.build(container)
-		return locator === 'LOCATOR_DETECTION_FAILED' ? '' : locator
+		// Prefer locators that describe the container itself over css:finder,
+		// which on utility-class pages (Tailwind) gives keys like css=.gap-8
+		// that change as the page changes
+		const locators = this.locatorBuilders.buildAll(container)
+		for (const strategy of GROUP_LOCATOR_ORDER) {
+			const found = locators.find(([, name]) => name === strategy)
+			if (found) return found[0]
+		}
+		return locators.length ? locators[0][0] : ''
 	}
 
 	setWindowHandle(event) {
