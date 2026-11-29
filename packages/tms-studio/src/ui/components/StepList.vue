@@ -63,12 +63,25 @@
                 @blur="onRenameBlur"
               />
             </template>
-            <span
-              v-else
-              class="function-signature"
-              title="Double-click to rename"
-              @dblclick="startRename(item)"
-              >{{ index + 1 }}. {{ callSignature(item) }}</span
+            <span v-else-if="!definitionOf(item)" class="function-signature"
+              >{{ index + 1 }}. Missing function</span
+            >
+            <span v-else class="function-signature"
+              ><span
+                class="function-name"
+                title="Double-click to rename"
+                @dblclick="startRename(item)"
+                >{{ index + 1 }}. {{ definitionOf(item).name }}</span
+              >(<template v-for="(text, parameterIndex) in callParameters(item)" :key="parameterIndex"
+                ><template v-if="parameterIndex > 0">, </template
+                ><span
+                  class="function-argument"
+                  :class="{ missing: !hasValue(item, parameterIndex) }"
+                  title="Click to enter a value"
+                  @click="$emit('edit-arguments', item._uiId, parameterIndex)"
+                  >{{ text }}</span
+                ></template
+              >)</span
             >
             <span class="function-count"
               >{{ lineCount(item) }} line{{ lineCount(item) === 1 ? '' : 's' }}</span
@@ -115,6 +128,16 @@
         </template>
       </div>
 
+      <CallArguments
+        v-if="isFunctionItem(item) && isEditingArguments(item)"
+        :key="argumentEditor.token"
+        :fn="definitionOf(item)"
+        :values="item.arguments || {}"
+        :focus-index="argumentEditor.focusIndex"
+        @save="$emit('save-arguments', item._uiId, $event)"
+        @cancel="$emit('cancel-arguments')"
+      />
+
       <template v-if="isFunctionItem(item) && !item.collapsed">
         <div
           v-for="row in callRows(item, `${index + 1}`)"
@@ -155,16 +178,31 @@
         </div>
       </div>
     </div>
+    <InsertMenu
+      v-if="steps.length > 0"
+      :functions="functions"
+      :icons="icons"
+      @insert-function="onInsertFunction"
+    />
   </div>
 </template>
 
 <script>
 import { computed, nextTick, ref } from 'vue'
-import { formatSignature, isFunctionItem, isValidIdentifier } from '../utils/function-utils'
+import {
+  bindArguments,
+  formatSignature,
+  isFunctionItem,
+  isValidIdentifier,
+  signatureParameters,
+} from '../utils/function-utils'
+import CallArguments from './CallArguments.vue'
+import InsertMenu from './InsertMenu.vue'
 
 const MAX_NESTING = 20
 
 export default {
+  components: { CallArguments, InsertMenu },
   emits: [
     'toggle-select',
     'delete-step',
@@ -175,6 +213,10 @@ export default {
     'rename-function',
     'accept-suggestion',
     'dismiss-suggestion',
+    'insert-function',
+    'edit-arguments',
+    'save-arguments',
+    'cancel-arguments',
   ],
   props: {
     steps: { type: Array, required: true },
@@ -188,6 +230,8 @@ export default {
     functions: { type: Array, default: () => [] },
     // the current "make this a function" suggestion, if any
     suggestion: { type: Object, default: null },
+    // the call whose values are being entered: { callId, focusIndex, token }
+    argumentEditor: { type: Object, default: null },
   },
   setup(props, { emit }) {
     const functionsById = computed(() => new Map(props.functions.map(fn => [fn.id, fn])))
@@ -198,6 +242,22 @@ export default {
       const fn = definitionOf(call)
       return fn ? formatSignature(fn, call.arguments || {}) : 'Missing function'
     }
+
+    const callParameters = call => signatureParameters(definitionOf(call), call.arguments || {})
+
+    const hasValue = (call, parameterIndex) => {
+      const parameter = definitionOf(call).parameters[parameterIndex]
+      const value = (call.arguments || {})[parameter.name]
+      return typeof value === 'string' && value !== ''
+    }
+
+    const isEditingArguments = call =>
+      !!props.argumentEditor &&
+      props.argumentEditor.callId === call._uiId &&
+      !!definitionOf(call) &&
+      definitionOf(call).parameters.length > 0
+
+    const onInsertFunction = functionId => emit('insert-function', functionId)
 
     const lineCount = call => {
       const fn = definitionOf(call)
@@ -210,12 +270,13 @@ export default {
     }
 
     // The lines under a call, including the lines of functions it calls,
-    // numbered N.x, N.x.y, …
+    // numbered N.x, N.x.y, …, with `$name` replaced by the call's values
     const callRows = (call, label, depth = 0) => {
       const fn = definitionOf(call)
       if (!fn || depth >= MAX_NESTING) return []
       const rows = []
-      fn.steps.forEach((step, index) => {
+      fn.steps.forEach((definitionStep, index) => {
+        const step = bindArguments(definitionStep, fn, call.arguments || {})
         const childLabel = `${label}.${index + 1}`
         const key = `${call._uiId || call.id}:${childLabel}`
         if (!isFunctionItem(step)) {
@@ -306,6 +367,11 @@ export default {
       commitRename,
       onRenameBlur,
       isFunctionItem,
+      definitionOf,
+      callParameters,
+      hasValue,
+      isEditingArguments,
+      onInsertFunction,
       callSignature,
       lineCount,
       functionName,

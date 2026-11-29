@@ -416,6 +416,7 @@ const has=(tokens,...names)=>names.some(name=>tokens.has(name));/**
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   bindArguments: () => (/* binding */ bindArguments),
 /* harmony export */   callsFunction: () => (/* binding */ callsFunction),
 /* harmony export */   createId: () => (/* binding */ createId),
 /* harmony export */   escapeParameterReferences: () => (/* binding */ escapeParameterReferences),
@@ -510,6 +511,15 @@ const MAX_DEPTH=20;/**
  * @param mapper function from a value to its new value
  * @returns {Object} a new item
  */function mapItemValues(item,mapper){if(isFunctionItem(item)){const args={};Object.keys(item.arguments||{}).forEach(name=>{args[name]=mapper(item.arguments[name]);});return{...item,arguments:args};}return{...item,value:mapper(item.value)};}/**
+ * Fills a definition's item with a call's values: each `$name` the call has
+ * a value for is replaced by it; references without a value stay as they
+ * are.
+ *
+ * @param item one of the definition's items (a line or a nested call)
+ * @param fn the called definition
+ * @param args the call's arguments, by parameter name
+ * @returns {Object} a new item
+ */function bindArguments(item,fn,args={}){const names=parameterNames(fn);return mapItemValues(item,value=>replaceParameterReferences(value,names,name=>typeof args[name]==='string'&&args[name]!==''?args[name]:null));}/**
  * Expands items into the recorded lines they stand for, replacing each
  * call's parameter references with its arguments.
  *

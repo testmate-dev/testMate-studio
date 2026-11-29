@@ -30,6 +30,7 @@
     :steps="uiSteps"
     :functions="functions"
     :suggestion="suggestion"
+    :argument-editor="argumentEditor"
     :selected-step-ids="selectedStepIds"
     :has-selected-steps="hasSelectedSteps"
     :is-paste-mode="isPasteMode"
@@ -45,6 +46,10 @@
     @rename-function="renameFunction"
     @accept-suggestion="acceptSuggestion"
     @dismiss-suggestion="dismissSuggestion"
+    @insert-function="insertFunction"
+    @edit-arguments="openArgumentEditor"
+    @save-arguments="saveArguments"
+    @cancel-arguments="closeArgumentEditor"
   />
 
   <div class="hint">Recording opens in a new browser window.</div>
@@ -149,6 +154,9 @@ export default {
       // create: the suggestion that opened the modal, if any
       source: null,
     })
+    // The call whose parameter values are being entered (TMD-14)
+    const argumentEditor = ref(null)
+    let argumentEditorToken = 0
     let selectionAnchorId = null
     let pendingClientY = null
     let moveRafId = null
@@ -518,6 +526,7 @@ export default {
       if (functionModal.source && functionModal.source.kind === 'wrap') {
         next = replaceRangesWithCalls(next, findOccurrences(next, fn, nextFunctions), fn.id)
       }
+      const createdCall = next[start]
       functions.value = nextFunctions
       uiSteps.value = next
       selectedStepIds.clear()
@@ -525,7 +534,11 @@ export default {
       if (!ok) {
         uiSteps.value = prevSteps
         functions.value = prevFunctions
+        return
       }
+      // Same value entry as inserting a function: the cursor goes to the
+      // first parameter, starting from the recorded values
+      openArgumentEditor(createdCall.id)
     }
 
     const openCreateFunctionModal = (options = {}) => {
@@ -648,6 +661,55 @@ export default {
       )
       const ok = await persistSteps()
       if (!ok) functions.value = prev
+    }
+
+    // === Inserting functions and entering values (TMD-14) ===
+
+    const openArgumentEditor = (callId, focusIndex = 0) => {
+      const call = findCall(callId)
+      const fn = call && functionsById.value.get(call.functionId)
+      if (!fn || fn.parameters.length === 0) {
+        argumentEditor.value = null
+        return
+      }
+      argumentEditor.value = {
+        callId,
+        focusIndex: Math.min(Math.max(focusIndex, 0), fn.parameters.length - 1),
+        token: argumentEditorToken++,
+      }
+    }
+
+    const closeArgumentEditor = () => {
+      argumentEditor.value = null
+    }
+
+    const sameArguments = (a, b) => {
+      const keys = Object.keys(a)
+      return keys.length === Object.keys(b).length && keys.every(key => a[key] === b[key])
+    }
+
+    const saveArguments = async (callId, args) => {
+      if (argumentEditor.value && argumentEditor.value.callId === callId) closeArgumentEditor()
+      const call = findCall(callId)
+      if (!call || sameArguments(call.arguments || {}, args)) return
+      await updateCall(callId, { arguments: { ...args } })
+    }
+
+    // Adds a call to the end of the steps, then asks for its values
+    const insertFunction = async functionId => {
+      if (!functionsById.value.has(functionId)) return
+      const id = createCallId()
+      const prev = uiSteps.value
+      uiSteps.value = [
+        ...uiSteps.value,
+        { type: 'function', id, functionId, collapsed: false, arguments: {}, _uiId: id },
+      ]
+      openArgumentEditor(id)
+      const ok = await persistSteps()
+      if (!ok) {
+        uiSteps.value = prev
+        closeArgumentEditor()
+      }
     }
 
     // === Suggestions (TMD-11 / TMD-12) ===
@@ -786,6 +848,11 @@ export default {
       uiSteps,
       functions,
       suggestion,
+      argumentEditor,
+      insertFunction,
+      openArgumentEditor,
+      saveArguments,
+      closeArgumentEditor,
       acceptSuggestion,
       dismissSuggestion,
       selectedStepIds,

@@ -26,6 +26,7 @@ import {
   isValidParameterName,
   linkParameters,
   replaceParameterReferences,
+  signatureParameters,
   splitParameterizableValue,
   suggestParameterType,
   suggestParameters,
@@ -90,6 +91,13 @@ describe('function utils', () => {
     })
     it('formats functions without parameters', () => {
       expect(formatSignature({ name: 'logout', parameters: [] })).toBe('logout()')
+    })
+  })
+
+  describe('signatureParameters', () => {
+    it('lists each parameter with the call value it has', () => {
+      const fn = { name: 'login', parameters: [{ name: 'user', type: 'string' }, { name: 'pw' }] }
+      expect(signatureParameters(fn, { user: 'bob', pw: '' })).toEqual(['user: string = bob', 'pw'])
     })
   })
 

@@ -16,6 +16,7 @@
 // under the License.
 
 import {
+  bindArguments,
   expandItems,
   findOccurrences,
   findRangeMatch,
@@ -101,6 +102,17 @@ describe('function model', () => {
         line('click', 'id=projects'),
         line('select', 'id=project', 'label=Apollo'),
       ])
+    })
+  })
+
+  describe('bindArguments', () => {
+    it('fills references that have a value and keeps the rest', () => {
+      expect(bindArguments(line('type', 'id=user', '$user/$password'), login, { user: 'bob', password: '' })).toEqual(
+        line('type', 'id=user', 'bob/$password')
+      )
+    })
+    it('fills the arguments of a nested call', () => {
+      expect(bindArguments(setUp.steps[0], setUp, { who: 'bob' }).arguments).toEqual({ user: 'bob', password: '$pw' })
     })
   })
 

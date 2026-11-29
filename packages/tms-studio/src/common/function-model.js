@@ -160,6 +160,25 @@ export function mapItemValues(item, mapper) {
 }
 
 /**
+ * Fills a definition's item with a call's values: each `$name` the call has
+ * a value for is replaced by it; references without a value stay as they
+ * are.
+ *
+ * @param item one of the definition's items (a line or a nested call)
+ * @param fn the called definition
+ * @param args the call's arguments, by parameter name
+ * @returns {Object} a new item
+ */
+export function bindArguments(item, fn, args = {}) {
+  const names = parameterNames(fn)
+  return mapItemValues(item, value =>
+    replaceParameterReferences(value, names, name =>
+      typeof args[name] === 'string' && args[name] !== '' ? args[name] : null
+    )
+  )
+}
+
+/**
  * Expands items into the recorded lines they stand for, replacing each
  * call's parameter references with its arguments.
  *

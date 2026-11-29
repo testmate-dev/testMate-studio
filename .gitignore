@@ -140,3 +140,5 @@ vite.config.ts.timestamp-*
 
 # JetBrains IDE settings
 .idea/
+
+PLAN.md
