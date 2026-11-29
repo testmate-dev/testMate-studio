@@ -13694,7 +13694,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({components:{RecorderHeader: _components_RecorderHeader_vue__WEBPACK_IMPORTED_MODULE_8__["default"],RecorderControls: _components_RecorderControls_vue__WEBPACK_IMPORTED_MODULE_9__["default"],BulkActions: _components_BulkActions_vue__WEBPACK_IMPORTED_MODULE_10__["default"],StepList: _components_StepList_vue__WEBPACK_IMPORTED_MODULE_11__["default"],StartModal: _components_StartModal_vue__WEBPACK_IMPORTED_MODULE_12__["default"],FunctionModal: _components_FunctionModal_vue__WEBPACK_IMPORTED_MODULE_13__["default"]},setup(){const{callBg,onUpdated}=(0,_composables_useRecorderApi__WEBPACK_IMPORTED_MODULE_4__.useRecorderApi)();(0,_composables_useMinWindowSize__WEBPACK_IMPORTED_MODULE_5__.useMinWindowSize)();const showModal=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const startUrl=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');const clearSiteData=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(true);const confirmStartDisabled=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const status=(0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)({isRecording:false,isPaused:false});const uiSteps=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)([]);// The recording's function library; items call these definitions
 const functions=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)([]);const suggestion=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const selectedStepIds=(0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)(new Set());const copiedSteps=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)([]);const copiedSourceStepIds=(0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)(new Set());const isPasteMode=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const isBulkActionsHidden=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const stepIdCounter=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(1);const draggingStepId=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const dragStartOrder=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');const isDragging=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const functionModal=(0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)({show:false,mode:'create',// edit: the call being edited
 functionId:null,name:'',description:'',parameters:[],note:'',validate:null,// create: the suggestion that opened the modal, if any
-source:null});let selectionAnchorId=null;let pendingClientY=null;let moveRafId=null;let removeUpdateListener=null;const icons={trash:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_regular_svg_icons__WEBPACK_IMPORTED_MODULE_2__.faTrashCan).html.join(''),copy:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_regular_svg_icons__WEBPACK_IMPORTED_MODULE_2__.faCopy).html.join(''),paste:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faPaste).html.join(''),plus:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faPlus).html.join(''),scissors:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faScissors).html.join(''),grip:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faGripLines).html.join(''),close:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faXmark).html.join(''),pen:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faPenToSquare).html.join(''),caretDown:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faCaretDown).html.join(''),caretRight:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faCaretRight).html.join('')};const statusText=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>{if(!status.isRecording)return'Idle';return status.isPaused?'Paused':'Recording';});const hasSelectedSteps=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>selectedStepIds.size>0);const showBulkBar=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>(hasSelectedSteps.value||copiedSteps.value.length>0)&&!isBulkActionsHidden.value);const hideBulkActions=()=>{isBulkActionsHidden.value=true;isPasteMode.value=false;};const stepKey=step=>JSON.stringify([step.command,step.target,step.value,step.insertBeforeLastCommand]);const functionsById=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>new Map(functions.value.map(fn=>[fn.id,fn])));const assignUiIds=items=>{const reusableIds=new Map();uiSteps.value.forEach(item=>{if((0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item))return;const key=stepKey(item);const existing=reusableIds.get(key)||[];existing.push(item._uiId);reusableIds.set(key,existing);});return items.map(item=>{if((0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item))return{...item,_uiId:item.id};const key=stepKey(item);const existing=reusableIds.get(key)||[];const uiId=existing.length>0?existing.shift():`step-${stepIdCounter.value++}`;reusableIds.set(key,existing);return{...item,_uiId:uiId};});};const stepText=(step,label)=>{const target=Array.isArray(step.target)?step.target.map(t=>t[0]).join(' | '):step.target;const value=step.value?` = ${step.value}`:'';return`${label}. ${step.command} ${target||''}${value}`.trim();};const serializeStep=step=>{const serialized={command:step.command,target:step.target,value:step.value,insertBeforeLastCommand:step.insertBeforeLastCommand};if(step.context)serialized.context={...step.context};return serialized;};const serializeItem=item=>{if(!(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item))return serializeStep(item);return{type:'function',id:item.id,functionId:item.functionId,collapsed:!!item.collapsed,arguments:{...(item.arguments||{})}};};const serializeFunction=fn=>({id:fn.id,name:fn.name,description:fn.description||'',parameters:fn.parameters.map(parameter=>({...parameter})),steps:fn.steps.map(serializeItem)});// Gives a copied item fresh IDs so pasting it twice yields distinct items
+source:null});// The call whose parameter values are being entered (TMD-14)
+const argumentEditor=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);let argumentEditorToken=0;let selectionAnchorId=null;let pendingClientY=null;let moveRafId=null;let removeUpdateListener=null;const icons={trash:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_regular_svg_icons__WEBPACK_IMPORTED_MODULE_2__.faTrashCan).html.join(''),copy:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_regular_svg_icons__WEBPACK_IMPORTED_MODULE_2__.faCopy).html.join(''),paste:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faPaste).html.join(''),plus:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faPlus).html.join(''),scissors:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faScissors).html.join(''),grip:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faGripLines).html.join(''),close:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faXmark).html.join(''),pen:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faPenToSquare).html.join(''),caretDown:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faCaretDown).html.join(''),caretRight:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faCaretRight).html.join('')};const statusText=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>{if(!status.isRecording)return'Idle';return status.isPaused?'Paused':'Recording';});const hasSelectedSteps=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>selectedStepIds.size>0);const showBulkBar=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>(hasSelectedSteps.value||copiedSteps.value.length>0)&&!isBulkActionsHidden.value);const hideBulkActions=()=>{isBulkActionsHidden.value=true;isPasteMode.value=false;};const stepKey=step=>JSON.stringify([step.command,step.target,step.value,step.insertBeforeLastCommand]);const functionsById=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>new Map(functions.value.map(fn=>[fn.id,fn])));const assignUiIds=items=>{const reusableIds=new Map();uiSteps.value.forEach(item=>{if((0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item))return;const key=stepKey(item);const existing=reusableIds.get(key)||[];existing.push(item._uiId);reusableIds.set(key,existing);});return items.map(item=>{if((0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item))return{...item,_uiId:item.id};const key=stepKey(item);const existing=reusableIds.get(key)||[];const uiId=existing.length>0?existing.shift():`step-${stepIdCounter.value++}`;reusableIds.set(key,existing);return{...item,_uiId:uiId};});};const stepText=(step,label)=>{const target=Array.isArray(step.target)?step.target.map(t=>t[0]).join(' | '):step.target;const value=step.value?` = ${step.value}`:'';return`${label}. ${step.command} ${target||''}${value}`.trim();};const serializeStep=step=>{const serialized={command:step.command,target:step.target,value:step.value,insertBeforeLastCommand:step.insertBeforeLastCommand};if(step.context)serialized.context={...step.context};return serialized;};const serializeItem=item=>{if(!(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item))return serializeStep(item);return{type:'function',id:item.id,functionId:item.functionId,collapsed:!!item.collapsed,arguments:{...(item.arguments||{})}};};const serializeFunction=fn=>({id:fn.id,name:fn.name,description:fn.description||'',parameters:fn.parameters.map(parameter=>({...parameter})),steps:fn.steps.map(serializeItem)});// Gives a copied item fresh IDs so pasting it twice yields distinct items
 const instantiateItem=item=>{if(!(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item))return{...item,_uiId:`step-${stepIdCounter.value++}`};const id=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.createCallId)();return{...serializeItem(item),id,_uiId:id};};const serializeSteps=()=>uiSteps.value.map(serializeItem);const indexByStepId=stepId=>uiSteps.value.findIndex(step=>step._uiId===stepId);const syncSelectionWithSteps=()=>{const ids=new Set(uiSteps.value.map(s=>s._uiId));Array.from(selectedStepIds).forEach(id=>{if(!ids.has(id))selectedStepIds.delete(id);});};const refresh=async()=>{const statusRes=await callBg('status');const stepsRes=await callBg('steps');if(!statusRes||statusRes.ok===false)return;status.isRecording=!!statusRes.isRecording;status.isPaused=!!statusRes.isPaused;if(stepsRes&&stepsRes.ok!==false&&!isDragging.value){uiSteps.value=assignUiIds(stepsRes.steps);functions.value=stepsRes.functions||[];suggestion.value=stepsRes.suggestion||null;syncSelectionWithSteps();}};// Saves the lines and the library; definitions nothing calls any more
 // (including from copied lines waiting to be pasted) are dropped
 const persistSteps=async()=>{const library=(0,_common_function_model__WEBPACK_IMPORTED_MODULE_7__.reachableFunctions)(functions.value,[...uiSteps.value,...copiedSteps.value]).map(serializeFunction);const result=await callBg('replaceSteps',serializeSteps(),library);if(!result||result.ok===false){alert(result&&result.error||'Failed to save steps.');return false;}await refresh();return true;};const openModal=()=>{showModal.value=true;};const closeModal=()=>{showModal.value=false;};const confirmStart=async()=>{const count=uiSteps.value.length;if(count>0&&!confirm(`Starting a new recording clears the current ${count} line${count===1?'':'s'}. Continue?`)){return;}const url=startUrl.value.trim();confirmStartDisabled.value=true;const result=await callBg('start',url,undefined,clearSiteData.value);confirmStartDisabled.value=false;if(!result||result.ok!==true){alert(result&&result.error||'Failed to start recording.');return;}closeModal();await refresh();};const togglePause=async()=>{if(!status.isRecording)return;await callBg(status.isPaused?'resume':'pause');await refresh();};const stopRecording=async()=>{await callBg('stop');await refresh();};const clearSteps=async()=>{await callBg('clear');selectedStepIds.clear();copiedSteps.value=[];copiedSourceStepIds.clear();isPasteMode.value=false;isBulkActionsHidden.value=true;await refresh();};const removeStepById=async stepId=>{const index=indexByStepId(stepId);if(index<0||isDragging.value)return;const prev=uiSteps.value.slice();uiSteps.value.splice(index,1);selectedStepIds.delete(stepId);const ok=await persistSteps();if(!ok)uiSteps.value=prev;};/**
@@ -13706,14 +13707,18 @@ const persistSteps=async()=>{const library=(0,_common_function_model__WEBPACK_IM
 const onPasteClick=()=>{isPasteMode.value=!isPasteMode.value;if(isPasteMode.value)isBulkActionsHidden.value=false;};const selectedIndices=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>uiSteps.value.map((item,index)=>selectedStepIds.has(item._uiId)?index:-1).filter(index=>index>=0));// Reason the f(x) action is unavailable, or null when it can be used
 const createFunctionBlocker=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>{const indices=selectedIndices.value;if(indices.length<2)return'Select at least two steps to create a function';if(indices[indices.length-1]-indices[0]!==indices.length-1){return'Select adjacent steps to create a function';}return null;});const findCall=callId=>uiSteps.value.find(item=>(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item)&&item._uiId===callId);const updateCall=async(callId,changes)=>{const prev=uiSteps.value;uiSteps.value=uiSteps.value.map(item=>item._uiId===callId?{...item,...changes}:item);const ok=await persistSteps();if(!ok)uiSteps.value=prev;};// Replaces items [start, end] with calls; ranges must not overlap
 const replaceRangesWithCalls=(items,ranges,functionId)=>{const next=items.slice();ranges.slice().sort((a,b)=>b.start-a.start).forEach(({start,end,arguments:args})=>{const id=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.createCallId)();next.splice(start,end-start+1,{type:'function',id,functionId,collapsed:false,arguments:{...args},_uiId:id});});return next;};const createFunctionFromSelection=async({name,description,parameters})=>{if(createFunctionBlocker.value)return;const prevSteps=uiSteps.value;const prevFunctions=functions.value;const start=selectedIndices.value[0];const count=selectedIndices.value.length;const linked=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.linkParameters)(uiSteps.value.slice(start,start+count).map(serializeItem),parameters);const args={};linked.parameters.forEach(parameter=>{if(typeof parameter.value==='string')args[parameter.name]=parameter.value;});const fn={id:(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.createFunctionId)(),name,description:description||'',parameters:linked.parameters.map(({value,...parameter})=>parameter),steps:linked.steps};const nextFunctions=[...functions.value,fn];let next=replaceRangesWithCalls(uiSteps.value,[{start,end:start+count-1,arguments:args}],fn.id);// Wrapping repeated calls wraps every place they appear
-if(functionModal.source&&functionModal.source.kind==='wrap'){next=replaceRangesWithCalls(next,(0,_common_function_model__WEBPACK_IMPORTED_MODULE_7__.findOccurrences)(next,fn,nextFunctions),fn.id);}functions.value=nextFunctions;uiSteps.value=next;selectedStepIds.clear();const ok=await persistSteps();if(!ok){uiSteps.value=prevSteps;functions.value=prevFunctions;}};const openCreateFunctionModal=(options={})=>{if(createFunctionBlocker.value)return;const start=selectedIndices.value[0];const selectedSteps=selectedIndices.value.map(index=>uiSteps.value[index]);// The new function takes the first selected row's number, so its lines
+if(functionModal.source&&functionModal.source.kind==='wrap'){next=replaceRangesWithCalls(next,(0,_common_function_model__WEBPACK_IMPORTED_MODULE_7__.findOccurrences)(next,fn,nextFunctions),fn.id);}const createdCall=next[start];functions.value=nextFunctions;uiSteps.value=next;selectedStepIds.clear();const ok=await persistSteps();if(!ok){uiSteps.value=prevSteps;functions.value=prevFunctions;return;}// Same value entry as inserting a function: the cursor goes to the
+// first parameter, starting from the recorded values
+openArgumentEditor(createdCall.id);};const openCreateFunctionModal=(options={})=>{if(createFunctionBlocker.value)return;const start=selectedIndices.value[0];const selectedSteps=selectedIndices.value.map(index=>uiSteps.value[index]);// The new function takes the first selected row's number, so its lines
 // will be numbered start.1, start.2, …
-const parameters=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.suggestParameters)(selectedSteps,functionsById.value).map(suggestion=>({name:suggestion.name,type:suggestion.type,link:{stepIndex:suggestion.stepIndex,prefix:suggestion.prefix,value:suggestion.value,argument:suggestion.argument,lineLabel:`${start+1}.${suggestion.stepIndex+1}${suggestion.argument?` (${suggestion.argument})`:''}`}}));Object.assign(functionModal,{show:true,mode:'create',functionId:null,name:options.name||'',description:'',parameters,note:options.note||'',validate:null,source:options.source||null});};const countUses=functionId=>[...uiSteps.value,...functions.value.flatMap(fn=>fn.steps)].filter(item=>(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item)&&item.functionId===functionId).length;const definitionState=()=>({items:uiSteps.value,functions:functions.value,copied:copiedSteps.value});const openEditFunctionModal=callId=>{const call=findCall(callId);const fn=call&&functionsById.value.get(call.functionId);if(!fn)return;const uses=countUses(fn.id);const args=call.arguments||{};Object.assign(functionModal,{show:true,mode:'edit',functionId:callId,name:fn.name,description:fn.description||'',parameters:fn.parameters.map(parameter=>({...parameter,value:args[parameter.name]||'',originalName:parameter.name})),note:uses>1?`${fn.name} is used ${uses} times; changes apply to every use.`:'',validate:value=>{const result=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.editFunctionDefinition)(definitionState(),fn.id,value);return result.error?[result.error]:[];},source:null});};const closeFunctionModal=()=>{functionModal.show=false;};const editFunction=async(callId,value)=>{const call=findCall(callId);if(!call)return;const result=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.editFunctionDefinition)(definitionState(),call.functionId,value);if(result.error){alert(result.error);return;}const prev={...definitionState()};uiSteps.value=result.items;functions.value=result.functions;copiedSteps.value=result.copied;const ok=await persistSteps();if(!ok){uiSteps.value=prev.items;functions.value=prev.functions;copiedSteps.value=prev.copied;}};const saveFunctionModal=async value=>{closeFunctionModal();if(functionModal.mode==='create'){await createFunctionFromSelection(value);}else{await editFunction(functionModal.functionId,value);}};const toggleFunctionCollapsed=async callId=>{const call=findCall(callId);if(!call)return;await updateCall(callId,{collapsed:!call.collapsed});};const renameFunction=async(callId,name)=>{const call=findCall(callId);if(!call||!functionsById.value.has(call.functionId))return;const prev=functions.value;functions.value=functions.value.map(fn=>fn.id===call.functionId?{...fn,name}:fn);const ok=await persistSteps();if(!ok)functions.value=prev;};// === Suggestions (TMD-11 / TMD-12) ===
+const parameters=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.suggestParameters)(selectedSteps,functionsById.value).map(suggestion=>({name:suggestion.name,type:suggestion.type,link:{stepIndex:suggestion.stepIndex,prefix:suggestion.prefix,value:suggestion.value,argument:suggestion.argument,lineLabel:`${start+1}.${suggestion.stepIndex+1}${suggestion.argument?` (${suggestion.argument})`:''}`}}));Object.assign(functionModal,{show:true,mode:'create',functionId:null,name:options.name||'',description:'',parameters,note:options.note||'',validate:null,source:options.source||null});};const countUses=functionId=>[...uiSteps.value,...functions.value.flatMap(fn=>fn.steps)].filter(item=>(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item)&&item.functionId===functionId).length;const definitionState=()=>({items:uiSteps.value,functions:functions.value,copied:copiedSteps.value});const openEditFunctionModal=callId=>{const call=findCall(callId);const fn=call&&functionsById.value.get(call.functionId);if(!fn)return;const uses=countUses(fn.id);const args=call.arguments||{};Object.assign(functionModal,{show:true,mode:'edit',functionId:callId,name:fn.name,description:fn.description||'',parameters:fn.parameters.map(parameter=>({...parameter,value:args[parameter.name]||'',originalName:parameter.name})),note:uses>1?`${fn.name} is used ${uses} times; changes apply to every use.`:'',validate:value=>{const result=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.editFunctionDefinition)(definitionState(),fn.id,value);return result.error?[result.error]:[];},source:null});};const closeFunctionModal=()=>{functionModal.show=false;};const editFunction=async(callId,value)=>{const call=findCall(callId);if(!call)return;const result=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.editFunctionDefinition)(definitionState(),call.functionId,value);if(result.error){alert(result.error);return;}const prev={...definitionState()};uiSteps.value=result.items;functions.value=result.functions;copiedSteps.value=result.copied;const ok=await persistSteps();if(!ok){uiSteps.value=prev.items;functions.value=prev.functions;copiedSteps.value=prev.copied;}};const saveFunctionModal=async value=>{closeFunctionModal();if(functionModal.mode==='create'){await createFunctionFromSelection(value);}else{await editFunction(functionModal.functionId,value);}};const toggleFunctionCollapsed=async callId=>{const call=findCall(callId);if(!call)return;await updateCall(callId,{collapsed:!call.collapsed});};const renameFunction=async(callId,name)=>{const call=findCall(callId);if(!call||!functionsById.value.has(call.functionId))return;const prev=functions.value;functions.value=functions.value.map(fn=>fn.id===call.functionId?{...fn,name}:fn);const ok=await persistSteps();if(!ok)functions.value=prev;};// === Inserting functions and entering values (TMD-14) ===
+const openArgumentEditor=(callId,focusIndex=0)=>{const call=findCall(callId);const fn=call&&functionsById.value.get(call.functionId);if(!fn||fn.parameters.length===0){argumentEditor.value=null;return;}argumentEditor.value={callId,focusIndex:Math.min(Math.max(focusIndex,0),fn.parameters.length-1),token:argumentEditorToken++};};const closeArgumentEditor=()=>{argumentEditor.value=null;};const sameArguments=(a,b)=>{const keys=Object.keys(a);return keys.length===Object.keys(b).length&&keys.every(key=>a[key]===b[key]);};const saveArguments=async(callId,args)=>{if(argumentEditor.value&&argumentEditor.value.callId===callId)closeArgumentEditor();const call=findCall(callId);if(!call||sameArguments(call.arguments||{},args))return;await updateCall(callId,{arguments:{...args}});};// Adds a call to the end of the steps, then asks for its values
+const insertFunction=async functionId=>{if(!functionsById.value.has(functionId))return;const id=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.createCallId)();const prev=uiSteps.value;uiSteps.value=[...uiSteps.value,{type:'function',id,functionId,collapsed:false,arguments:{},_uiId:id}];openArgumentEditor(id);const ok=await persistSteps();if(!ok){uiSteps.value=prev;closeArgumentEditor();}};// === Suggestions (TMD-11 / TMD-12) ===
 const selectRange=(start,end)=>{selectedStepIds.clear();uiSteps.value.slice(start,end+1).forEach(item=>selectedStepIds.add(item._uiId));selectionAnchorId=null;isBulkActionsHidden.value=false;};const wrapName=functionIds=>{const names=functionIds.map(id=>(functionsById.value.get(id)||{}).name||'');if(names.some(name=>!name)||names.length>3)return'';return names.map((name,index)=>index===0?name:`And${name.charAt(0).toUpperCase()}${name.slice(1)}`).join('');};/**
      * @param action 'create' (form / wrap, or a match added as a new
      * function) or 'use' (replace a match with the existing function)
      */const acceptSuggestion=async action=>{const current=suggestion.value;if(!current)return;if(current.end>=uiSteps.value.length)return;if(current.kind==='match'&&action==='use'){const prev=uiSteps.value;uiSteps.value=replaceRangesWithCalls(uiSteps.value,[current],current.functionId);selectedStepIds.clear();const ok=await persistSteps();if(!ok)uiSteps.value=prev;return;}selectRange(current.start,current.end);if(current.kind==='wrap'){openCreateFunctionModal({name:wrapName(current.functionIds),note:`These calls appear ${current.count} times; every place will use the new function.`,source:current});}else{openCreateFunctionModal({name:current.name||'',source:current});}};const dismissSuggestion=async()=>{if(!suggestion.value)return;const{id}=suggestion.value;suggestion.value=null;await callBg('resolveSuggestion',id,'dismissed');await refresh();};const moveStep=(fromIndex,toIndex)=>{if(fromIndex<0||toIndex<0||fromIndex>=uiSteps.value.length||toIndex>=uiSteps.value.length||fromIndex===toIndex){return false;}const[moved]=uiSteps.value.splice(fromIndex,1);uiSteps.value.splice(toIndex,0,moved);return true;};const getDropIndex=clientY=>{// Top-level items only; a function block moves as one unit
-const rows=Array.from(document.querySelectorAll('.steps > .step-item'));for(let i=0;i<rows.length;i+=1){const rect=rows[i].getBoundingClientRect();if(clientY<rect.top+rect.height/2)return i;}return Math.max(rows.length-1,0);};const processDragMove=clientY=>{if(!isDragging.value||!draggingStepId.value)return;const from=indexByStepId(draggingStepId.value);const to=getDropIndex(clientY);moveStep(from,to);};const onDragMove=event=>{pendingClientY=event.clientY;if(moveRafId)return;moveRafId=requestAnimationFrame(()=>{moveRafId=null;processDragMove(pendingClientY);});};const finishDrag=async()=>{if(!isDragging.value)return;const changed=uiSteps.value.map(s=>s._uiId).join('|')!==dragStartOrder.value;isDragging.value=false;draggingStepId.value=null;document.body.classList.remove('dragging');document.removeEventListener('mousemove',onDragMove);document.removeEventListener('mouseup',finishDrag);if(changed)await persistSteps();};const startDrag=(event,stepId)=>{if(event.button!==0||isPasteMode.value)return;event.preventDefault();isDragging.value=true;draggingStepId.value=stepId;dragStartOrder.value=uiSteps.value.map(step=>step._uiId).join('|');document.body.classList.add('dragging');document.addEventListener('mousemove',onDragMove);document.addEventListener('mouseup',finishDrag);};(0,vue__WEBPACK_IMPORTED_MODULE_0__.onMounted)(async()=>{removeUpdateListener=onUpdated(()=>refresh());window.addEventListener('blur',finishDrag);await refresh();});(0,vue__WEBPACK_IMPORTED_MODULE_0__.onUnmounted)(()=>{if(removeUpdateListener)removeUpdateListener();window.removeEventListener('blur',finishDrag);document.removeEventListener('mousemove',onDragMove);document.removeEventListener('mouseup',finishDrag);});return{icons,uiSteps,functions,suggestion,acceptSuggestion,dismissSuggestion,selectedStepIds,copiedSourceStepIds,copiedSteps,isPasteMode,statusText,isRecording:(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>status.isRecording),isPaused:(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>status.isPaused),hasSelectedSteps,showBulkBar,showModal,startUrl,clearSiteData,confirmStartDisabled,openModal,hideBulkActions,closeModal,confirmStart,togglePause,stopRecording,clearSteps,stepText,removeStepById,toggleStepSelection,deleteSelectedSteps,copySelectedSteps,cutSelectedSteps,onPasteClick,insertCopiedSteps,startDrag,draggingStepId,functionModal,createFunctionBlocker,openCreateFunctionModal,openEditFunctionModal,closeFunctionModal,saveFunctionModal,toggleFunctionCollapsed,renameFunction};}});
+const rows=Array.from(document.querySelectorAll('.steps > .step-item'));for(let i=0;i<rows.length;i+=1){const rect=rows[i].getBoundingClientRect();if(clientY<rect.top+rect.height/2)return i;}return Math.max(rows.length-1,0);};const processDragMove=clientY=>{if(!isDragging.value||!draggingStepId.value)return;const from=indexByStepId(draggingStepId.value);const to=getDropIndex(clientY);moveStep(from,to);};const onDragMove=event=>{pendingClientY=event.clientY;if(moveRafId)return;moveRafId=requestAnimationFrame(()=>{moveRafId=null;processDragMove(pendingClientY);});};const finishDrag=async()=>{if(!isDragging.value)return;const changed=uiSteps.value.map(s=>s._uiId).join('|')!==dragStartOrder.value;isDragging.value=false;draggingStepId.value=null;document.body.classList.remove('dragging');document.removeEventListener('mousemove',onDragMove);document.removeEventListener('mouseup',finishDrag);if(changed)await persistSteps();};const startDrag=(event,stepId)=>{if(event.button!==0||isPasteMode.value)return;event.preventDefault();isDragging.value=true;draggingStepId.value=stepId;dragStartOrder.value=uiSteps.value.map(step=>step._uiId).join('|');document.body.classList.add('dragging');document.addEventListener('mousemove',onDragMove);document.addEventListener('mouseup',finishDrag);};(0,vue__WEBPACK_IMPORTED_MODULE_0__.onMounted)(async()=>{removeUpdateListener=onUpdated(()=>refresh());window.addEventListener('blur',finishDrag);await refresh();});(0,vue__WEBPACK_IMPORTED_MODULE_0__.onUnmounted)(()=>{if(removeUpdateListener)removeUpdateListener();window.removeEventListener('blur',finishDrag);document.removeEventListener('mousemove',onDragMove);document.removeEventListener('mouseup',finishDrag);});return{icons,uiSteps,functions,suggestion,argumentEditor,insertFunction,openArgumentEditor,saveArguments,closeArgumentEditor,acceptSuggestion,dismissSuggestion,selectedStepIds,copiedSourceStepIds,copiedSteps,isPasteMode,statusText,isRecording:(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>status.isRecording),isPaused:(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>status.isPaused),hasSelectedSteps,showBulkBar,showModal,startUrl,clearSiteData,confirmStartDisabled,openModal,hideBulkActions,closeModal,confirmStart,togglePause,stopRecording,clearSteps,stepText,removeStepById,toggleStepSelection,deleteSelectedSteps,copySelectedSteps,cutSelectedSteps,onPasteClick,insertCopiedSteps,startDrag,draggingStepId,functionModal,createFunctionBlocker,openCreateFunctionModal,openEditFunctionModal,closeFunctionModal,saveFunctionModal,toggleFunctionCollapsed,renameFunction};}});
 
 /***/ },
 
@@ -13728,6 +13733,35 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({emits:['delete-selected','copy-selected','cut-selected','create-function','paste-click','hide'],props:{showBulkBar:{type:Boolean,required:true},hasSelectedSteps:{type:Boolean,required:true},canCreateFunction:{type:Boolean,required:true},createFunctionTitle:{type:String,required:true},copiedStepsCount:{type:Number,required:true},isPasteMode:{type:Boolean,required:true},icons:{type:Object,required:true}}});
+
+/***/ },
+
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/CallArguments.vue?vue&type=script&lang=js"
+/*!********************************************************************************************************************************************************************************************************************!*\
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/CallArguments.vue?vue&type=script&lang=js ***!
+  \********************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
+/* harmony import */ var _utils_parameter_values__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/parameter-values */ "./ui/utils/parameter-values.js");
+let instanceCount=0;/**
+ * Inline inputs for a function call's parameter values (TMD-14). Tab or Enter
+ * moves to the next parameter until every one has a value; leaving the
+ * inputs saves, Escape cancels.
+ *//* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({emits:['save','cancel'],props:{// the called definition
+fn:{type:Object,required:true},// the call's current values, by parameter name
+values:{type:Object,default:()=>({})},// the parameter that gets the cursor
+focusIndex:{type:Number,default:0}},setup(props,{emit}){const root=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);// by parameter index; template refs in v-for don't keep their order
+const inputs=[];const setInput=(index,el)=>{inputs[index]=el;};const instance=instanceCount++;const valueOf=parameter=>typeof props.values[parameter.name]==='string'?props.values[parameter.name]:'';const draft=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(props.fn.parameters.map(valueOf));const errors=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(props.fn.parameters.map(()=>''));let finished=false;const inputId=index=>`call-argument-${instance}-${index}`;const inputFor=parameter=>(0,_utils_parameter_values__WEBPACK_IMPORTED_MODULE_1__.parameterInput)(parameter.type);const focus=async index=>{await (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)();const input=inputs[index];if(!input)return;input.focus();if(typeof input.select==='function'&&input.type==='text')input.select();};const setValue=(index,value)=>{draft.value[index]=value;errors.value[index]='';};// Rejects keystrokes and pastes the type can't accept, keeping the caret
+const onInput=(index,event)=>{const input=event.target;const type=props.fn.parameters[index].type;if((0,_utils_parameter_values__WEBPACK_IMPORTED_MODULE_1__.isPartialParameterValue)(type,input.value)){setValue(index,input.value);return;}const caret=input.selectionStart-(input.value.length-draft.value[index].length);input.value=draft.value[index];if(input.type==='text')input.setSelectionRange(Math.max(caret,0),Math.max(caret,0));};// Date pickers report an incomplete date as ''; read what they show
+const currentValue=index=>{const input=inputs[index];return input?input.value:draft.value[index];};const checkValue=index=>{const value=currentValue(index);draft.value[index]=value;const error=(0,_utils_parameter_values__WEBPACK_IMPORTED_MODULE_1__.parameterValueError)(props.fn.parameters[index].type,value);errors.value[index]=error;return!error;};// Values that fit their type; anything else keeps the call's old value
+const result=()=>{const args={};props.fn.parameters.forEach((parameter,index)=>{const value=(0,_utils_parameter_values__WEBPACK_IMPORTED_MODULE_1__.parameterValueError)(parameter.type,draft.value[index])?valueOf(parameter):draft.value[index];if(value!=='')args[parameter.name]=value;});return args;};const finish=()=>{if(finished)return;finished=true;emit('save',result());};const cancel=()=>{if(finished)return;finished=true;emit('cancel');};const onKeydown=(index,event)=>{if(event.isComposing)return;if(event.key==='Escape'){event.preventDefault();event.stopPropagation();cancel();return;}if(event.key==='Tab'&&event.shiftKey){event.preventDefault();if(index>0)focus(index-1);return;}// Enter covers the main and numpad keys
+if(event.key!=='Tab'&&event.key!=='Enter')return;event.preventDefault();if(!checkValue(index))return;const next=(0,_utils_parameter_values__WEBPACK_IMPORTED_MODULE_1__.nextParameterIndex)(draft.value,index);if(next===-1)finish();else focus(next);};// Clicking the panel's labels and padding must not count as leaving it
+const keepFocusInside=event=>{if(event.target.closest('input, select'))return;event.preventDefault();const label=event.target.closest('label');if(label){const index=inputs.findIndex(input=>input&&input.id===label.htmlFor);if(index>=0)focus(index);}};const onFocusOut=event=>{if(event.relatedTarget&&root.value&&root.value.contains(event.relatedTarget))return;props.fn.parameters.forEach((parameter,index)=>checkValue(index));finish();};(0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(()=>props.focusIndex,index=>focus(index));(0,vue__WEBPACK_IMPORTED_MODULE_0__.onMounted)(()=>focus(props.focusIndex));return{root,draft,errors,inputId,inputFor,setInput,setValue,onInput,onKeydown,keepFocusInside,onFocusOut};}});
 
 /***/ },
 
@@ -13749,6 +13783,27 @@ validate:{type:Function,default:null},icons:{type:Object,required:true}},setup(p
 // parameter (edit), so renames and removals can update the lines
 const toDraftParameter=parameter=>({key:parameterKey++,name:parameter.name||'',type:parameter.type||'',link:parameter.link||null,originalName:parameter.originalName||'',value:parameter.value||''});const hasLinkedParameters=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>parameters.value.some(p=>p.link));// Keeps a type saved before it was in the list selectable when editing
 const typeOptions=parameter=>parameter.type&&!_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.PARAMETER_TYPES.includes(parameter.type)?[..._utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.PARAMETER_TYPES,parameter.type]:_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.PARAMETER_TYPES;const addParameter=()=>{parameters.value.push(toDraftParameter({}));};const removeParameter=index=>{parameters.value.splice(index,1);};const save=()=>{const result=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.validateFunctionDraft)({name:name.value,description:description.value,parameters:parameters.value});errors.value=result.errors.length===0&&props.validate?props.validate(result.value):result.errors;if(errors.value.length===0)emit('save',result.value);};(0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(()=>props.show,async nextValue=>{if(!nextValue)return;name.value=props.initialName;description.value=props.initialDescription;parameters.value=props.initialParameters.map(toDraftParameter);errors.value=[];await (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)();if(nameInput.value){nameInput.value.focus();nameInput.value.select();}});return{nameInput,name,description,parameters,errors,typeOptions,hasLinkedParameters,addParameter,removeParameter,save};}});
+
+/***/ },
+
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/InsertMenu.vue?vue&type=script&lang=js"
+/*!*****************************************************************************************************************************************************************************************************************!*\
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/InsertMenu.vue?vue&type=script&lang=js ***!
+  \*****************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
+/* harmony import */ var _utils_function_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/function-utils */ "./ui/utils/function-utils.js");
+/**
+ * The green + under the steps (TMD-14): New line (not available yet) or
+ * Function, which lists the recording's functions to insert one.
+ *//* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({emits:['insert-function'],props:{functions:{type:Array,default:()=>[]},icons:{type:Object,required:true}},setup(props,{emit}){const root=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const searchInput=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const functionOption=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const list=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);// null (closed), 'menu' or 'functions'
+const view=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const query=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');const activeIndex=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(0);const matches=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>{const text=query.value.trim().toLowerCase();const sorted=props.functions.slice().sort((a,b)=>a.name.localeCompare(b.name));if(!text)return sorted;// Names that start with the text first, then names that contain it
+return[...sorted.filter(fn=>fn.name.toLowerCase().startsWith(text)),...sorted.filter(fn=>!fn.name.toLowerCase().startsWith(text)&&fn.name.toLowerCase().includes(text))];});(0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(matches,()=>{activeIndex.value=0;});const signature=fn=>(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.formatSignature)(fn,{});const optionId=index=>`insert-function-${index}`;const scrollIntoView=async()=>{await (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)();if(root.value)root.value.scrollIntoView({block:'nearest'});};const onOutsideMouseDown=event=>{if(root.value&&!root.value.contains(event.target))close();};const open=async nextView=>{if(view.value===null)document.addEventListener('mousedown',onOutsideMouseDown);view.value=nextView;await scrollIntoView();};const close=()=>{view.value=null;query.value='';document.removeEventListener('mousedown',onOutsideMouseDown);};const toggle=async()=>{if(view.value!==null){close();return;}await open('menu');if(functionOption.value)functionOption.value.focus();};const showFunctions=async()=>{query.value='';activeIndex.value=0;await open('functions');if(searchInput.value)searchInput.value.focus();};const move=async delta=>{const count=matches.value.length;if(!count)return;activeIndex.value=(activeIndex.value+delta+count)%count;await (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)();const option=list.value&&list.value.children[activeIndex.value];if(option)option.scrollIntoView({block:'nearest'});};const choose=index=>{const fn=matches.value[index];if(!fn)return;close();emit('insert-function',fn.id);};(0,vue__WEBPACK_IMPORTED_MODULE_0__.onUnmounted)(()=>document.removeEventListener('mousedown',onOutsideMouseDown));return{root,searchInput,functionOption,list,view,query,activeIndex,matches,signature,optionId,toggle,close,showFunctions,move,choose};}});
 
 /***/ },
 
@@ -13807,14 +13862,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
 /* harmony import */ var _utils_function_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/function-utils */ "./ui/utils/function-utils.js");
-const MAX_NESTING=20;/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({emits:['toggle-select','delete-step','drag-start','paste-insert','toggle-collapse','edit-function','rename-function','accept-suggestion','dismiss-suggestion'],props:{steps:{type:Array,required:true},selectedStepIds:{type:Object,required:true},hasSelectedSteps:{type:Boolean,required:true},isPasteMode:{type:Boolean,required:true},draggingStepId:{type:String,default:null},icons:{type:Object,required:true},stepText:{type:Function,required:true},// the recording's function library
+/* harmony import */ var _CallArguments_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./CallArguments.vue */ "./ui/components/CallArguments.vue");
+/* harmony import */ var _InsertMenu_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./InsertMenu.vue */ "./ui/components/InsertMenu.vue");
+const MAX_NESTING=20;/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({components:{CallArguments: _CallArguments_vue__WEBPACK_IMPORTED_MODULE_2__["default"],InsertMenu: _InsertMenu_vue__WEBPACK_IMPORTED_MODULE_3__["default"]},emits:['toggle-select','delete-step','drag-start','paste-insert','toggle-collapse','edit-function','rename-function','accept-suggestion','dismiss-suggestion','insert-function','edit-arguments','save-arguments','cancel-arguments'],props:{steps:{type:Array,required:true},selectedStepIds:{type:Object,required:true},hasSelectedSteps:{type:Boolean,required:true},isPasteMode:{type:Boolean,required:true},draggingStepId:{type:String,default:null},icons:{type:Object,required:true},stepText:{type:Function,required:true},// the recording's function library
 functions:{type:Array,default:()=>[]},// the current "make this a function" suggestion, if any
-suggestion:{type:Object,default:null}},setup(props,{emit}){const functionsById=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>new Map(props.functions.map(fn=>[fn.id,fn])));const definitionOf=call=>functionsById.value.get(call.functionId);const callSignature=call=>{const fn=definitionOf(call);return fn?(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.formatSignature)(fn,call.arguments||{}):'Missing function';};const lineCount=call=>{const fn=definitionOf(call);return fn?fn.steps.length:0;};const functionName=functionId=>{const fn=functionsById.value.get(functionId);return fn?fn.name:'function';};// The lines under a call, including the lines of functions it calls,
-// numbered N.x, N.x.y, …
-const callRows=(call,label,depth=0)=>{const fn=definitionOf(call);if(!fn||depth>=MAX_NESTING)return[];const rows=[];fn.steps.forEach((step,index)=>{const childLabel=`${label}.${index+1}`;const key=`${call._uiId||call.id}:${childLabel}`;if(!(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.isFunctionItem)(step)){rows.push({key,depth,text:props.stepText(step,childLabel)});return;}rows.push({key,depth,isCall:true,text:`${childLabel}. ${callSignature(step)}`});rows.push(...callRows({...step,_uiId:key},childLabel,depth+1));});return rows;};const isSuggested=index=>!!props.suggestion&&index>=props.suggestion.start&&index<=props.suggestion.end;const suggestionText=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>{const current=props.suggestion;if(!current)return'';const range=current.start===current.end?`Line ${current.start+1}`:`Lines ${current.start+1}–${current.end+1}`;if(current.kind==='match'){return`${range} repeat ${functionName(current.functionId)}. Use it here?`;}if(current.kind==='wrap'){const names=current.functionIds.map(functionName).join(' → ');return`${names} appear together ${current.count} times. Wrap them in one function?`;}return`${range} look like a form. Turn them into a function?`;});const renamingId=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const renameValue=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');const renameInvalid=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const renameInput=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const startRename=async item=>{const fn=definitionOf(item);if(!fn)return;renamingId.value=item._uiId;renameValue.value=fn.name;renameInvalid.value=false;await (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)();// ref inside v-for resolves to an array
+suggestion:{type:Object,default:null},// the call whose values are being entered: { callId, focusIndex, token }
+argumentEditor:{type:Object,default:null}},setup(props,{emit}){const functionsById=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>new Map(props.functions.map(fn=>[fn.id,fn])));const definitionOf=call=>functionsById.value.get(call.functionId);const callSignature=call=>{const fn=definitionOf(call);return fn?(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.formatSignature)(fn,call.arguments||{}):'Missing function';};const callParameters=call=>(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.signatureParameters)(definitionOf(call),call.arguments||{});const hasValue=(call,parameterIndex)=>{const parameter=definitionOf(call).parameters[parameterIndex];const value=(call.arguments||{})[parameter.name];return typeof value==='string'&&value!=='';};const isEditingArguments=call=>!!props.argumentEditor&&props.argumentEditor.callId===call._uiId&&!!definitionOf(call)&&definitionOf(call).parameters.length>0;const onInsertFunction=functionId=>emit('insert-function',functionId);const lineCount=call=>{const fn=definitionOf(call);return fn?fn.steps.length:0;};const functionName=functionId=>{const fn=functionsById.value.get(functionId);return fn?fn.name:'function';};// The lines under a call, including the lines of functions it calls,
+// numbered N.x, N.x.y, …, with `$name` replaced by the call's values
+const callRows=(call,label,depth=0)=>{const fn=definitionOf(call);if(!fn||depth>=MAX_NESTING)return[];const rows=[];fn.steps.forEach((definitionStep,index)=>{const step=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.bindArguments)(definitionStep,fn,call.arguments||{});const childLabel=`${label}.${index+1}`;const key=`${call._uiId||call.id}:${childLabel}`;if(!(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.isFunctionItem)(step)){rows.push({key,depth,text:props.stepText(step,childLabel)});return;}rows.push({key,depth,isCall:true,text:`${childLabel}. ${callSignature(step)}`});rows.push(...callRows({...step,_uiId:key},childLabel,depth+1));});return rows;};const isSuggested=index=>!!props.suggestion&&index>=props.suggestion.start&&index<=props.suggestion.end;const suggestionText=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>{const current=props.suggestion;if(!current)return'';const range=current.start===current.end?`Line ${current.start+1}`:`Lines ${current.start+1}–${current.end+1}`;if(current.kind==='match'){return`${range} repeat ${functionName(current.functionId)}. Use it here?`;}if(current.kind==='wrap'){const names=current.functionIds.map(functionName).join(' → ');return`${names} appear together ${current.count} times. Wrap them in one function?`;}return`${range} look like a form. Turn them into a function?`;});const renamingId=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const renameValue=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');const renameInvalid=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const renameInput=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const startRename=async item=>{const fn=definitionOf(item);if(!fn)return;renamingId.value=item._uiId;renameValue.value=fn.name;renameInvalid.value=false;await (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)();// ref inside v-for resolves to an array
 const input=Array.isArray(renameInput.value)?renameInput.value[0]:renameInput.value;if(input){input.focus();input.select();}};const cancelRename=()=>{renamingId.value=null;};const commitRename=()=>{if(!renamingId.value)return;const name=renameValue.value.trim();if(!(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.isValidIdentifier)(name)){renameInvalid.value=true;return;}emit('rename-function',renamingId.value,name);renamingId.value=null;};// Blur commits a valid name and discards an invalid one
 const onRenameBlur=()=>{if(!renamingId.value)return;if((0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.isValidIdentifier)(renameValue.value.trim()))commitRename();else cancelRename();};// Shift-click would otherwise extend the page's text selection
-const preventShiftTextSelection=event=>{if(event.shiftKey)event.preventDefault();};return{preventShiftTextSelection,renamingId,renameValue,renameInvalid,renameInput,startRename,cancelRename,commitRename,onRenameBlur,isFunctionItem: _utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.isFunctionItem,callSignature,lineCount,functionName,callRows,isSuggested,suggestionText};}});
+const preventShiftTextSelection=event=>{if(event.shiftKey)event.preventDefault();};return{preventShiftTextSelection,renamingId,renameValue,renameInvalid,renameInput,startRename,cancelRename,commitRename,onRenameBlur,isFunctionItem: _utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.isFunctionItem,definitionOf,callParameters,hasValue,isEditingArguments,onInsertFunction,callSignature,lineCount,functionName,callRows,isSuggested,suggestionText};}});
 
 /***/ },
 
@@ -13826,6 +13884,7 @@ const preventShiftTextSelection=event=>{if(event.shiftKey)event.preventDefault()
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   bindArguments: () => (/* binding */ bindArguments),
 /* harmony export */   callsFunction: () => (/* binding */ callsFunction),
 /* harmony export */   createId: () => (/* binding */ createId),
 /* harmony export */   escapeParameterReferences: () => (/* binding */ escapeParameterReferences),
@@ -13920,6 +13979,15 @@ const MAX_DEPTH=20;/**
  * @param mapper function from a value to its new value
  * @returns {Object} a new item
  */function mapItemValues(item,mapper){if(isFunctionItem(item)){const args={};Object.keys(item.arguments||{}).forEach(name=>{args[name]=mapper(item.arguments[name]);});return{...item,arguments:args};}return{...item,value:mapper(item.value)};}/**
+ * Fills a definition's item with a call's values: each `$name` the call has
+ * a value for is replaced by it; references without a value stay as they
+ * are.
+ *
+ * @param item one of the definition's items (a line or a nested call)
+ * @param fn the called definition
+ * @param args the call's arguments, by parameter name
+ * @returns {Object} a new item
+ */function bindArguments(item,fn,args={}){const names=parameterNames(fn);return mapItemValues(item,value=>replaceParameterReferences(value,names,name=>typeof args[name]==='string'&&args[name]!==''?args[name]:null));}/**
  * Expands items into the recorded lines they stand for, replacing each
  * call's parameter references with its arguments.
  *
@@ -14123,6 +14191,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   PARAMETER_TYPES: () => (/* binding */ PARAMETER_TYPES),
 /* harmony export */   applyParameterEdits: () => (/* binding */ applyParameterEdits),
+/* harmony export */   bindArguments: () => (/* reexport safe */ _common_function_model__WEBPACK_IMPORTED_MODULE_0__.bindArguments),
 /* harmony export */   createCallId: () => (/* binding */ createCallId),
 /* harmony export */   createFunctionId: () => (/* binding */ createFunctionId),
 /* harmony export */   editFunctionDefinition: () => (/* binding */ editFunctionDefinition),
@@ -14133,6 +14202,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   isValidParameterName: () => (/* binding */ isValidParameterName),
 /* harmony export */   linkParameters: () => (/* binding */ linkParameters),
 /* harmony export */   replaceParameterReferences: () => (/* reexport safe */ _common_function_model__WEBPACK_IMPORTED_MODULE_0__.replaceParameterReferences),
+/* harmony export */   signatureParameters: () => (/* binding */ signatureParameters),
 /* harmony export */   splitParameterizableValue: () => (/* binding */ splitParameterizableValue),
 /* harmony export */   suggestParameterType: () => (/* binding */ suggestParameterType),
 /* harmony export */   suggestParameters: () => (/* binding */ suggestParameters),
@@ -14184,7 +14254,15 @@ const PARAMETER_TYPES=['string','char','int','float','double','boolean','date','
  * @param args the call's arguments (by parameter name); defaults to values
  * stored on the parameters
  * @returns {string}
- */function formatSignature(fn,args){const parameters=(fn.parameters||[]).map(p=>{const declaration=p.type?`${p.name}: ${p.type}`:p.name;const value=args?args[p.name]:p.value;return typeof value==='string'&&value?`${declaration} = ${formatSignatureValue(value)}`:declaration;}).join(', ');return`${fn.name}(${parameters})`;}// Commands whose value the user typed or selected, and so may vary per use
+ */function formatSignature(fn,args){return`${fn.name}(${signatureParameters(fn,args).join(', ')})`;}/**
+ * The parameters of a signature as formatted by formatSignature, one string
+ * per parameter, e.g. `['username: string = bob', 'remember']`.
+ *
+ * @param fn the function definition
+ * @param args the call's arguments; defaults to values stored on the
+ * parameters
+ * @returns {string[]}
+ */function signatureParameters(fn,args){return(fn.parameters||[]).map(p=>{const declaration=p.type?`${p.name}: ${p.type}`:p.name;const value=args?args[p.name]:p.value;return typeof value==='string'&&value?`${declaration} = ${formatSignatureValue(value)}`:declaration;});}// Commands whose value the user typed or selected, and so may vary per use
 const PARAMETERIZABLE_COMMANDS=['type','editContent','select','addSelection','removeSelection'];const SELECTION_COMMANDS=['select','addSelection','removeSelection'];const SELECTION_PREFIX=/^(label|value|index|id)=/;const MAX_PARAMETER_NAME_LENGTH=40;// autocomplete tokens that qualify a field rather than name it
 const AUTOCOMPLETE_QUALIFIERS=['on','off','shipping','billing','home','work','mobile','fax','pager','webauthn'];/**
  * Splits a line value into a fixed prefix and the part a parameter may
@@ -14254,6 +14332,77 @@ if(parameter.link)result.link=parameter.link;if(parameter.originalName)result.or
  * @param edit {{name: string, description?: string, parameters: Array<{name: string, type?: string, originalName?: string}>}}
  * @returns {{error: string}|{items: Object[], functions: Object[], copied: Object[]}}
  */function editFunctionDefinition(state,functionId,edit){const fn=state.functions.find(f=>f.id===functionId);if(!fn)return{error:'Function not found.'};const renames=new Map();edit.parameters.forEach(p=>{if(p.originalName)renames.set(p.originalName,p.name);});const removed=fn.parameters.filter(p=>!renames.has(p.name)).map(p=>p.name);const used=referencedNames(fn.steps,fn.parameters.map(p=>p.name));const callsOf=items=>items.filter(item=>(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.isFunctionItem)(item)&&item.functionId===functionId);const topLevelCalls=[...callsOf(state.items),...callsOf(state.copied)];const nested=state.functions.filter(other=>callsOf(other.steps).length>0);const previous=[];for(const parameter of fn.parameters){if(!removed.includes(parameter.name)||!used.has(parameter.name)){previous.push(parameter);continue;}const passedOn=nested.find(other=>callsOf(other.steps).some(call=>(call.arguments||{})[parameter.name]));if(passedOn){return{error:`Parameter "${parameter.name}" can't be removed: ${passedOn.name} passes it a value.`};}const values=Array.from(new Set(topLevelCalls.map(call=>(call.arguments||{})[parameter.name]).filter(value=>typeof value==='string')));if(values.length>1){return{error:`Parameter "${parameter.name}" can't be removed: its uses give it different values.`};}previous.push(values.length?{...parameter,value:values[0]}:parameter);}const edited=applyParameterEdits(fn.steps,previous,edit.parameters);const updateCall=call=>{const args={};Object.keys(call.arguments||{}).forEach(name=>{if(removed.includes(name))return;args[renames.get(name)||name]=call.arguments[name];});return{...call,arguments:args};};const functions=state.functions.map(other=>{if(other.id===functionId){return{...other,name:edit.name,description:typeof edit.description==='string'?edit.description:other.description||'',parameters:edited.parameters.map(({value,...parameter})=>parameter),steps:updateCalls(edited.steps,functionId,updateCall)};}return{...other,steps:updateCalls(other.steps,functionId,updateCall)};});return{items:updateCalls(state.items,functionId,updateCall),functions,copied:updateCalls(state.copied,functionId,updateCall)};}
+
+/***/ },
+
+/***/ "./ui/utils/parameter-values.js"
+/*!**************************************!*\
+  !*** ./ui/utils/parameter-values.js ***!
+  \**************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   isPartialParameterValue: () => (/* binding */ isPartialParameterValue),
+/* harmony export */   nextParameterIndex: () => (/* binding */ nextParameterIndex),
+/* harmony export */   parameterInput: () => (/* binding */ parameterInput),
+/* harmony export */   parameterValueError: () => (/* binding */ parameterValueError),
+/* harmony export */   parseCsvList: () => (/* binding */ parseCsvList)
+/* harmony export */ });
+// Licensed to the Software Freedom Conservancy (SFC) under one
+// or more contributor license agreements.  See the NOTICE file
+// distributed with this work for additional information
+// regarding copyright ownership.  The SFC licenses this file
+// to you under the Apache License, Version 2.0 (the
+// "License"); you may not use this file except in compliance
+// with the License.  You may obtain a copy of the License at
+//
+//   http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing,
+// software distributed under the License is distributed on an
+// "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+// KIND, either express or implied.  See the License for the
+// specific language governing permissions and limitations
+// under the License.
+// Values entered for a function call's parameters (TMD-14). Every value is
+// stored as text; the type decides which input is shown and what it accepts.
+const INT_PATTERN=/^-?\d+$/;const DECIMAL_PATTERN=/^-?(\d+(\.\d+)?|\.\d+)$/;const DATE_PATTERN=/^(\d{4})-(\d{2})-(\d{2})$/;const DATETIME_PATTERN=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(:(\d{2})(\.\d{1,3})?)?$/;const characters=text=>Array.from(text);/**
+ * Which input a parameter type uses. Numbers use text inputs (with a numeric
+ * keyboard hint) because number inputs accept letters in Firefox but not in
+ * Chromium.
+ *
+ * @param type the parameter's type ('' or undefined for any)
+ * @returns {{kind: 'text'|'boolean', inputType: string, inputMode: string, placeholder: string}}
+ */function parameterInput(type){switch(type){case'int':return{kind:'text',inputType:'text',inputMode:'numeric',placeholder:'whole number, e.g. 42'};case'float':case'double':return{kind:'text',inputType:'text',inputMode:'decimal',placeholder:'number, e.g. 3.14'};case'char':return{kind:'text',inputType:'text',inputMode:'text',placeholder:'one character'};case'boolean':return{kind:'boolean',inputType:'',inputMode:'',placeholder:''};case'date':return{kind:'text',inputType:'date',inputMode:'',placeholder:''};case'datetime':return{kind:'text',inputType:'datetime-local',inputMode:'',placeholder:''};case'list':return{kind:'text',inputType:'text',inputMode:'text',placeholder:'a, b, c'};case'json':return{kind:'text',inputType:'text',inputMode:'text',placeholder:'{"key": "value"}'};default:return{kind:'text',inputType:'text',inputMode:'text',placeholder:'text'};}}/**
+ * Whether text could still become a valid value while it is being typed,
+ * e.g. `-` or `3.` for a float. Input that fails this is rejected as typed.
+ *
+ * @param type the parameter's type
+ * @param text the input's text
+ * @returns {boolean}
+ */function isPartialParameterValue(type,text){switch(type){case'int':return /^-?\d*$/.test(text);case'float':case'double':return /^-?\d*\.?\d*$/.test(text);case'char':return characters(text).length<=1;default:return true;}}const isRealDate=(year,month,day)=>{const date=new Date(Date.UTC(Number(year),Number(month)-1,Number(day)));return date.getUTCFullYear()===Number(year)&&date.getUTCMonth()===Number(month)-1&&date.getUTCDate()===Number(day);};/**
+ * Splits one line of comma-separated values. Values are trimmed, and may be
+ * quoted ("a, b") with "" for a quote inside quotes.
+ *
+ * @param text the CSV text
+ * @returns {string[]|null} the values, or null if a quote is not closed
+ */function parseCsvList(text){const values=[];let current='';let quoted=false;let wasQuoted=false;for(let i=0;i<text.length;i++){const char=text[i];if(quoted){if(char==='"'&&text[i+1]==='"'){current+='"';i++;}else if(char==='"'){quoted=false;}else{current+=char;}}else if(char==='"'&&current.trim()===''){quoted=true;wasQuoted=true;current='';}else if(char===','){values.push(wasQuoted?current:current.trim());current='';wasQuoted=false;}else if(!(wasQuoted&&/\s/.test(char))){current+=char;}}if(quoted)return null;values.push(wasQuoted?current:current.trim());return values;}/**
+ * Checks a complete value against its type. An empty value has no error;
+ * it just has not been entered yet.
+ *
+ * @param type the parameter's type
+ * @param value the entered value
+ * @returns {string} an error message, or '' when the value fits
+ */function parameterValueError(type,value){if(typeof value!=='string'||value==='')return'';switch(type){case'int':return INT_PATTERN.test(value)?'':'Enter a whole number.';case'float':case'double':return DECIMAL_PATTERN.test(value)?'':'Enter a number, e.g. 3.14.';case'char':return characters(value).length===1?'':'Enter exactly one character.';case'boolean':return value==='true'||value==='false'?'':'Choose true or false.';case'date':{const match=value.match(DATE_PATTERN);return match&&isRealDate(match[1],match[2],match[3])?'':'Enter a date.';}case'datetime':{const match=value.match(DATETIME_PATTERN);const valid=match&&isRealDate(match[1],match[2],match[3])&&Number(match[4])<24&&Number(match[5])<60&&(match[7]===undefined||Number(match[7])<60);return valid?'':'Enter a date and time.';}case'list':return parseCsvList(value)?'':'Close the quote in the list.';case'json':try{JSON.parse(value);return'';}catch(e){return'Enter valid JSON.';}default:return'';}}/**
+ * Where Tab or Enter goes from a parameter: the next one, and from the last
+ * one, back to the first without a value. -1 means every parameter has a
+ * value and entry is finished.
+ *
+ * @param values the entered values, in parameter order
+ * @param index the parameter being left
+ * @returns {number}
+ */function nextParameterIndex(values,index){if(index<values.length-1)return index+1;return values.findIndex(value=>typeof value!=='string'||value==='');}
 
 /***/ },
 
@@ -14584,6 +14733,7 @@ button:disabled {
   font-weight: 400;
   font-size: 11px;
   color: #777;
+  white-space: nowrap;
 }
 
 .function-rename-input {
@@ -14912,7 +15062,201 @@ select.modal-input {
 .function-description-label {
   margin-top: 10px;
 }
-`, "",{"version":3,"sources":["webpack://./ui/styles/recorder.css"],"names":[],"mappings":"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","sourcesContent":["html,\nbody,\n#app {\n  width: 100%;\n  height: 100%;\n}\n\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  padding: 14px;\n  background: #f7f5f2;\n  color: #1f1f1f;\n}\n\nbody.dragging,\nbody.dragging * {\n  cursor: grabbing !important;\n  user-select: none;\n}\n\n#app {\n  display: flex;\n  flex-direction: column;\n  box-sizing: border-box;\n}\n\nheader {\n  display: flex;\n  justify-content: space-between;\n  margin-bottom: 12px;\n}\n\nh1 {\n  margin: 0;\n  font-size: 16px;\n}\n\n.status {\n  font-size: 12px;\n  color: #555;\n}\n\n.actions {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  gap: 10px;\n  margin-bottom: 12px;\n}\n\nbutton {\n  font-size: 13px;\n  padding: 10px 12px;\n  border-radius: 10px;\n  border: 1px solid #d6d2cc;\n  background: #fff;\n  cursor: pointer;\n}\n\nbutton.primary {\n  background: #1f5d50;\n  color: #fff;\n  border-color: #1f5d50;\n}\n\nbutton.stop {\n  background: #b23b3b;\n  color: #fff;\n  border-color: #b23b3b;\n}\n\nbutton.pause {\n  background: #b48a2f;\n  color: #fff;\n  border-color: #b48a2f;\n}\n\nbutton:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n\n.bulk-actions {\n  display: flex;\n  gap: 8px;\n  margin: -2px 0 12px;\n  padding: 8px 10px;\n  border-radius: 10px;\n  border: 1px solid #e2ddd5;\n  background: #fff;\n  opacity: 0;\n  transform: translateY(-6px);\n  max-height: 0;\n  overflow: hidden;\n  pointer-events: none;\n  transition: opacity 180ms ease, transform 220ms ease, max-height 220ms ease,\n    margin 220ms ease, padding 220ms ease;\n}\n\n.bulk-actions.is-visible {\n  opacity: 1;\n  transform: translateY(0);\n  max-height: 60px;\n  pointer-events: auto;\n}\n\n.bulk-actions:not(.is-visible) {\n  margin: 0;\n  padding-top: 0;\n  padding-bottom: 0;\n  border-width: 0;\n}\n\n.bulk-icon-btn {\n  width: 30px;\n  height: 30px;\n  padding: 0;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n}\n\n.bulk-icon-btn svg,\n.step-delete svg,\n.step-edit svg,\n.step-handle svg,\n.paste-insert svg,\n.function-toggle svg,\n.function-param-remove svg {\n  width: 13px;\n  height: 13px;\n  pointer-events: none;\n}\n\n.bulk-icon-btn.bulk-delete {\n  color: var(--color-stop);\n  border-color: var(--border-color-stop);\n  background: var(--bg-color-stop-soft);\n}\n\n.bulk-icon-btn.bulk-copy {\n  color: var(--color-copy);\n  border-color: var(--border-color-copy);\n  background: var(--bg-color-copy-soft);\n}\n\n.bulk-icon-btn.bulk-cut {\n  color: var(--color-cut);\n  border-color: var(--border-color-cut);\n  background: var(--bg-color-cut-soft);\n}\n\n.bulk-icon-btn.bulk-paste {\n  color: var(--color-primary);\n  border-color: var(--border-color-primary);\n  background: var(--bg-color-primary-soft);\n}\n\n.bulk-icon-btn.bulk-paste.active {\n  box-shadow: 0 0 0 2px hsla(167, 62%, 82%, 0.9);\n}\n\n.bulk-function-wrap {\n  display: inline-flex;\n}\n\n.bulk-function-wrap[hidden] {\n  display: none;\n}\n\n.bulk-icon-btn.bulk-function {\n  width: auto;\n  padding: 0 8px;\n  color: var(--color-function);\n  border-color: var(--border-color-function);\n  background: var(--bg-color-function-soft);\n}\n\n/* Let the wrapper receive hover so its tooltip shows in every browser */\n.bulk-icon-btn.bulk-function:disabled {\n  pointer-events: none;\n}\n\n.fx-label {\n  font-family: Georgia, 'Times New Roman', serif;\n  font-style: italic;\n  font-size: 14px;\n}\n\n.bulk-icon-btn.bulk-close {\n  margin-left: auto;\n  color: #6b6257;\n  background: #f8f6f2;\n}\n\n.steps {\n  flex: 1;\n  min-height: 180px;\n  background: #fff;\n  border: 1px solid #e2ddd5;\n  border-radius: 10px;\n  padding: 10px;\n  overflow: auto;\n  font-size: 12px;\n}\n\n.step-item {\n  position: relative;\n}\n\n.step {\n  display: flex;\n  gap: 10px;\n  align-items: flex-start;\n  padding: 7px 6px;\n  border-bottom: 1px dashed #eee6dc;\n}\n\n.step-item.selected {\n  background: #f4efe5;\n}\n\n.step-item.dragging {\n  opacity: 0.72;\n  background: #f1ece2;\n}\n\n.function-block {\n  border-left: 3px solid var(--border-color-function);\n}\n\n.function-header {\n  align-items: center;\n  background: var(--bg-color-function-soft);\n}\n\n.step-item.selected .function-header {\n  background: transparent;\n}\n\n.function-toggle {\n  width: 20px;\n  height: 20px;\n  padding: 0;\n  border: none;\n  background: transparent;\n  color: var(--color-function);\n}\n\n.function-title {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--color-function);\n  font-weight: 600;\n}\n\n.function-signature {\n  cursor: text;\n}\n\n.function-count {\n  font-weight: 400;\n  font-size: 11px;\n  color: #777;\n}\n\n.function-rename-input {\n  flex: 1;\n  min-width: 0;\n  font: inherit;\n  padding: 2px 6px;\n  border-radius: 6px;\n  border: 1px solid var(--border-color-function);\n}\n\n.function-rename-input.invalid {\n  border-color: var(--color-stop);\n  outline-color: var(--color-stop);\n}\n\n/* Indent past the checkbox and toggle so children read as nested; nested\n   calls add their own indent inline */\n.function-child {\n  padding-left: 64px;\n  color: #444;\n}\n\n.function-child-call {\n  color: var(--color-function);\n  font-weight: 600;\n}\n\n/* Lines a suggestion is about, and its tooltip under the last of them */\n.step-item.suggested {\n  background: var(--bg-color-function-soft);\n}\n\n.suggestion-tip {\n  position: relative;\n  margin: 8px 6px 10px;\n  padding: 10px 12px;\n  border: 1px solid var(--border-color-function);\n  border-radius: 8px;\n  background: #fff;\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);\n  font-size: 12px;\n}\n\n/* Arrow pointing at the line above */\n.suggestion-tip::before {\n  content: '';\n  position: absolute;\n  top: -6px;\n  left: 20px;\n  width: 10px;\n  height: 10px;\n  background: #fff;\n  border-left: 1px solid var(--border-color-function);\n  border-top: 1px solid var(--border-color-function);\n  transform: rotate(45deg);\n}\n\n.suggestion-text {\n  color: #1f1f1f;\n}\n\n.suggestion-detail {\n  margin-top: 2px;\n  color: #777;\n}\n\n.suggestion-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin-top: 8px;\n}\n\n.suggestion-actions button {\n  padding: 4px 10px;\n  font-size: 12px;\n}\n\n.function-description {\n  resize: vertical;\n  font: inherit;\n  margin-bottom: 4px;\n}\n\n.step-select {\n  width: 18px;\n  padding-top: 2px;\n}\n\n.step-checkbox {\n  opacity: 0;\n  pointer-events: none;\n}\n\n.step:hover .step-checkbox,\n.steps.show-checkboxes .step-checkbox {\n  opacity: 1;\n  pointer-events: auto;\n}\n\n.step-text {\n  flex: 1;\n  min-width: 0;\n  word-break: break-word;\n}\n\n.step-controls {\n  display: flex;\n  gap: 6px;\n}\n\n.step-delete,\n.step-edit,\n.step-handle {\n  width: 26px;\n  height: 24px;\n  padding: 0;\n  border-radius: 6px;\n}\n\n.step-handle {\n  cursor: grab;\n}\n\n.paste-insert {\n  position: absolute;\n  left: 50%;\n  width: 20px;\n  height: 20px;\n  border-radius: 50%;\n  padding: 0;\n  opacity: 0;\n  pointer-events: none;\n  border: 1px solid var(--border-color-primary);\n  background: var(--bg-color-primary-soft);\n  color: var(--color-primary);\n  transform: translateX(-50%);\n}\n\n.paste-insert-before {\n  top: -10px;\n}\n\n.paste-insert-after {\n  bottom: -10px;\n}\n\n.step-item.paste-target:hover .paste-insert {\n  opacity: 1;\n  pointer-events: auto;\n}\n\n.empty {\n  color: #777;\n  font-style: italic;\n}\n\n.hint {\n  font-size: 11px;\n  color: #666;\n  margin-top: 8px;\n}\n\n.modal {\n  position: fixed;\n  inset: 0;\n  display: none;\n  align-items: center;\n  justify-content: center;\n}\n\n.modal.show {\n  display: flex;\n}\n\n.modal-backdrop {\n  position: absolute;\n  inset: 0;\n  background: rgba(0, 0, 0, 0.25);\n}\n\n.modal-card {\n  position: relative;\n  z-index: 1;\n  width: 420px;\n  background: #fff;\n  border: 1px solid #e2ddd5;\n  border-radius: 12px;\n  padding: 14px;\n}\n\n.modal-title {\n  font-size: 14px;\n  margin-bottom: 8px;\n}\n\n.modal-label {\n  display: block;\n  font-size: 12px;\n  color: #555;\n  margin-bottom: 6px;\n}\n\n.modal-input {\n  width: 100%;\n  box-sizing: border-box;\n  padding: 8px 10px;\n  border-radius: 8px;\n  border: 1px solid #d6d2cc;\n}\n\n.modal-input {\n  background-color: #fff;\n  color: #1f1f1f;\n}\n\n/* Replace the native select styling (grey in Chromium) with our own arrow\n   so the dropdown matches the text inputs in every browser */\nselect.modal-input {\n  appearance: none;\n  padding-right: 28px;\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23555' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\");\n  background-repeat: no-repeat;\n  background-position: right 10px center;\n  cursor: pointer;\n}\n\n.modal-actions {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n  margin-top: 12px;\n}\n\n.modal-check {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  margin-top: 10px;\n  font-size: 12px;\n  color: #444;\n}\n\n.function-modal {\n  width: 460px;\n  max-width: calc(100vw - 28px);\n}\n\n.function-params-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin-top: 12px;\n}\n\n.function-params-header .modal-label {\n  margin-bottom: 0;\n}\n\n.function-param-add {\n  padding: 4px 8px;\n  font-size: 12px;\n  border-radius: 8px;\n  color: var(--color-function);\n  border-color: var(--border-color-function);\n  background: var(--bg-color-function-soft);\n}\n\n.function-params-empty {\n  margin-top: 6px;\n  font-size: 12px;\n  color: #777;\n  font-style: italic;\n}\n\n.function-param {\n  display: grid;\n  grid-template-columns: 1fr 1fr 30px;\n  gap: 6px;\n  margin-top: 6px;\n}\n\n.function-param-columns {\n  margin-top: 8px;\n  font-size: 11px;\n  color: #555;\n}\n\n.function-param-columns + .function-param {\n  margin-top: 4px;\n}\n\n.function-param-hint {\n  grid-column: 1 / -1;\n  margin-top: -2px;\n  font-size: 11px;\n  color: #777;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.function-params-note {\n  margin-top: 8px;\n  font-size: 11px;\n  color: #555;\n}\n\n.function-param-remove {\n  width: 30px;\n  padding: 0;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n}\n\n.function-errors {\n  margin: 10px 0 0;\n  padding-left: 0;\n  list-style-type: none;\n  font-size: 12px;\n  color: var(--color-stop);\n}\n\n.function-description-label {\n  margin-top: 10px;\n}\n"],"sourceRoot":""}]);
+
+/* Parameters in a call's signature; click one to enter its value */
+.function-argument {
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.function-argument:hover {
+  background: #fff;
+  text-decoration: underline dotted;
+}
+
+.function-argument.missing {
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* Inline value entry for a call (TMD-14) */
+.call-arguments {
+  margin: 4px 6px 6px 54px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color-function);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.call-argument {
+  display: grid;
+  grid-template-columns: minmax(80px, 30%) 1fr;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.call-argument + .call-argument {
+  margin-top: 6px;
+}
+
+.call-argument-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.call-argument-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-function);
+  font-weight: 600;
+}
+
+.call-argument-type {
+  font-size: 11px;
+  color: #777;
+}
+
+.call-argument-input {
+  min-width: 0;
+  padding: 5px 8px;
+  font: inherit;
+}
+
+.call-argument.missing .call-argument-input {
+  border-style: dashed;
+}
+
+.call-argument.invalid .call-argument-input {
+  border-color: var(--color-stop);
+  outline-color: var(--color-stop);
+}
+
+.call-argument-error {
+  grid-column: 2;
+  font-size: 11px;
+  color: var(--color-stop);
+}
+
+.call-arguments-hint {
+  margin-top: 8px;
+  font-size: 11px;
+  color: #777;
+}
+
+/* The green + under the steps, and its dropdown */
+/* Centred under the steps, with its dropdown centred below it */
+.insert-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 6px 4px;
+}
+
+.insert-button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.insert-button svg {
+  width: 13px;
+  height: 13px;
+  pointer-events: none;
+}
+
+.insert-button[aria-expanded='true'] {
+  box-shadow: 0 0 0 3px var(--border-color-primary);
+}
+
+.insert-dropdown {
+  margin-top: 6px;
+  width: 260px;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid #e2ddd5;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.insert-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  text-align: left;
+  font-size: 12px;
+}
+
+.insert-option:not(:disabled):hover,
+.insert-option:focus-visible {
+  background: var(--bg-color-primary-soft);
+}
+
+.insert-option-note {
+  font-size: 11px;
+  color: #777;
+}
+
+.insert-functions {
+  width: 320px;
+}
+
+.insert-search {
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.insert-empty {
+  padding: 8px 6px 4px;
+  color: #777;
+  font-style: italic;
+}
+
+.insert-function-list {
+  margin: 4px 0 0;
+  padding: 0;
+  max-height: 180px;
+  overflow: auto;
+  list-style: none;
+}
+
+.insert-function {
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.insert-function.active {
+  background: var(--bg-color-function-soft);
+}
+
+.insert-function-signature {
+  color: var(--color-function);
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.insert-function-description {
+  margin-top: 2px;
+  font-size: 11px;
+  color: #666;
+}
+`, "",{"version":3,"sources":["webpack://./ui/styles/recorder.css"],"names":[],"mappings":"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","sourcesContent":["html,\nbody,\n#app {\n  width: 100%;\n  height: 100%;\n}\n\n*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  padding: 14px;\n  background: #f7f5f2;\n  color: #1f1f1f;\n}\n\nbody.dragging,\nbody.dragging * {\n  cursor: grabbing !important;\n  user-select: none;\n}\n\n#app {\n  display: flex;\n  flex-direction: column;\n  box-sizing: border-box;\n}\n\nheader {\n  display: flex;\n  justify-content: space-between;\n  margin-bottom: 12px;\n}\n\nh1 {\n  margin: 0;\n  font-size: 16px;\n}\n\n.status {\n  font-size: 12px;\n  color: #555;\n}\n\n.actions {\n  display: grid;\n  grid-template-columns: repeat(4, 1fr);\n  gap: 10px;\n  margin-bottom: 12px;\n}\n\nbutton {\n  font-size: 13px;\n  padding: 10px 12px;\n  border-radius: 10px;\n  border: 1px solid #d6d2cc;\n  background: #fff;\n  cursor: pointer;\n}\n\nbutton.primary {\n  background: #1f5d50;\n  color: #fff;\n  border-color: #1f5d50;\n}\n\nbutton.stop {\n  background: #b23b3b;\n  color: #fff;\n  border-color: #b23b3b;\n}\n\nbutton.pause {\n  background: #b48a2f;\n  color: #fff;\n  border-color: #b48a2f;\n}\n\nbutton:disabled {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n\n.bulk-actions {\n  display: flex;\n  gap: 8px;\n  margin: -2px 0 12px;\n  padding: 8px 10px;\n  border-radius: 10px;\n  border: 1px solid #e2ddd5;\n  background: #fff;\n  opacity: 0;\n  transform: translateY(-6px);\n  max-height: 0;\n  overflow: hidden;\n  pointer-events: none;\n  transition: opacity 180ms ease, transform 220ms ease, max-height 220ms ease,\n    margin 220ms ease, padding 220ms ease;\n}\n\n.bulk-actions.is-visible {\n  opacity: 1;\n  transform: translateY(0);\n  max-height: 60px;\n  pointer-events: auto;\n}\n\n.bulk-actions:not(.is-visible) {\n  margin: 0;\n  padding-top: 0;\n  padding-bottom: 0;\n  border-width: 0;\n}\n\n.bulk-icon-btn {\n  width: 30px;\n  height: 30px;\n  padding: 0;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n}\n\n.bulk-icon-btn svg,\n.step-delete svg,\n.step-edit svg,\n.step-handle svg,\n.paste-insert svg,\n.function-toggle svg,\n.function-param-remove svg {\n  width: 13px;\n  height: 13px;\n  pointer-events: none;\n}\n\n.bulk-icon-btn.bulk-delete {\n  color: var(--color-stop);\n  border-color: var(--border-color-stop);\n  background: var(--bg-color-stop-soft);\n}\n\n.bulk-icon-btn.bulk-copy {\n  color: var(--color-copy);\n  border-color: var(--border-color-copy);\n  background: var(--bg-color-copy-soft);\n}\n\n.bulk-icon-btn.bulk-cut {\n  color: var(--color-cut);\n  border-color: var(--border-color-cut);\n  background: var(--bg-color-cut-soft);\n}\n\n.bulk-icon-btn.bulk-paste {\n  color: var(--color-primary);\n  border-color: var(--border-color-primary);\n  background: var(--bg-color-primary-soft);\n}\n\n.bulk-icon-btn.bulk-paste.active {\n  box-shadow: 0 0 0 2px hsla(167, 62%, 82%, 0.9);\n}\n\n.bulk-function-wrap {\n  display: inline-flex;\n}\n\n.bulk-function-wrap[hidden] {\n  display: none;\n}\n\n.bulk-icon-btn.bulk-function {\n  width: auto;\n  padding: 0 8px;\n  color: var(--color-function);\n  border-color: var(--border-color-function);\n  background: var(--bg-color-function-soft);\n}\n\n/* Let the wrapper receive hover so its tooltip shows in every browser */\n.bulk-icon-btn.bulk-function:disabled {\n  pointer-events: none;\n}\n\n.fx-label {\n  font-family: Georgia, 'Times New Roman', serif;\n  font-style: italic;\n  font-size: 14px;\n}\n\n.bulk-icon-btn.bulk-close {\n  margin-left: auto;\n  color: #6b6257;\n  background: #f8f6f2;\n}\n\n.steps {\n  flex: 1;\n  min-height: 180px;\n  background: #fff;\n  border: 1px solid #e2ddd5;\n  border-radius: 10px;\n  padding: 10px;\n  overflow: auto;\n  font-size: 12px;\n}\n\n.step-item {\n  position: relative;\n}\n\n.step {\n  display: flex;\n  gap: 10px;\n  align-items: flex-start;\n  padding: 7px 6px;\n  border-bottom: 1px dashed #eee6dc;\n}\n\n.step-item.selected {\n  background: #f4efe5;\n}\n\n.step-item.dragging {\n  opacity: 0.72;\n  background: #f1ece2;\n}\n\n.function-block {\n  border-left: 3px solid var(--border-color-function);\n}\n\n.function-header {\n  align-items: center;\n  background: var(--bg-color-function-soft);\n}\n\n.step-item.selected .function-header {\n  background: transparent;\n}\n\n.function-toggle {\n  width: 20px;\n  height: 20px;\n  padding: 0;\n  border: none;\n  background: transparent;\n  color: var(--color-function);\n}\n\n.function-title {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  color: var(--color-function);\n  font-weight: 600;\n}\n\n.function-signature {\n  cursor: text;\n}\n\n.function-count {\n  font-weight: 400;\n  font-size: 11px;\n  color: #777;\n  white-space: nowrap;\n}\n\n.function-rename-input {\n  flex: 1;\n  min-width: 0;\n  font: inherit;\n  padding: 2px 6px;\n  border-radius: 6px;\n  border: 1px solid var(--border-color-function);\n}\n\n.function-rename-input.invalid {\n  border-color: var(--color-stop);\n  outline-color: var(--color-stop);\n}\n\n/* Indent past the checkbox and toggle so children read as nested; nested\n   calls add their own indent inline */\n.function-child {\n  padding-left: 64px;\n  color: #444;\n}\n\n.function-child-call {\n  color: var(--color-function);\n  font-weight: 600;\n}\n\n/* Lines a suggestion is about, and its tooltip under the last of them */\n.step-item.suggested {\n  background: var(--bg-color-function-soft);\n}\n\n.suggestion-tip {\n  position: relative;\n  margin: 8px 6px 10px;\n  padding: 10px 12px;\n  border: 1px solid var(--border-color-function);\n  border-radius: 8px;\n  background: #fff;\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);\n  font-size: 12px;\n}\n\n/* Arrow pointing at the line above */\n.suggestion-tip::before {\n  content: '';\n  position: absolute;\n  top: -6px;\n  left: 20px;\n  width: 10px;\n  height: 10px;\n  background: #fff;\n  border-left: 1px solid var(--border-color-function);\n  border-top: 1px solid var(--border-color-function);\n  transform: rotate(45deg);\n}\n\n.suggestion-text {\n  color: #1f1f1f;\n}\n\n.suggestion-detail {\n  margin-top: 2px;\n  color: #777;\n}\n\n.suggestion-actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n  margin-top: 8px;\n}\n\n.suggestion-actions button {\n  padding: 4px 10px;\n  font-size: 12px;\n}\n\n.function-description {\n  resize: vertical;\n  font: inherit;\n  margin-bottom: 4px;\n}\n\n.step-select {\n  width: 18px;\n  padding-top: 2px;\n}\n\n.step-checkbox {\n  opacity: 0;\n  pointer-events: none;\n}\n\n.step:hover .step-checkbox,\n.steps.show-checkboxes .step-checkbox {\n  opacity: 1;\n  pointer-events: auto;\n}\n\n.step-text {\n  flex: 1;\n  min-width: 0;\n  word-break: break-word;\n}\n\n.step-controls {\n  display: flex;\n  gap: 6px;\n}\n\n.step-delete,\n.step-edit,\n.step-handle {\n  width: 26px;\n  height: 24px;\n  padding: 0;\n  border-radius: 6px;\n}\n\n.step-handle {\n  cursor: grab;\n}\n\n.paste-insert {\n  position: absolute;\n  left: 50%;\n  width: 20px;\n  height: 20px;\n  border-radius: 50%;\n  padding: 0;\n  opacity: 0;\n  pointer-events: none;\n  border: 1px solid var(--border-color-primary);\n  background: var(--bg-color-primary-soft);\n  color: var(--color-primary);\n  transform: translateX(-50%);\n}\n\n.paste-insert-before {\n  top: -10px;\n}\n\n.paste-insert-after {\n  bottom: -10px;\n}\n\n.step-item.paste-target:hover .paste-insert {\n  opacity: 1;\n  pointer-events: auto;\n}\n\n.empty {\n  color: #777;\n  font-style: italic;\n}\n\n.hint {\n  font-size: 11px;\n  color: #666;\n  margin-top: 8px;\n}\n\n.modal {\n  position: fixed;\n  inset: 0;\n  display: none;\n  align-items: center;\n  justify-content: center;\n}\n\n.modal.show {\n  display: flex;\n}\n\n.modal-backdrop {\n  position: absolute;\n  inset: 0;\n  background: rgba(0, 0, 0, 0.25);\n}\n\n.modal-card {\n  position: relative;\n  z-index: 1;\n  width: 420px;\n  background: #fff;\n  border: 1px solid #e2ddd5;\n  border-radius: 12px;\n  padding: 14px;\n}\n\n.modal-title {\n  font-size: 14px;\n  margin-bottom: 8px;\n}\n\n.modal-label {\n  display: block;\n  font-size: 12px;\n  color: #555;\n  margin-bottom: 6px;\n}\n\n.modal-input {\n  width: 100%;\n  box-sizing: border-box;\n  padding: 8px 10px;\n  border-radius: 8px;\n  border: 1px solid #d6d2cc;\n}\n\n.modal-input {\n  background-color: #fff;\n  color: #1f1f1f;\n}\n\n/* Replace the native select styling (grey in Chromium) with our own arrow\n   so the dropdown matches the text inputs in every browser */\nselect.modal-input {\n  appearance: none;\n  padding-right: 28px;\n  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23555' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\");\n  background-repeat: no-repeat;\n  background-position: right 10px center;\n  cursor: pointer;\n}\n\n.modal-actions {\n  display: flex;\n  justify-content: flex-end;\n  gap: 8px;\n  margin-top: 12px;\n}\n\n.modal-check {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  margin-top: 10px;\n  font-size: 12px;\n  color: #444;\n}\n\n.function-modal {\n  width: 460px;\n  max-width: calc(100vw - 28px);\n}\n\n.function-params-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  margin-top: 12px;\n}\n\n.function-params-header .modal-label {\n  margin-bottom: 0;\n}\n\n.function-param-add {\n  padding: 4px 8px;\n  font-size: 12px;\n  border-radius: 8px;\n  color: var(--color-function);\n  border-color: var(--border-color-function);\n  background: var(--bg-color-function-soft);\n}\n\n.function-params-empty {\n  margin-top: 6px;\n  font-size: 12px;\n  color: #777;\n  font-style: italic;\n}\n\n.function-param {\n  display: grid;\n  grid-template-columns: 1fr 1fr 30px;\n  gap: 6px;\n  margin-top: 6px;\n}\n\n.function-param-columns {\n  margin-top: 8px;\n  font-size: 11px;\n  color: #555;\n}\n\n.function-param-columns + .function-param {\n  margin-top: 4px;\n}\n\n.function-param-hint {\n  grid-column: 1 / -1;\n  margin-top: -2px;\n  font-size: 11px;\n  color: #777;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.function-params-note {\n  margin-top: 8px;\n  font-size: 11px;\n  color: #555;\n}\n\n.function-param-remove {\n  width: 30px;\n  padding: 0;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n}\n\n.function-errors {\n  margin: 10px 0 0;\n  padding-left: 0;\n  list-style-type: none;\n  font-size: 12px;\n  color: var(--color-stop);\n}\n\n.function-description-label {\n  margin-top: 10px;\n}\n\n/* Parameters in a call's signature; click one to enter its value */\n.function-argument {\n  cursor: pointer;\n  border-radius: 4px;\n}\n\n.function-argument:hover {\n  background: #fff;\n  text-decoration: underline dotted;\n}\n\n.function-argument.missing {\n  font-weight: 400;\n  font-style: italic;\n}\n\n/* Inline value entry for a call (TMD-14) */\n.call-arguments {\n  margin: 4px 6px 6px 54px;\n  padding: 8px 10px;\n  border: 1px solid var(--border-color-function);\n  border-radius: 8px;\n  background: #fff;\n}\n\n.call-argument {\n  display: grid;\n  grid-template-columns: minmax(80px, 30%) 1fr;\n  align-items: center;\n  gap: 4px 8px;\n}\n\n.call-argument + .call-argument {\n  margin-top: 6px;\n}\n\n.call-argument-label {\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  cursor: pointer;\n}\n\n.call-argument-name {\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n  color: var(--color-function);\n  font-weight: 600;\n}\n\n.call-argument-type {\n  font-size: 11px;\n  color: #777;\n}\n\n.call-argument-input {\n  min-width: 0;\n  padding: 5px 8px;\n  font: inherit;\n}\n\n.call-argument.missing .call-argument-input {\n  border-style: dashed;\n}\n\n.call-argument.invalid .call-argument-input {\n  border-color: var(--color-stop);\n  outline-color: var(--color-stop);\n}\n\n.call-argument-error {\n  grid-column: 2;\n  font-size: 11px;\n  color: var(--color-stop);\n}\n\n.call-arguments-hint {\n  margin-top: 8px;\n  font-size: 11px;\n  color: #777;\n}\n\n/* The green + under the steps, and its dropdown */\n/* Centred under the steps, with its dropdown centred below it */\n.insert-menu {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  padding: 8px 6px 4px;\n}\n\n.insert-button {\n  width: 28px;\n  height: 28px;\n  padding: 0;\n  border-radius: 50%;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  color: #fff;\n  background: var(--color-primary);\n  border-color: var(--color-primary);\n}\n\n.insert-button svg {\n  width: 13px;\n  height: 13px;\n  pointer-events: none;\n}\n\n.insert-button[aria-expanded='true'] {\n  box-shadow: 0 0 0 3px var(--border-color-primary);\n}\n\n.insert-dropdown {\n  margin-top: 6px;\n  width: 260px;\n  max-width: 100%;\n  padding: 4px;\n  border: 1px solid #e2ddd5;\n  border-radius: 8px;\n  background: #fff;\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);\n}\n\n.insert-option {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  width: 100%;\n  padding: 7px 10px;\n  border: none;\n  border-radius: 6px;\n  background: transparent;\n  text-align: left;\n  font-size: 12px;\n}\n\n.insert-option:not(:disabled):hover,\n.insert-option:focus-visible {\n  background: var(--bg-color-primary-soft);\n}\n\n.insert-option-note {\n  font-size: 11px;\n  color: #777;\n}\n\n.insert-functions {\n  width: 320px;\n}\n\n.insert-search {\n  padding: 6px 8px;\n  font-size: 12px;\n}\n\n.insert-empty {\n  padding: 8px 6px 4px;\n  color: #777;\n  font-style: italic;\n}\n\n.insert-function-list {\n  margin: 4px 0 0;\n  padding: 0;\n  max-height: 180px;\n  overflow: auto;\n  list-style: none;\n}\n\n.insert-function {\n  padding: 6px 8px;\n  border-radius: 6px;\n  cursor: pointer;\n}\n\n.insert-function.active {\n  background: var(--bg-color-function-soft);\n}\n\n.insert-function-signature {\n  color: var(--color-function);\n  font-weight: 600;\n  word-break: break-word;\n}\n\n.insert-function-description {\n  margin-top: 2px;\n  font-size: 11px;\n  color: #666;\n}\n"],"sourceRoot":""}]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -15518,6 +15862,34 @@ if (false) // removed by dead control flow
 
 /***/ },
 
+/***/ "./ui/components/CallArguments.vue"
+/*!*****************************************!*\
+  !*** ./ui/components/CallArguments.vue ***!
+  \*****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _CallArguments_vue_vue_type_template_id_6c62cf3c__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./CallArguments.vue?vue&type=template&id=6c62cf3c */ "./ui/components/CallArguments.vue?vue&type=template&id=6c62cf3c");
+/* harmony import */ var _CallArguments_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./CallArguments.vue?vue&type=script&lang=js */ "./ui/components/CallArguments.vue?vue&type=script&lang=js");
+/* harmony import */ var _node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/dist/exportHelper.js */ "../../../node_modules/vue-loader/dist/exportHelper.js");
+
+
+
+
+;
+const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_CallArguments_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_CallArguments_vue_vue_type_template_id_6c62cf3c__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/CallArguments.vue"]])
+/* hot reload */
+if (false) // removed by dead control flow
+{}
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
+
+/***/ },
+
 /***/ "./ui/components/FunctionModal.vue"
 /*!*****************************************!*\
   !*** ./ui/components/FunctionModal.vue ***!
@@ -15537,6 +15909,34 @@ __webpack_require__.r(__webpack_exports__);
 
 ;
 const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_FunctionModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_FunctionModal_vue_vue_type_template_id_4d204dd9__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/FunctionModal.vue"]])
+/* hot reload */
+if (false) // removed by dead control flow
+{}
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
+
+/***/ },
+
+/***/ "./ui/components/InsertMenu.vue"
+/*!**************************************!*\
+  !*** ./ui/components/InsertMenu.vue ***!
+  \**************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _InsertMenu_vue_vue_type_template_id_20c8f9c4__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./InsertMenu.vue?vue&type=template&id=20c8f9c4 */ "./ui/components/InsertMenu.vue?vue&type=template&id=20c8f9c4");
+/* harmony import */ var _InsertMenu_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./InsertMenu.vue?vue&type=script&lang=js */ "./ui/components/InsertMenu.vue?vue&type=script&lang=js");
+/* harmony import */ var _node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/dist/exportHelper.js */ "../../../node_modules/vue-loader/dist/exportHelper.js");
+
+
+
+
+;
+const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_InsertMenu_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_InsertMenu_vue_vue_type_template_id_20c8f9c4__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/InsertMenu.vue"]])
 /* hot reload */
 if (false) // removed by dead control flow
 {}
@@ -15688,6 +16088,21 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
+/***/ "./ui/components/CallArguments.vue?vue&type=script&lang=js"
+/*!*****************************************************************!*\
+  !*** ./ui/components/CallArguments.vue?vue&type=script&lang=js ***!
+  \*****************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_CallArguments_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_CallArguments_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./CallArguments.vue?vue&type=script&lang=js */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/CallArguments.vue?vue&type=script&lang=js");
+ 
+
+/***/ },
+
 /***/ "./ui/components/FunctionModal.vue?vue&type=script&lang=js"
 /*!*****************************************************************!*\
   !*** ./ui/components/FunctionModal.vue?vue&type=script&lang=js ***!
@@ -15699,6 +16114,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_FunctionModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
 /* harmony export */ });
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_FunctionModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./FunctionModal.vue?vue&type=script&lang=js */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/FunctionModal.vue?vue&type=script&lang=js");
+ 
+
+/***/ },
+
+/***/ "./ui/components/InsertMenu.vue?vue&type=script&lang=js"
+/*!**************************************************************!*\
+  !*** ./ui/components/InsertMenu.vue?vue&type=script&lang=js ***!
+  \**************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_InsertMenu_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_InsertMenu_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./InsertMenu.vue?vue&type=script&lang=js */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/InsertMenu.vue?vue&type=script&lang=js");
  
 
 /***/ },
@@ -15793,6 +16223,21 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ },
 
+/***/ "./ui/components/CallArguments.vue?vue&type=template&id=6c62cf3c"
+/*!***********************************************************************!*\
+  !*** ./ui/components/CallArguments.vue?vue&type=template&id=6c62cf3c ***!
+  \***********************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_CallArguments_vue_vue_type_template_id_6c62cf3c__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_CallArguments_vue_vue_type_template_id_6c62cf3c__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./CallArguments.vue?vue&type=template&id=6c62cf3c */ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/CallArguments.vue?vue&type=template&id=6c62cf3c");
+
+
+/***/ },
+
 /***/ "./ui/components/FunctionModal.vue?vue&type=template&id=4d204dd9"
 /*!***********************************************************************!*\
   !*** ./ui/components/FunctionModal.vue?vue&type=template&id=4d204dd9 ***!
@@ -15804,6 +16249,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_FunctionModal_vue_vue_type_template_id_4d204dd9__WEBPACK_IMPORTED_MODULE_0__.render)
 /* harmony export */ });
 /* harmony import */ var _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_FunctionModal_vue_vue_type_template_id_4d204dd9__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./FunctionModal.vue?vue&type=template&id=4d204dd9 */ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/FunctionModal.vue?vue&type=template&id=4d204dd9");
+
+
+/***/ },
+
+/***/ "./ui/components/InsertMenu.vue?vue&type=template&id=20c8f9c4"
+/*!********************************************************************!*\
+  !*** ./ui/components/InsertMenu.vue?vue&type=template&id=20c8f9c4 ***!
+  \********************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_InsertMenu_vue_vue_type_template_id_20c8f9c4__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_InsertMenu_vue_vue_type_template_id_20c8f9c4__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./InsertMenu.vue?vue&type=template&id=20c8f9c4 */ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/InsertMenu.vue?vue&type=template&id=20c8f9c4");
 
 
 /***/ },
@@ -15918,6 +16378,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
       steps: $setup.uiSteps,
       functions: $setup.functions,
       suggestion: $setup.suggestion,
+      "argument-editor": $setup.argumentEditor,
       "selected-step-ids": $setup.selectedStepIds,
       "has-selected-steps": $setup.hasSelectedSteps,
       "is-paste-mode": $setup.isPasteMode,
@@ -15932,8 +16393,12 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
       onEditFunction: $setup.openEditFunctionModal,
       onRenameFunction: $setup.renameFunction,
       onAcceptSuggestion: $setup.acceptSuggestion,
-      onDismissSuggestion: $setup.dismissSuggestion
-    }, null, 8 /* PROPS */, ["steps", "functions", "suggestion", "selected-step-ids", "has-selected-steps", "is-paste-mode", "dragging-step-id", "icons", "step-text", "onToggleSelect", "onDeleteStep", "onDragStart", "onPasteInsert", "onToggleCollapse", "onEditFunction", "onRenameFunction", "onAcceptSuggestion", "onDismissSuggestion"]),
+      onDismissSuggestion: $setup.dismissSuggestion,
+      onInsertFunction: $setup.insertFunction,
+      onEditArguments: $setup.openArgumentEditor,
+      onSaveArguments: $setup.saveArguments,
+      onCancelArguments: $setup.closeArgumentEditor
+    }, null, 8 /* PROPS */, ["steps", "functions", "suggestion", "argument-editor", "selected-step-ids", "has-selected-steps", "is-paste-mode", "dragging-step-id", "icons", "step-text", "onToggleSelect", "onDeleteStep", "onDragStart", "onPasteInsert", "onToggleCollapse", "onEditFunction", "onRenameFunction", "onAcceptSuggestion", "onDismissSuggestion", "onInsertFunction", "onEditArguments", "onSaveArguments", "onCancelArguments"]),
     _cache[2] || (_cache[2] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", { class: "hint" }, "Recording opens in a new browser window.", -1 /* CACHED */)),
     (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_StartModal, {
       show: $setup.showModal,
@@ -16049,6 +16514,93 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
       innerHTML: $props.icons.close
     }, null, 8 /* PROPS */, _hoisted_8)
   ], 10 /* CLASS, PROPS */, _hoisted_1))
+}
+
+/***/ },
+
+/***/ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/CallArguments.vue?vue&type=template&id=6c62cf3c"
+/*!*******************************************************************************************************************************************************************************************************************************!*\
+  !*** ../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/CallArguments.vue?vue&type=template&id=6c62cf3c ***!
+  \*******************************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
+
+
+const _hoisted_1 = ["aria-label"]
+const _hoisted_2 = ["for"]
+const _hoisted_3 = { class: "call-argument-name" }
+const _hoisted_4 = { class: "call-argument-type" }
+const _hoisted_5 = ["id", "value", "onChange", "onKeydown"]
+const _hoisted_6 = ["id", "type", "inputmode", "placeholder", "value", "onInput", "onKeydown"]
+const _hoisted_7 = {
+  key: 2,
+  class: "call-argument-error",
+  role: "alert"
+}
+
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
+    ref: "root",
+    class: "call-arguments",
+    role: "group",
+    "aria-label": `Values for ${$props.fn.name}`,
+    onMousedown: _cache[0] || (_cache[0] = (...args) => ($setup.keepFocusInside && $setup.keepFocusInside(...args))),
+    onFocusout: _cache[1] || (_cache[1] = (...args) => ($setup.onFocusOut && $setup.onFocusOut(...args)))
+  }, [
+    ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)($props.fn.parameters, (parameter, index) => {
+      return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
+        key: parameter.name,
+        class: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["call-argument", { invalid: !!$setup.errors[index], missing: !$setup.draft[index] }])
+      }, [
+        (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", {
+          class: "call-argument-label",
+          for: $setup.inputId(index)
+        }, [
+          (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_3, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(parameter.name), 1 /* TEXT */),
+          (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_4, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(parameter.type || 'any'), 1 /* TEXT */)
+        ], 8 /* PROPS */, _hoisted_2),
+        ($setup.inputFor(parameter).kind === 'boolean')
+          ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("select", {
+              key: 0,
+              id: $setup.inputId(index),
+              ref_for: true,
+              ref: el => $setup.setInput(index, el),
+              class: "modal-input call-argument-input",
+              value: $setup.draft[index],
+              onChange: $event => ($setup.setValue(index, $event.target.value)),
+              onKeydown: $event => ($setup.onKeydown(index, $event))
+            }, [...(_cache[2] || (_cache[2] = [
+              (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("option", { value: "" }, null, -1 /* CACHED */),
+              (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("option", { value: "true" }, "true", -1 /* CACHED */),
+              (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("option", { value: "false" }, "false", -1 /* CACHED */)
+            ]))], 40 /* PROPS, NEED_HYDRATION */, _hoisted_5))
+          : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("input", {
+              key: 1,
+              id: $setup.inputId(index),
+              ref_for: true,
+              ref: el => $setup.setInput(index, el),
+              class: "modal-input call-argument-input",
+              type: $setup.inputFor(parameter).inputType,
+              inputmode: $setup.inputFor(parameter).inputMode || null,
+              placeholder: $setup.inputFor(parameter).placeholder,
+              value: $setup.draft[index],
+              autocomplete: "off",
+              spellcheck: "false",
+              onInput: $event => ($setup.onInput(index, $event)),
+              onKeydown: $event => ($setup.onKeydown(index, $event))
+            }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_6)),
+        ($setup.errors[index])
+          ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_7, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.errors[index]), 1 /* TEXT */))
+          : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)
+      ], 2 /* CLASS */))
+    }), 128 /* KEYED_FRAGMENT */)),
+    _cache[3] || (_cache[3] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", { class: "call-arguments-hint" }, " Tab or Enter: next value · Shift+Tab: back · Esc: cancel ", -1 /* CACHED */))
+  ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1))
 }
 
 /***/ },
@@ -16241,6 +16793,137 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 
 /***/ },
 
+/***/ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/InsertMenu.vue?vue&type=template&id=20c8f9c4"
+/*!****************************************************************************************************************************************************************************************************************************!*\
+  !*** ../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/InsertMenu.vue?vue&type=template&id=20c8f9c4 ***!
+  \****************************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
+
+
+const _hoisted_1 = ["aria-expanded", "innerHTML"]
+const _hoisted_2 = {
+  key: 0,
+  class: "insert-dropdown",
+  role: "menu"
+}
+const _hoisted_3 = {
+  key: 1,
+  class: "insert-dropdown insert-functions"
+}
+const _hoisted_4 = ["aria-activedescendant"]
+const _hoisted_5 = {
+  key: 0,
+  class: "insert-empty"
+}
+const _hoisted_6 = {
+  key: 1,
+  class: "insert-empty"
+}
+const _hoisted_7 = {
+  key: 2,
+  ref: "list",
+  class: "insert-function-list",
+  role: "listbox"
+}
+const _hoisted_8 = ["id", "aria-selected", "onMouseenter", "onClick"]
+const _hoisted_9 = { class: "insert-function-signature" }
+const _hoisted_10 = {
+  key: 0,
+  class: "insert-function-description"
+}
+
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
+    ref: "root",
+    class: "insert-menu",
+    onKeydown: _cache[7] || (_cache[7] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)((...args) => ($setup.close && $setup.close(...args)), ["prevent","stop"]), ["esc"]))
+  }, [
+    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+      class: "insert-button",
+      type: "button",
+      title: "Insert a line or function",
+      "aria-haspopup": "menu",
+      "aria-expanded": $setup.view !== null,
+      onClick: _cache[0] || (_cache[0] = (...args) => ($setup.toggle && $setup.toggle(...args))),
+      innerHTML: $props.icons.plus
+    }, null, 8 /* PROPS */, _hoisted_1),
+    ($setup.view === 'menu')
+      ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_2, [
+          _cache[8] || (_cache[8] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+            class: "insert-option",
+            type: "button",
+            role: "menuitem",
+            disabled: "",
+            title: "Coming once recorded lines can be edited (TMD-13)"
+          }, [
+            (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" New line "),
+            (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", { class: "insert-option-note" }, "coming soon")
+          ], -1 /* CACHED */)),
+          (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+            ref: "functionOption",
+            class: "insert-option",
+            type: "button",
+            role: "menuitem",
+            onClick: _cache[1] || (_cache[1] = (...args) => ($setup.showFunctions && $setup.showFunctions(...args)))
+          }, " Function ", 512 /* NEED_PATCH */)
+        ]))
+      : ($setup.view === 'functions')
+        ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_3, [
+            (0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
+              ref: "searchInput",
+              "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => (($setup.query) = $event)),
+              class: "modal-input insert-search",
+              placeholder: "Search functions",
+              "aria-label": "Search functions",
+              autocomplete: "off",
+              spellcheck: "false",
+              role: "combobox",
+              "aria-autocomplete": "list",
+              "aria-activedescendant": $setup.matches.length ? $setup.optionId($setup.activeIndex) : null,
+              onKeydown: [
+                _cache[3] || (_cache[3] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($event => ($setup.move(1)), ["prevent"]), ["down"])),
+                _cache[4] || (_cache[4] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($event => ($setup.move(-1)), ["prevent"]), ["up"])),
+                _cache[5] || (_cache[5] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($event => ($setup.choose($setup.activeIndex)), ["prevent"]), ["enter"]))
+              ]
+            }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_4), [
+              [vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, $setup.query]
+            ]),
+            ($props.functions.length === 0)
+              ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_5, " No functions in this recording yet. Select lines and use f(x) to create one. "))
+              : ($setup.matches.length === 0)
+                ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_6, "No functions match."))
+                : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("ul", _hoisted_7, [
+                    ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)($setup.matches, (fn, index) => {
+                      return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("li", {
+                        id: $setup.optionId(index),
+                        key: fn.id,
+                        class: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["insert-function", { active: index === $setup.activeIndex }]),
+                        role: "option",
+                        "aria-selected": index === $setup.activeIndex,
+                        onMousedown: _cache[6] || (_cache[6] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(() => {}, ["prevent"])),
+                        onMouseenter: $event => ($setup.activeIndex = index),
+                        onClick: $event => ($setup.choose(index))
+                      }, [
+                        (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_9, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.signature(fn)), 1 /* TEXT */),
+                        (fn.description)
+                          ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_10, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(fn.description), 1 /* TEXT */))
+                          : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)
+                      ], 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_8))
+                    }), 128 /* KEYED_FRAGMENT */))
+                  ], 512 /* NEED_PATCH */))
+          ]))
+        : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)
+  ], 544 /* NEED_HYDRATION, NEED_PATCH */))
+}
+
+/***/ },
+
 /***/ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/RecorderControls.vue?vue&type=template&id=0754b2a0"
 /*!**********************************************************************************************************************************************************************************************************************************!*\
   !*** ../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/RecorderControls.vue?vue&type=template&id=0754b2a0 ***!
@@ -16400,30 +17083,42 @@ const _hoisted_4 = { class: "step-select" }
 const _hoisted_5 = ["checked", "onClick"]
 const _hoisted_6 = ["title", "aria-expanded", "onClick", "innerHTML"]
 const _hoisted_7 = { class: "step-text function-title" }
-const _hoisted_8 = ["onDblclick"]
-const _hoisted_9 = { class: "function-count" }
-const _hoisted_10 = { class: "step-controls" }
-const _hoisted_11 = ["onClick", "innerHTML"]
-const _hoisted_12 = ["onClick", "innerHTML"]
-const _hoisted_13 = ["onMousedown", "innerHTML"]
-const _hoisted_14 = { class: "step-text" }
-const _hoisted_15 = { class: "step-controls" }
-const _hoisted_16 = ["onClick", "innerHTML"]
-const _hoisted_17 = ["onMousedown", "innerHTML"]
-const _hoisted_18 = { class: "step-text" }
-const _hoisted_19 = {
-  key: 3,
+const _hoisted_8 = {
+  key: 1,
+  class: "function-signature"
+}
+const _hoisted_9 = {
+  key: 2,
+  class: "function-signature"
+}
+const _hoisted_10 = ["onDblclick"]
+const _hoisted_11 = ["onClick"]
+const _hoisted_12 = { class: "function-count" }
+const _hoisted_13 = { class: "step-controls" }
+const _hoisted_14 = ["onClick", "innerHTML"]
+const _hoisted_15 = ["onClick", "innerHTML"]
+const _hoisted_16 = ["onMousedown", "innerHTML"]
+const _hoisted_17 = { class: "step-text" }
+const _hoisted_18 = { class: "step-controls" }
+const _hoisted_19 = ["onClick", "innerHTML"]
+const _hoisted_20 = ["onMousedown", "innerHTML"]
+const _hoisted_21 = { class: "step-text" }
+const _hoisted_22 = {
+  key: 4,
   class: "suggestion-tip",
   role: "status"
 }
-const _hoisted_20 = { class: "suggestion-text" }
-const _hoisted_21 = {
+const _hoisted_23 = { class: "suggestion-text" }
+const _hoisted_24 = {
   key: 0,
   class: "suggestion-detail"
 }
-const _hoisted_22 = { class: "suggestion-actions" }
+const _hoisted_25 = { class: "suggestion-actions" }
 
 function render(_ctx, _cache, $props, $setup, $data, $options) {
+  const _component_CallArguments = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("CallArguments")
+  const _component_InsertMenu = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("InsertMenu")
+
   return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
     class: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["steps", { 'show-checkboxes': $props.hasSelectedSteps }])
   }, [
@@ -16501,98 +17196,135 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
                           [vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, $setup.renameValue]
                         ])
                       ], 64 /* STABLE_FRAGMENT */))
-                    : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", {
-                        key: 1,
-                        class: "function-signature",
-                        title: "Double-click to rename",
-                        onDblclick: $event => ($setup.startRename(item))
-                      }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(index + 1) + ". " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.callSignature(item)), 41 /* TEXT, PROPS, NEED_HYDRATION */, _hoisted_8)),
-                  (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_9, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.lineCount(item)) + " line" + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.lineCount(item) === 1 ? '' : 's'), 1 /* TEXT */)
+                    : (!$setup.definitionOf(item))
+                      ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_8, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(index + 1) + ". Missing function", 1 /* TEXT */))
+                      : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_9, [
+                          (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
+                            class: "function-name",
+                            title: "Double-click to rename",
+                            onDblclick: $event => ($setup.startRename(item))
+                          }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(index + 1) + ". " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.definitionOf(item).name), 41 /* TEXT, PROPS, NEED_HYDRATION */, _hoisted_10),
+                          _cache[10] || (_cache[10] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)("(", -1 /* CACHED */)),
+                          ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)($setup.callParameters(item), (text, parameterIndex) => {
+                            return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, { key: parameterIndex }, [
+                              (parameterIndex > 0)
+                                ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, { key: 0 }, [
+                                    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(", ")
+                                  ], 64 /* STABLE_FRAGMENT */))
+                                : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true),
+                              (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
+                                class: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["function-argument", { missing: !$setup.hasValue(item, parameterIndex) }]),
+                                title: "Click to enter a value",
+                                onClick: $event => (_ctx.$emit('edit-arguments', item._uiId, parameterIndex))
+                              }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(text), 11 /* TEXT, CLASS, PROPS */, _hoisted_11)
+                            ], 64 /* STABLE_FRAGMENT */))
+                          }), 128 /* KEYED_FRAGMENT */)),
+                          _cache[11] || (_cache[11] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(")", -1 /* CACHED */))
+                        ])),
+                  (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_12, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.lineCount(item)) + " line" + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.lineCount(item) === 1 ? '' : 's'), 1 /* TEXT */)
                 ]),
-                (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_10, [
+                (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_13, [
                   (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
                     class: "step-edit",
                     title: "Edit function",
                     onClick: $event => (_ctx.$emit('edit-function', item._uiId)),
                     innerHTML: $props.icons.pen
-                  }, null, 8 /* PROPS */, _hoisted_11),
+                  }, null, 8 /* PROPS */, _hoisted_14),
                   (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
                     class: "step-delete",
                     title: "Delete function",
                     onClick: $event => (_ctx.$emit('delete-step', item._uiId)),
                     innerHTML: $props.icons.trash
-                  }, null, 8 /* PROPS */, _hoisted_12),
+                  }, null, 8 /* PROPS */, _hoisted_15),
                   (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
                     class: "step-handle",
                     title: "Drag to reorder",
                     onMousedown: $event => (_ctx.$emit('drag-start', $event, item._uiId)),
                     innerHTML: $props.icons.grip
-                  }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_13)
+                  }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_16)
                 ])
               ], 64 /* STABLE_FRAGMENT */))
             : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, { key: 1 }, [
-                (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_14, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($props.stepText(item, `${index + 1}`)), 1 /* TEXT */),
-                (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_15, [
+                (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_17, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($props.stepText(item, `${index + 1}`)), 1 /* TEXT */),
+                (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_18, [
                   (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
                     class: "step-delete",
                     title: "Delete step",
                     onClick: $event => (_ctx.$emit('delete-step', item._uiId)),
                     innerHTML: $props.icons.trash
-                  }, null, 8 /* PROPS */, _hoisted_16),
+                  }, null, 8 /* PROPS */, _hoisted_19),
                   (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
                     class: "step-handle",
                     title: "Drag to reorder",
                     onMousedown: $event => (_ctx.$emit('drag-start', $event, item._uiId)),
                     innerHTML: $props.icons.grip
-                  }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_17)
+                  }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_20)
                 ])
               ], 64 /* STABLE_FRAGMENT */))
         ], 2 /* CLASS */),
+        ($setup.isFunctionItem(item) && $setup.isEditingArguments(item))
+          ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_CallArguments, {
+              key: $props.argumentEditor.token,
+              fn: $setup.definitionOf(item),
+              values: item.arguments || {},
+              "focus-index": $props.argumentEditor.focusIndex,
+              onSave: $event => (_ctx.$emit('save-arguments', item._uiId, $event)),
+              onCancel: _cache[5] || (_cache[5] = $event => (_ctx.$emit('cancel-arguments')))
+            }, null, 8 /* PROPS */, ["fn", "values", "focus-index", "onSave"]))
+          : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true),
         ($setup.isFunctionItem(item) && !item.collapsed)
-          ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, { key: 2 }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)($setup.callRows(item, `${index + 1}`), (row) => {
+          ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, { key: 3 }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)($setup.callRows(item, `${index + 1}`), (row) => {
               return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
                 key: row.key,
                 class: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["step function-child", { 'function-child-call': row.isCall }]),
                 style: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeStyle)({ paddingLeft: `${64 + row.depth * 16}px` })
               }, [
-                (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_18, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(row.text), 1 /* TEXT */)
+                (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_21, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(row.text), 1 /* TEXT */)
               ], 6 /* CLASS, STYLE */))
             }), 128 /* KEYED_FRAGMENT */))
           : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true),
         ($props.suggestion && $props.suggestion.end === index)
-          ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_19, [
-              (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_20, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.suggestionText), 1 /* TEXT */),
+          ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_22, [
+              (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_23, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.suggestionText), 1 /* TEXT */),
               ($props.suggestion.kind === 'form' && $props.suggestion.groupLabel)
-                ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_21, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($props.suggestion.groupLabel), 1 /* TEXT */))
+                ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_24, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($props.suggestion.groupLabel), 1 /* TEXT */))
                 : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true),
-              (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_22, [
+              (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_25, [
                 ($props.suggestion.kind === 'match')
                   ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, { key: 0 }, [
                       (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
                         class: "primary",
                         type: "button",
-                        onClick: _cache[5] || (_cache[5] = $event => (_ctx.$emit('accept-suggestion', 'use')))
+                        onClick: _cache[6] || (_cache[6] = $event => (_ctx.$emit('accept-suggestion', 'use')))
                       }, " Use " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.functionName($props.suggestion.functionId)), 1 /* TEXT */),
                       (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
                         type: "button",
-                        onClick: _cache[6] || (_cache[6] = $event => (_ctx.$emit('accept-suggestion', 'create')))
+                        onClick: _cache[7] || (_cache[7] = $event => (_ctx.$emit('accept-suggestion', 'create')))
                       }, "Add as new")
                     ], 64 /* STABLE_FRAGMENT */))
                   : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("button", {
                       key: 1,
                       class: "primary",
                       type: "button",
-                      onClick: _cache[7] || (_cache[7] = $event => (_ctx.$emit('accept-suggestion', 'create')))
+                      onClick: _cache[8] || (_cache[8] = $event => (_ctx.$emit('accept-suggestion', 'create')))
                     }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($props.suggestion.kind === 'wrap' ? 'Wrap in function' : 'Create function'), 1 /* TEXT */)),
                 (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
                   type: "button",
-                  onClick: _cache[8] || (_cache[8] = $event => (_ctx.$emit('dismiss-suggestion')))
+                  onClick: _cache[9] || (_cache[9] = $event => (_ctx.$emit('dismiss-suggestion')))
                 }, "Dismiss")
               ])
             ]))
           : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)
       ], 2 /* CLASS */))
-    }), 128 /* KEYED_FRAGMENT */))
+    }), 128 /* KEYED_FRAGMENT */)),
+    ($props.steps.length > 0)
+      ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_InsertMenu, {
+          key: 1,
+          functions: $props.functions,
+          icons: $props.icons,
+          onInsertFunction: $setup.onInsertFunction
+        }, null, 8 /* PROPS */, ["functions", "icons", "onInsertFunction"]))
+      : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)
   ], 2 /* CLASS */))
 }
 

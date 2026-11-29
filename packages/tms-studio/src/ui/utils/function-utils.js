@@ -25,6 +25,7 @@ import {
 } from '../../common/function-model'
 
 export {
+  bindArguments,
   escapeParameterReferences,
   isFunctionItem,
   replaceParameterReferences,
@@ -103,16 +104,26 @@ const formatSignatureValue = value =>
  * @returns {string}
  */
 export function formatSignature(fn, args) {
-  const parameters = (fn.parameters || [])
-    .map(p => {
-      const declaration = p.type ? `${p.name}: ${p.type}` : p.name
-      const value = args ? args[p.name] : p.value
-      return typeof value === 'string' && value
-        ? `${declaration} = ${formatSignatureValue(value)}`
-        : declaration
-    })
-    .join(', ')
-  return `${fn.name}(${parameters})`
+  return `${fn.name}(${signatureParameters(fn, args).join(', ')})`
+}
+
+/**
+ * The parameters of a signature as formatted by formatSignature, one string
+ * per parameter, e.g. `['username: string = bob', 'remember']`.
+ *
+ * @param fn the function definition
+ * @param args the call's arguments; defaults to values stored on the
+ * parameters
+ * @returns {string[]}
+ */
+export function signatureParameters(fn, args) {
+  return (fn.parameters || []).map(p => {
+    const declaration = p.type ? `${p.name}: ${p.type}` : p.name
+    const value = args ? args[p.name] : p.value
+    return typeof value === 'string' && value
+      ? `${declaration} = ${formatSignatureValue(value)}`
+      : declaration
+  })
 }
 
 // Commands whose value the user typed or selected, and so may vary per use

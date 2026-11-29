@@ -1,0 +1,195 @@
+<template>
+  <div ref="root" class="insert-menu" @keydown.esc.prevent.stop="close">
+    <button
+      class="insert-button"
+      type="button"
+      title="Insert a line or function"
+      aria-haspopup="menu"
+      :aria-expanded="view !== null"
+      @click="toggle"
+      v-html="icons.plus"
+    ></button>
+
+    <div v-if="view === 'menu'" class="insert-dropdown" role="menu">
+      <button
+        class="insert-option"
+        type="button"
+        role="menuitem"
+        disabled
+        title="Coming once recorded lines can be edited (TMD-13)"
+      >
+        New line <span class="insert-option-note">coming soon</span>
+      </button>
+      <button
+        ref="functionOption"
+        class="insert-option"
+        type="button"
+        role="menuitem"
+        @click="showFunctions"
+      >
+        Function
+      </button>
+    </div>
+
+    <div v-else-if="view === 'functions'" class="insert-dropdown insert-functions">
+      <input
+        ref="searchInput"
+        v-model="query"
+        class="modal-input insert-search"
+        placeholder="Search functions"
+        aria-label="Search functions"
+        autocomplete="off"
+        spellcheck="false"
+        role="combobox"
+        aria-autocomplete="list"
+        :aria-activedescendant="matches.length ? optionId(activeIndex) : null"
+        @keydown.down.prevent="move(1)"
+        @keydown.up.prevent="move(-1)"
+        @keydown.enter.prevent="choose(activeIndex)"
+      />
+      <div v-if="functions.length === 0" class="insert-empty">
+        No functions in this recording yet. Select lines and use f(x) to create one.
+      </div>
+      <div v-else-if="matches.length === 0" class="insert-empty">No functions match.</div>
+      <ul v-else ref="list" class="insert-function-list" role="listbox">
+        <li
+          v-for="(fn, index) in matches"
+          :id="optionId(index)"
+          :key="fn.id"
+          class="insert-function"
+          :class="{ active: index === activeIndex }"
+          role="option"
+          :aria-selected="index === activeIndex"
+          @mousedown.prevent
+          @mouseenter="activeIndex = index"
+          @click="choose(index)"
+        >
+          <div class="insert-function-signature">{{ signature(fn) }}</div>
+          <div v-if="fn.description" class="insert-function-description">
+            {{ fn.description }}
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</template>
+
+<script>
+import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
+import { formatSignature } from '../utils/function-utils'
+
+/**
+ * The green + under the steps (TMD-14): New line (not available yet) or
+ * Function, which lists the recording's functions to insert one.
+ */
+export default {
+  emits: ['insert-function'],
+  props: {
+    functions: { type: Array, default: () => [] },
+    icons: { type: Object, required: true },
+  },
+  setup(props, { emit }) {
+    const root = ref(null)
+    const searchInput = ref(null)
+    const functionOption = ref(null)
+    const list = ref(null)
+    // null (closed), 'menu' or 'functions'
+    const view = ref(null)
+    const query = ref('')
+    const activeIndex = ref(0)
+
+    const matches = computed(() => {
+      const text = query.value.trim().toLowerCase()
+      const sorted = props.functions.slice().sort((a, b) => a.name.localeCompare(b.name))
+      if (!text) return sorted
+      // Names that start with the text first, then names that contain it
+      return [
+        ...sorted.filter(fn => fn.name.toLowerCase().startsWith(text)),
+        ...sorted.filter(
+          fn => !fn.name.toLowerCase().startsWith(text) && fn.name.toLowerCase().includes(text)
+        ),
+      ]
+    })
+
+    watch(matches, () => {
+      activeIndex.value = 0
+    })
+
+    const signature = fn => formatSignature(fn, {})
+    const optionId = index => `insert-function-${index}`
+
+    const scrollIntoView = async () => {
+      await nextTick()
+      if (root.value) root.value.scrollIntoView({ block: 'nearest' })
+    }
+
+    const onOutsideMouseDown = event => {
+      if (root.value && !root.value.contains(event.target)) close()
+    }
+
+    const open = async nextView => {
+      if (view.value === null) document.addEventListener('mousedown', onOutsideMouseDown)
+      view.value = nextView
+      await scrollIntoView()
+    }
+
+    const close = () => {
+      view.value = null
+      query.value = ''
+      document.removeEventListener('mousedown', onOutsideMouseDown)
+    }
+
+    const toggle = async () => {
+      if (view.value !== null) {
+        close()
+        return
+      }
+      await open('menu')
+      if (functionOption.value) functionOption.value.focus()
+    }
+
+    const showFunctions = async () => {
+      query.value = ''
+      activeIndex.value = 0
+      await open('functions')
+      if (searchInput.value) searchInput.value.focus()
+    }
+
+    const move = async delta => {
+      const count = matches.value.length
+      if (!count) return
+      activeIndex.value = (activeIndex.value + delta + count) % count
+      await nextTick()
+      const option = list.value && list.value.children[activeIndex.value]
+      if (option) option.scrollIntoView({ block: 'nearest' })
+    }
+
+    const choose = index => {
+      const fn = matches.value[index]
+      if (!fn) return
+      close()
+      emit('insert-function', fn.id)
+    }
+
+    onUnmounted(() => document.removeEventListener('mousedown', onOutsideMouseDown))
+
+    return {
+      root,
+      searchInput,
+      functionOption,
+      list,
+      view,
+      query,
+      activeIndex,
+      matches,
+      signature,
+      optionId,
+      toggle,
+      close,
+      showFunctions,
+      move,
+      choose,
+    }
+  },
+}
+</script>
