@@ -1,5 +1,12 @@
 # AGENTS.md - Development Guide for TestMate Studio
 
+## Top Priority: Never Commit
+
+- **Never commit, push or open pull requests.** The maintainer does all of that themselves.
+- Don't offer to commit either. At the end of a task, leave the changes uncommitted and list what changed and on which branch.
+- Creating a branch to work on is fine.
+- The only exception: when the maintainer explicitly tells you to commit, push or open a pull request, do exactly that. Otherwise follow these rules to the letter.
+
 ## Build Commands
 
 ### Building All Packages

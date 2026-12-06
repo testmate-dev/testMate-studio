@@ -502,8 +502,7 @@ handlers.push([
 // © Shuo-Heng Shih, SideeX Team
 let nowNode = 0,
   mouseoverLocator,
-  nodeInsertedLocator,
-  nodeInsertedAttrChange
+  nodeInsertedLocator
 handlers.push([
   'mouseOver',
   'mouseover',
@@ -514,11 +513,11 @@ handlers.push([
         // Counting every element is O(page size); only do it when the count
         // will be compared, not on every mouseover
         nowNode = window.document.documentElement.getElementsByTagName('*').length
+        // Locators are built only if the hover gets recorded (it made new
+        // nodes appear); building them on every mouseover blocked large pages
         nodeInsertedLocator = event.target
-        nodeInsertedAttrChange = locatorBuilders.buildAll(event.target)
         setTimeout(() => {
           nodeInsertedLocator = undefined
-          nodeInsertedAttrChange = undefined
         }, 500)
       }
       //drop target overlapping
@@ -598,10 +597,9 @@ observers.push([
         nodeInsertedLocator = undefined
       }
       if (nodeInsertedLocator) {
-        this.record('mouseOver', nodeInsertedAttrChange, '')
+        this.record('mouseOver', locatorBuilders.buildAll(nodeInsertedLocator), '')
         mouseoutLocator = nodeInsertedLocator
         nodeInsertedLocator = undefined
-        nodeInsertedAttrChange = undefined
         mouseoverLocator = undefined
       }
     }

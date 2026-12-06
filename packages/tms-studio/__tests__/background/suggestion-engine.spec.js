@@ -76,6 +76,38 @@ describe('SuggestionEngine', () => {
     })
   })
 
+  it('matches an existing function on commit across a click on a label', () => {
+    const label = { command: 'click', target: [['css=.text-sm']], value: '', context: { isFillable: false, isButton: false, groupKey: 'id=demo', groupKind: 'form' } }
+    const button = { command: 'click', target: [['id=go']], value: '', context: { isFillable: false, isButton: true, submitsForm: true, groupKey: 'id=demo', groupKind: 'form' } }
+    const demo = (first, notes) => [
+      field('id=first', first, { groupKey: 'id=demo' }),
+      field('id=last', 'Cooper', { groupKey: 'id=demo' }),
+      label,
+      field('id=notes', notes, { groupKey: 'id=demo' }),
+      button,
+    ]
+    const demoFn = {
+      id: 'fn-demo',
+      name: 'bookDemo',
+      parameters: [{ name: 'first' }, { name: 'notes' }],
+      steps: demo('$first', '$notes').map(({ command, target, value }) => ({ command, target, value })),
+    }
+    // A line on the next page lands before the commit is examined, so only
+    // the commit check (not the trailing check) can find the match
+    const nextPage = { command: 'click', target: [['linkText=Home']], value: '' }
+    const items = [...demo('Ann', 'hi'), nextPage]
+    const engine = new SuggestionEngine()
+    expect(engine.afterRecord(items, [demoFn])).toBe(false)
+    expect(engine.afterCommit(items, [demoFn], { trigger: 'submit', groupKey: 'id=demo' })).toBe(true)
+    expect(engine.suggestion).toMatchObject({
+      kind: 'match',
+      functionId: 'fn-demo',
+      start: 0,
+      end: 4,
+      arguments: { first: 'Ann', notes: 'hi' },
+    })
+  })
+
   it('drops a suggestion whose lines were changed', () => {
     const engine = new SuggestionEngine()
     const items = loginLines('alice', 'y')
