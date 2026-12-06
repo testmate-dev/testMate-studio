@@ -373,6 +373,135 @@ function same(path, input) {
 
 /***/ },
 
+/***/ "./common/selector-stability.js"
+/*!**************************************!*\
+  !*** ./common/selector-stability.js ***!
+  \**************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   GENERATED_VALUE_PATTERNS: () => (/* binding */ GENERATED_VALUE_PATTERNS),
+/* harmony export */   STABLE_ATTRIBUTES: () => (/* binding */ STABLE_ATTRIBUTES),
+/* harmony export */   TEST_ATTRIBUTES: () => (/* binding */ TEST_ATTRIBUTES),
+/* harmony export */   compactPath: () => (/* binding */ compactPath),
+/* harmony export */   isDynamicValue: () => (/* binding */ isDynamicValue),
+/* harmony export */   isStableClass: () => (/* binding */ isStableClass),
+/* harmony export */   isUtilityClass: () => (/* binding */ isUtilityClass),
+/* harmony export */   rankLocators: () => (/* binding */ rankLocators),
+/* harmony export */   renderCssPath: () => (/* binding */ renderCssPath),
+/* harmony export */   renderXPath: () => (/* binding */ renderXPath),
+/* harmony export */   scoreLocator: () => (/* binding */ scoreLocator)
+/* harmony export */ });
+// Licensed to the Software Freedom Conservancy (SFC) under one
+// or more contributor license agreements.  See the NOTICE file
+// distributed with this work for additional information
+// regarding copyright ownership.  The SFC licenses this file
+// to you under the Apache License, Version 2.0 (the
+// "License"); you may not use this file except in compliance
+// with the License.  You may obtain a copy of the License at
+//
+//   http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing,
+// software distributed under the License is distributed on an
+// "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+// KIND, either express or implied.  See the License for the
+// specific language governing permissions and limitations
+// under the License.
+// Heuristics that rank recorded locators by how likely they are to keep
+// finding the same element after the page changes. Every locator handed in
+// already finds the recorded element, so ranking only changes which one
+// playback tries first.
+/** Attributes added for testing, strongest first */const TEST_ATTRIBUTES=['data-testid','data-test-id','data-test','data-cy','data-qa'];/** Attributes worth using in a CSS selector when their value is stable */const STABLE_ATTRIBUTES=[...TEST_ATTRIBUTES,'name','aria-label','for','placeholder','title','alt'];// How strong each kind of locator is before the penalties below. The
+// hundreds give the order between kinds: id, then CSS selectors, then name,
+// then link text, then XPath. Within a kind the stronger hooks come first.
+const BASE_SCORES={id:400,'css:data-attr':390,'css:name-value':380,'css:label-for':375,'css:aria-label':370,'css:path':360,'css:placeholder':350,'css:finder':340,name:300,linkText:250,'xpath:attributes':150,'xpath:row':148,'xpath:link':145,'xpath:img':145,'xpath:path':140,'xpath:href':130,'xpath:idRelative':120,'xpath:innerText':110,'xpath:position':100};const DEFAULT_SCORE=50;// A generated or numbered value is used only when nothing else works
+const DYNAMIC_PENALTY=1000;const NOT_UNIQUE_PENALTY=150;const POSITION_PENALTY=10;const UTILITY_CLASS_PENALTY=15;// A CSS selector or path made only of tags and positions says nothing about
+// the element, so it falls below name and link text
+const ANONYMOUS_PENALTY=150;const ANONYMOUS_CHECKED=['css:path','css:finder','xpath:path'];/**
+ * Patterns for ids, names and classes that frameworks and templates generate,
+ * so they change between page loads, builds or rows. One entry per kind of
+ * value; add new ones here.
+ */const GENERATED_VALUE_PATTERNS=[// React useId and libraries built on it: :r5:, radix-:r1:, react-aria-:R2a6:
+/:[rR][0-9a-zA-Z]*:/,/^:[a-z0-9]+:$/i,// Numbered parts: textfield-id-3, 3-tbl-tf-id, row_5_name, items[2].qty,
+// mat-input-0, cdk-overlay-2, pr_id_12, __BVID__23, dijit_form_TextBox_0
+/(^|[-_:.\s[\]])\d+($|[-_:.\s[\]])/,// Counters glued to a word: j_idt23, ctl03 (not ctl00), row12, field3,
+// vs1__combobox, ng-tns-c12-3
+/(^|[-_:.])(j_?idt?|j_id|idt|uid|id|gen|auto|comp|tmp|temp|item|row|col|cell|field|input|elem|el|node|opt|option|tab|panel|menu|dialog|modal|popup|tooltip|vs|c|ctl(?!00(?!\d)))\d+($|[-_:.])/i,// Framework and library prefixes that are generated whatever follows
+/^(ember\d|ext-gen|ext-comp|x-auto-|yui_|gwt-uid|ui-id-|mui-\d|headlessui-|radix-|react-select-\d|react-aria|downshift-|rc-tabs-|rc_select_|__bvid__|el-id-|uniqName_|jsx-|svelte-|css-|sc-|emotion-|ng-tns-|ng-star-|mce_\d|select2-.*-result-)/i,// Timestamps and long counters
+/\d{4,}/];const HEX_RUN=/[0-9a-f]{8,}/i;const countTransitions=text=>{let transitions=0;for(let i=1;i<text.length;i++){if(/\d/.test(text[i])!==/\d/.test(text[i-1]))transitions++;}return transitions;};/**
+ * Tells whether an id, class or attribute value looks generated or numbered,
+ * such as `ember1234`, `:r5:`, `textfield-id-3`, `j_idt23`, a UUID or a
+ * CSS-in-JS hash, rather than a fixed name written by a developer.
+ *
+ * @param value the value to check
+ * @returns {boolean}
+ */function isDynamicValue(value){const text=String(value||'').trim();if(!text)return false;if(GENERATED_VALUE_PATTERNS.some(pattern=>pattern.test(text)))return true;// UUIDs and other long hex runs
+if(HEX_RUN.test(text)&&/\d/.test(text)&&/[a-f]/i.test(text))return true;// Hashes mix letters and digits, e.g. a1B2c or Button_x9k3q
+return text.split(/[-_:.]/).some(part=>part.length>=5&&countTransitions(part)>=3);}// Utility classes are a known prefix followed by a utility value, such as
+// mt-4, text-sm, bg-indigo-600 or col-md-6. Requiring the value keeps names
+// like order-summary or text-input out.
+const UTILITY_PREFIX='-?(?:m[trblxyse]?|p[trblxyse]?|space-[xy]|gap(?:-[xy])?|w|h|size|min-w|max-w|min-h|max-h|text|font|leading|'+'tracking|bg|from|via|to|border(?:-[trblxyse])?|rounded(?:-[trblse]{1,2})?|shadow|ring(?:-offset)?|outline|'+'opacity|z|order|col(?:-span|-start|-end)?|row(?:-span|-start|-end)?|grid-cols|grid-rows|flex|grow|shrink|basis|'+'items|justify|content|self|place-(?:items|content|self)|top|left|right|bottom|inset(?:-[xy])?|'+'overflow(?:-[xy])?|cursor|select|transition|duration|ease|delay|animate|scale|rotate|translate-[xy]|'+'decoration|underline-offset|fill|stroke|divide(?:-[xy])?|d|align|float|fs|fw|lh|g[xy]?)';const UTILITY_VALUE='(?:\\d+(?:\\.\\d+)?|px|auto|full|screen|min|max|fit|none|0|xs|sm|base|md|lg|xl|xxl|\\d?xl|'+'(?:xs|sm|md|lg|xl|xxl)-\\d+|[a-z]+-\\d{2,3}|white|black|transparent|current|inherit|center|start|end|between|'+'around|evenly|stretch|baseline|bold|semibold|medium|normal|light|thin|extrabold|pointer|default|hidden|visible|'+'scroll|wrap|nowrap|col|row|tight|snug|relaxed|loose|wide|wider|widest|inner|inset|all|colors|transform|in|out|'+'in-out|linear|flex|block|inline|grid|[xy]-\\d+(?:\\.\\d+)?)';const UTILITY_CLASS=new RegExp(`^${UTILITY_PREFIX}-${UTILITY_VALUE}$`);const UTILITY_WORDS=new Set(['flex','grid','block','inline','inline-block','inline-flex','hidden','contents','table','relative','absolute','fixed','sticky','static','container','truncate','underline','uppercase','lowercase','capitalize','italic','sr-only','not-sr-only','grow','shrink','rounded','shadow','border','outline','ring','transition','antialiased','visible','invisible','clearfix','w-full','h-full']);/**
+ * Tells whether a class name only styles the element (Tailwind, Bootstrap
+ * utilities and the like) and so says nothing about what the element is.
+ *
+ * @param name the class name
+ * @returns {boolean}
+ */function isUtilityClass(name){const text=String(name||'');if(!text)return false;// Variants and arbitrary values: hover:bg-x, md:flex, w-[10px], w-1/2
+if(/[:[\]/!]/.test(text))return true;return UTILITY_WORDS.has(text)||UTILITY_CLASS.test(text);}/**
+ * Tells whether a class name is a good hook for a selector.
+ *
+ * @param name the class name
+ * @returns {boolean}
+ */function isStableClass(name){return!isUtilityClass(name)&&!isDynamicValue(name);}const valuesIn=(locator,builder)=>{const body=locator.replace(/^[A-Za-z]+=/,'');if(builder==='id'||builder==='name')return[body];if(builder==='linkText')return[];const values=[];// #id, .class, outside quoted values
+const unquoted=body.replace(/(["'])(?:\\.|(?!\1).)*\1/g,'""');for(const match of unquoted.matchAll(/[#.]((?:\\.|[A-Za-z0-9_-])+)/g))values.push(match[1].replace(/\\(.)/g,'$1'));// [attr="value"], @attr='value' for attributes that name the element;
+// visible text such as a placeholder may hold numbers on purpose
+const named=/(?:^|[[@\s])(id|name|for|class|data-[-A-Za-z0-9_]+)\s*=\s*(["'])(.*?)\2/g;for(const match of body.matchAll(named))values.push(match[3]);return values;};const classesIn=locator=>{if(!/^css=/.test(locator))return[];return Array.from(locator.slice(4).matchAll(/\.((?:\\.|[A-Za-z0-9_-])+)/g),match=>match[1].replace(/\\(.)/g,'$1'));};const countPositions=locator=>{const css=(locator.match(/:nth-(child|of-type|last-child|last-of-type)\(/g)||[]).length;const xpath=/^xpath=/.test(locator)?(locator.match(/\[\d+\]/g)||[]).length:0;return css+xpath;};/**
+ * Scores a locator: higher means more likely to keep working when the page
+ * changes.
+ *
+ * @param locator the locator, e.g. `id=email`
+ * @param builder the name of the builder that made it, e.g. `id`
+ * @param options.matches how many elements the locator finds, when known
+ * @param options.isDynamic tells whether a value is generated; defaults to
+ * isDynamicValue, the page can add checks such as numbered series
+ * @returns {number}
+ */function scoreLocator(locator,builder,{matches,isDynamic=isDynamicValue}={}){const text=String(locator||'');let score=builder in BASE_SCORES?BASE_SCORES[builder]:DEFAULT_SCORE;if(builder!=='xpath:innerText'&&valuesIn(text,builder).some(value=>isDynamic(value)))score-=DYNAMIC_PENALTY;if(typeof matches==='number'&&matches>1)score-=NOT_UNIQUE_PENALTY;score-=countPositions(text)*POSITION_PENALTY;score-=classesIn(text).filter(isUtilityClass).length*UTILITY_CLASS_PENALTY;if(ANONYMOUS_CHECKED.includes(builder)&&!/[#.[]/.test(text.replace(/^[A-Za-z]+=/,'').replace(/\[\d+\]/g,''))){score-=ANONYMOUS_PENALTY;}return score;}/**
+ * Orders locators from most to least stable. Locators that score the same
+ * keep their order.
+ *
+ * @param locators `[locator, builder]` pairs
+ * @param options.countMatches optional, returns how many elements a locator
+ * finds
+ * @param options.isDynamic optional, tells whether a value is generated
+ * @returns {Array} the pairs, reordered
+ */function rankLocators(locators,{countMatches,isDynamic}={}){return locators.map((pair,index)=>{const matches=countMatches?countMatches(pair[0]):undefined;return{pair,index,score:scoreLocator(pair[0],pair[1],{matches,isDynamic})};}).sort((a,b)=>b.score-a.score||a.index-b.index).map(entry=>entry.pair);}/**
+ * Shortens a path of steps from an anchor (an element with a fixed id, or the
+ * top of the page) down to the target. Steps with nothing to identify them,
+ * like a bare `div`, are left out, so
+ * `#mainModal > div > section.contentWrapper > div > div > div.buttonArea > button.acceptButton`
+ * becomes `#mainModal section.contentWrapper div.buttonArea > button.acceptButton`.
+ * When that finds more than the target, the left-out steps are put back with
+ * their position, nearest the target first, until only the target is found.
+ *
+ * @param steps from the anchor down to the target, each
+ * `{ named, position, css, xpath: { tag, predicates } }`; position is the
+ * element's index among same-tag siblings, or null when it is the only one
+ * @param render renderCssPath or renderXPath
+ * @param isUnique tells whether a rendered selector finds only the target
+ * @returns {string|null} the selector, or null when none is unique
+ */function compactPath(steps,render,isUnique){const last=steps.length-1;if(last<0)return null;const keep=steps.map((step,i)=>i===last||Boolean(step.named));const positioned=new Set();let selector=render(steps,keep,positioned);if(isUnique(selector))return selector;for(let i=last;i>=0;i--){const changed=!keep[i]||steps[i].position&&!positioned.has(i);keep[i]=true;if(steps[i].position)positioned.add(i);if(!changed)continue;selector=render(steps,keep,positioned);if(isUnique(selector))return selector;}return null;}const keptIndexes=keep=>keep.reduce((list,kept,i)=>kept?[...list,i]:list,[]);/**
+ * Renders path steps as a CSS selector: `>` between steps that are parent and
+ * child, a space where steps were left out.
+ */function renderCssPath(steps,keep,positioned){let previous=-1;return keptIndexes(keep).map(i=>{const step=steps[i];const text=step.css+(positioned.has(i)?`:nth-of-type(${step.position})`:'');const joined=previous<0?text:(i===previous+1?' > ':' ')+text;previous=i;return joined;}).join('');}/**
+ * Renders path steps as an XPath: `/` between steps that are parent and
+ * child, `//` where steps were left out.
+ */function renderXPath(steps,keep,positioned){let previous=-1;return keptIndexes(keep).map(i=>{const step=steps[i];const text=step.xpath.tag+(positioned.has(i)?`[${step.position}]`:'')+step.xpath.predicates;const joined=(previous>=0&&i===previous+1?'/':'//')+text;previous=i;return joined;}).join('');}
+
+/***/ },
+
 /***/ "./content/find-select.js"
 /*!********************************!*\
   !*** ./content/find-select.js ***!
@@ -524,6 +653,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./utils */ "./content/utils.js");
 /* harmony import */ var _medv_finder__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @medv/finder */ "../../../node_modules/@medv/finder/dist/index.js");
 /* harmony import */ var _medv_finder__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_medv_finder__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _common_selector_stability__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../common/selector-stability */ "./common/selector-stability.js");
 /*
  * Copyright 2005 Shinya Kasatani
  *
@@ -539,12 +669,79 @@ __webpack_require__.r(__webpack_exports__);
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */function LocatorBuilders(window){this.window=window;}LocatorBuilders.prototype.detach=function(){};LocatorBuilders.prototype.buildWith=function(name,e,opt_contextNode){return LocatorBuilders.builderMap[name].call(this,e,opt_contextNode);};LocatorBuilders.prototype.elementEquals=function(name,e,locator){let fe=this.findElement(locator);//TODO: add match function to the ui locator builder, note the inverted parameters
-return e==fe||LocatorBuilders.builderMap[name]&&LocatorBuilders.builderMap[name].match&&LocatorBuilders.builderMap[name].match(e,fe);};LocatorBuilders.prototype.build=function(e){let locators=this.buildAll(e);if(locators.length>0){return locators[0][0];}else{return'LOCATOR_DETECTION_FAILED';}};LocatorBuilders.prototype.buildAll=function(el){let locator;let locators=[];for(let i=0;i<LocatorBuilders.order.length;i++){let finderName=LocatorBuilders.order[i];try{locator=this.buildWith(finderName,el);if(locator){locator=String(locator);//Samit: The following is a quickfix for above commented code to stop exceptions on almost every locator builder
+return e==fe||LocatorBuilders.builderMap[name]&&LocatorBuilders.builderMap[name].match&&LocatorBuilders.builderMap[name].match(e,fe);};LocatorBuilders.prototype.build=function(e){let locators=this.buildAll(e);if(locators.length>0){return locators[0][0];}else{return'LOCATOR_DETECTION_FAILED';}};LocatorBuilders.prototype.buildAll=function(el){// Page-wide lookups are shared by the builders of this call only, since the
+// page can change between calls
+const ownsCache=!this.cache;if(ownsCache)this.cache=newPageCache();try{return this.buildAllUncached(el);}finally{if(ownsCache)this.cache=null;}};/**
+ * Remembers page-wide lookups during one buildAll call. Without it each
+ * builder rescanned the page for every id, class and ancestor, which blocked
+ * the browser for over a second per click on large pages (Penpot).
+ */function newPageCache(){return{idCounts:null,// id -> how many elements have it
+shapeCounts:null,// id or name with its numbers blanked -> how many elements have one like it
+generated:new Map(),// value -> isGeneratedValue
+classCounts:new Map(),// class -> how many elements have it
+pathSteps:new Map(),// element -> pathSteps
+singleMatch:new Map()// type + selector -> the only element found, or null
+};}// Blanks the numbers so row3 and row12 look the same
+const numberShape=text=>text.replace(/\d+/g,'\0');/**
+ * Counts every id, and every id or name shape, in one pass over the page.
+ */LocatorBuilders.prototype.pageCounts=function(){const cache=this.cache||newPageCache();if(!cache.idCounts){const idCounts=new Map();const shapeCounts=new Map();const add=(map,key)=>map.set(key,(map.get(key)||0)+1);for(const element of this.window.document.querySelectorAll('[id],[name]')){const id=element.getAttribute('id');const name=element.getAttribute('name');if(id)add(idCounts,id);const idShape=id&&/\d/.test(id)?numberShape(id):null;const nameShape=name&&/\d/.test(name)?numberShape(name):null;if(idShape)add(shapeCounts,idShape);// An element counts once even if its id and name look alike
+if(nameShape&&nameShape!==idShape)add(shapeCounts,nameShape);}cache.idCounts=idCounts;cache.shapeCounts=shapeCounts;}return cache;};LocatorBuilders.prototype.buildAllUncached=function(el){let locator;let locators=[];for(let i=0;i<LocatorBuilders.order.length;i++){let finderName=LocatorBuilders.order[i];try{locator=this.buildWith(finderName,el);if(locator){locator=String(locator);//Samit: The following is a quickfix for above commented code to stop exceptions on almost every locator builder
 //TODO: the builderName should NOT be used as a strategy name, create a feature to allow locatorBuilders to specify this kind of behaviour
 //TODO: Useful if a builder wants to capture a different element like a parent. Use the this.elementEquals
 let fe=this.findElement(locator);if(el==fe){locators.push([locator,finderName]);}}}catch(e){// TODO ignore the buggy locator builder for now
 //this.log.debug("locator exception: " + e);
-}}return locators;};LocatorBuilders.prototype.findElement=function(loc){try{const locator=(0,_utils__WEBPACK_IMPORTED_MODULE_1__.parse_locator)(loc,true);return _third_party_find_element__WEBPACK_IMPORTED_MODULE_0___default()({[locator.type]:locator.string},this.window.document);}catch(error){//this.log.debug("findElement failed: " + error + ", locator=" + locator);
+}}// Every locator found the element; put the most stable one first
+return (0,_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.rankLocators)(locators,{countMatches:locator=>this.countMatches(locator),isDynamic:value=>this.isGeneratedValue(value)});};/**
+ * Tells whether an id, name or class value is generated or numbered. Besides
+ * the patterns in isDynamicValue, a value counts as numbered when the page has
+ * at least three ids or names that differ from it only in their numbers, like
+ * the fields of a table: row3, row4, row5.
+ *
+ * @param value the value to check
+ * @returns {boolean}
+ */LocatorBuilders.prototype.isGeneratedValue=function(value){const text=String(value||'');const generated=this.cache&&this.cache.generated;if(generated&&generated.has(text))return generated.get(text);const result=(0,_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.isDynamicValue)(text)||/\d/.test(text)&&(this.pageCounts().shapeCounts.get(numberShape(text))||0)>=3;if(generated)generated.set(text,result);return result;};// Hooks that name an element well enough to start a path from, when unique
+const ANCHOR_ATTRIBUTES=[..._common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.TEST_ATTRIBUTES,'name','aria-label'];// Weaker hooks, used after classes; the last group only for the target
+const WEAK_ATTRIBUTES=['role'];const TARGET_ATTRIBUTES=['for','placeholder','title','alt','type'];// Elements whose visible text names them, for XPath
+const TEXT_TAGS=/^(A|BUTTON|LABEL|OPTION|SUMMARY|LEGEND|TH|TD|LI|SPAN|H[1-6])$/;const MAX_TEXT_LENGTH=50;const normalizedText=element=>String(element.textContent||'').replace(/\s+/g,' ').trim();/**
+ * Returns the element's id when it is fixed and unique, so it can anchor a
+ * path.
+ */LocatorBuilders.prototype.anchorId=function(element){const id=element.getAttribute&&element.getAttribute('id');if(!id||this.isGeneratedValue(id))return null;return this.pageCounts().idCounts.get(id)===1?id:null;};/**
+ * Counts the elements with a class, once per buildAll call.
+ */LocatorBuilders.prototype.classCount=function(name){const counts=this.cache&&this.cache.classCounts;if(counts&&counts.has(name))return counts.get(name);const count=this.window.document.getElementsByClassName(name).length;if(counts)counts.set(name,count);return count;};/**
+ * Returns the element's position among siblings with the same tag, or null
+ * when it is the only one.
+ */LocatorBuilders.prototype.tagPosition=function(element){const parent=element.parentElement;if(!parent)return null;const sameTag=Array.from(parent.children).filter(child=>child.nodeName===element.nodeName);return sameTag.length>1?sameTag.indexOf(element)+1:null;};/**
+ * Describes one element of a path: how CSS and XPath name it, whether that
+ * name says anything (a bare div does not), whether it is strong enough to
+ * start a path from, and its position among siblings with the same tag.
+ */LocatorBuilders.prototype.pathStep=function(element,isTarget){const tag=element.nodeName.toLowerCase();const position=this.tagPosition(element);const step=(css,predicates,anchor=false)=>({named:true,anchor,position,css,xpath:{tag,predicates}});const attributeStep=(attr,anchor)=>{const value=element.getAttribute(attr);if(!value||this.isGeneratedValue(value))return null;// type only tells inputs apart: input[type="email"], not button[type="button"]
+if(attr==='type'&&(element.nodeName!=='INPUT'||/^text$/i.test(value)))return null;return step(`${tag}[${attr}="${cssString(value)}"]`,`[@${attr}=${this.attributeValue(value)}]`,anchor);};const firstOf=(attrs,anchor)=>{for(const attr of attrs){const found=attributeStep(attr,anchor);if(found)return found;}return null;};const id=this.anchorId(element);if(id)return step('#'+cssIdent(this.window,id),`[@id=${this.attributeValue(id)}]`,true);const strong=firstOf(ANCHOR_ATTRIBUTES,true);if(strong)return strong;// The rarest fixed class says the most about the element
+const classes=Array.from(element.classList||[]).filter(name=>(0,_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.isStableClass)(name)&&!this.isGeneratedValue(name)).map(name=>({name,count:this.classCount(name)})).sort((a,b)=>a.count-b.count);if(classes.length){const name=classes[0].name;return step(`${tag}.${cssIdent(this.window,name)}`,// short form; findsOnly checks it can't also match a longer class name here
+`[contains(@class,${this.attributeValue(name)})]`);}const weak=firstOf(isTarget?[...WEAK_ATTRIBUTES,...TARGET_ATTRIBUTES]:WEAK_ATTRIBUTES,false);if(weak)return weak;const bare={named:false,anchor:false,position,css:tag,xpath:{tag,predicates:''}};// XPath can name a bare button, link or label by its text
+const text=isTarget&&TEXT_TAGS.test(element.nodeName)?normalizedText(element):'';if(text&&text.length<=MAX_TEXT_LENGTH){bare.xpath={tag,predicates:`[normalize-space()=${this.attributeValue(text)}]`};}return bare;};/**
+ * Returns the steps from the nearest ancestor that can anchor a path (a
+ * fixed id, test id, name or aria-label that only it has), or from the top of
+ * the page, down to the element.
+ */LocatorBuilders.prototype.pathSteps=function(e){const cached=this.cache&&this.cache.pathSteps.get(e);if(cached)return cached.slice();const document=this.window.document;const isAnchor=step=>step.anchor&&this.singleMatch('css',step.css)===step.element;const steps=[this.pathStep(e,true)];steps[0].element=e;let current=steps[0].anchor&&isAnchor(steps[0])?null:e.parentElement;while(current&&current!==document.body&&current!==document.documentElement){const step=this.pathStep(current,false);step.element=current;steps.unshift(step);if(isAnchor(step))break;current=current.parentElement;}if(this.cache)this.cache.pathSteps.set(e,steps);return steps.slice();};/**
+ * Returns the only element a CSS selector or XPath finds, or null when it
+ * finds none or several. Remembered for the rest of the buildAll call.
+ */LocatorBuilders.prototype.singleMatch=function(type,selector){const key=type+'\0'+selector;const cache=this.cache&&this.cache.singleMatch;if(cache&&cache.has(key))return cache.get(key);let match=null;try{const document=this.window.document;if(type==='css'){const found=document.querySelectorAll(selector);if(found.length===1)match=found[0];}else{const found=document.evaluate(selector,document,null,XPathResult.ORDERED_NODE_SNAPSHOT_TYPE,null);if(found.snapshotLength===1)match=found.snapshotItem(0);}}catch(error){// an invalid selector finds nothing
+}if(cache)cache.set(key,match);return match;};/**
+ * Tells whether a CSS selector or XPath finds the element and nothing else.
+ */LocatorBuilders.prototype.findsOnly=function(e,type,selector){return this.singleMatch(type,selector)===e;};function cssIdent(window,value){return window.CSS&&window.CSS.escape?window.CSS.escape(value):String(value).replace(/([^A-Za-z0-9_-])/g,'\\$1');}/**
+ * Counts how many elements a locator finds, or returns undefined when that
+ * can't be told cheaply (xpath and link text).
+ *
+ * @param loc the locator, with its strategy prefix
+ * @returns {number|undefined}
+ */LocatorBuilders.prototype.countMatches=function(loc){try{const locator=(0,_utils__WEBPACK_IMPORTED_MODULE_1__.parse_locator)(loc,true);const document=this.window.document;if(locator.type==='css')return document.querySelectorAll(locator.string).length;if(locator.type==='name')return document.getElementsByName(locator.string).length;if(locator.type==='id')return document.querySelectorAll(`[id="${cssString(locator.string)}"]`).length;}catch(error){// an invalid selector is left unscored
+}return undefined;};/**
+ * Escapes a value for use inside a double-quoted CSS attribute selector.
+ */function cssString(value){return String(value).replace(/["\\]/g,'\\$&').replace(/\n/g,'\\a ');}LocatorBuilders.prototype.findElement=function(loc){try{const locator=(0,_utils__WEBPACK_IMPORTED_MODULE_1__.parse_locator)(loc,true);// The bundled library walks every element of the page before each XPath
+// lookup, which made recording on large pages (Penpot, Figma-like apps)
+// block the browser. The browser's own evaluate is enough for unprefixed
+// XPaths; prefixed ones (x: for XHTML) still go through the library.
+if(locator.type==='xpath'&&!/(^|[/[(@])[A-Za-z_][\w.-]*:[A-Za-z_*]/.test(locator.string)){const document=this.window.document;return document.evaluate(locator.string,document,null,XPathResult.FIRST_ORDERED_NODE_TYPE,null).singleNodeValue;}return _third_party_find_element__WEBPACK_IMPORTED_MODULE_0___default()({[locator.type]:locator.string},this.window.document);}catch(error){//this.log.debug("findElement failed: " + error + ", locator=" + locator);
 return null;}};/*
  * Class methods
  */LocatorBuilders.order=[];LocatorBuilders.builderMap={};LocatorBuilders._preferredOrder=[];// NOTE: for some reasons we does not use this part
@@ -571,13 +768,24 @@ LocatorBuilders.add=function(name,finder){this.order.push(name);this.builderMap[
  * Utility function: Encode XPath attribute value.
  */LocatorBuilders.prototype.attributeValue=function(value){if(value.indexOf("'")<0){return"'"+value+"'";}else if(value.indexOf('"')<0){return'"'+value+'"';}else{let result='concat(';let part='';let didReachEndOfValue=false;while(!didReachEndOfValue){let apos=value.indexOf("'");let quot=value.indexOf('"');if(apos<0){result+="'"+value+"'";didReachEndOfValue=true;break;}else if(quot<0){result+='"'+value+'"';didReachEndOfValue=true;break;}else if(quot<apos){part=value.substring(0,apos);result+="'"+part+"'";value=value.substring(part.length);}else{part=value.substring(0,quot);result+='"'+part+'"';value=value.substring(part.length);}result+=',';}result+=')';return result;}};LocatorBuilders.prototype.xpathHtmlElement=function(name){if(this.window.document.contentType=='application/xhtml+xml'){// "x:" prefix is required when testing XHTML pages
 return'x:'+name;}else{return name;}};LocatorBuilders.prototype.relativeXPathFromParent=function(current){let index=this.getNodeNbr(current);let currentPath='/'+this.xpathHtmlElement(current.nodeName.toLowerCase());if(index>0){currentPath+='['+(index+1)+']';}return currentPath;};LocatorBuilders.prototype.getNodeNbr=function(current){let childNodes=current.parentNode.childNodes;let total=0;let index=-1;for(let i=0;i<childNodes.length;i++){let child=childNodes[i];if(child.nodeName==current.nodeName){if(child==current){index=total;}total++;}}return index;};LocatorBuilders.prototype.preciseXPath=function(xpath,e){//only create more precise xpath if needed
-if(this.findElement(xpath)!=e){let result=e.ownerDocument.evaluate(xpath,e.ownerDocument,null,XPathResult.ORDERED_NODE_SNAPSHOT_TYPE,null);//skip first element (result:0 xpath index:1)
+// findElement needs the strategy prefix; without it every xpath got (...)[1]
+if(this.findElement('xpath='+xpath)!=e){let result=e.ownerDocument.evaluate(xpath,e.ownerDocument,null,XPathResult.ORDERED_NODE_SNAPSHOT_TYPE,null);//skip first element (result:0 xpath index:1)
 for(let i=0,len=result.snapshotLength;i<len;i++){let newPath='xpath=('+xpath+')['+(i+1)+']';if(this.findElement(newPath)==e){return newPath;}}}return'xpath='+xpath;};/*
  * ===== builders =====
  */// order listed dictates priority
 // e.g., 1st listed is top priority
-LocatorBuilders.add('css:data-attr',function cssDataAttr(e){const dataAttributes=['data-test','data-test-id'];for(let i=0;i<dataAttributes.length;i++){const attr=dataAttributes[i];const value=e.getAttribute(attr);if(attr){return`css=*[${attr}="${value}"]`;}}return null;});LocatorBuilders.add('id',function id(e){if(e.id){return'id='+e.id;}return null;});LocatorBuilders.add('linkText',function linkText(e){if(e.nodeName=='A'){let text=e.textContent;if(!text.match(/^\s*$/)){return'linkText='+text.replace(/\xA0/g,' ').replace(/^\s*(.*?)\s*$/,'$1');}}return null;});LocatorBuilders.add('name',function name(e){if(e.name){return'name='+e.name;}return null;});LocatorBuilders.add('css:finder',function cssFinder(e){return'css='+_medv_finder__WEBPACK_IMPORTED_MODULE_2___default()(e);});LocatorBuilders.add('xpath:link',function xpathLink(e){if(e.nodeName=='A'){let text=e.textContent;if(!text.match(/^\s*$/)){return this.preciseXPath('//'+this.xpathHtmlElement('a')+"[contains(text(),'"+text.replace(/^\s+/,'').replace(/\s+$/,'')+"')]",e);}}return null;});LocatorBuilders.add('xpath:img',function xpathImg(e){if(e.nodeName=='IMG'){if(e.alt!=''){return this.preciseXPath('//'+this.xpathHtmlElement('img')+'[@alt='+this.attributeValue(e.alt)+']',e);}else if(e.title!=''){return this.preciseXPath('//'+this.xpathHtmlElement('img')+'[@title='+this.attributeValue(e.title)+']',e);}else if(e.src!=''){return this.preciseXPath('//'+this.xpathHtmlElement('img')+'[contains(@src,'+this.attributeValue(e.src)+')]',e);}}return null;});LocatorBuilders.add('xpath:attributes',function xpathAttr(e){const PREFERRED_ATTRIBUTES=['id','name','value','type','action','onclick'];let i=0;function attributesXPath(name,attNames,attributes){let locator='//'+this.xpathHtmlElement(name)+'[';for(i=0;i<attNames.length;i++){if(i>0){locator+=' and ';}let attName=attNames[i];locator+='@'+attName+'='+this.attributeValue(attributes[attName]);}locator+=']';return this.preciseXPath(locator,e);}if(e.attributes){let atts=e.attributes;let attsMap={};for(i=0;i<atts.length;i++){let att=atts[i];attsMap[att.name]=att.value;}let names=[];// try preferred attributes
-for(i=0;i<PREFERRED_ATTRIBUTES.length;i++){let name=PREFERRED_ATTRIBUTES[i];if(attsMap[name]!=null){names.push(name);let locator=attributesXPath.call(this,e.nodeName.toLowerCase(),names,attsMap);if(e==this.findElement(locator)){return locator;}}}}return null;});LocatorBuilders.add('xpath:idRelative',function xpathIdRelative(e){let path='';let current=e;while(current!=null){if(current.parentNode!=null){path=this.relativeXPathFromParent(current)+path;if(1==current.parentNode.nodeType&&// ELEMENT_NODE
+LocatorBuilders.add('css:data-attr',function cssDataAttr(e){for(const attr of _common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.TEST_ATTRIBUTES){const value=e.getAttribute(attr);if(value){return`css=*[${attr}="${cssString(value)}"]`;}}return null;});LocatorBuilders.add('id',function id(e){if(e.id){return'id='+e.id;}return null;});LocatorBuilders.add('linkText',function linkText(e){if(e.nodeName=='A'){let text=e.textContent;if(!text.match(/^\s*$/)){return'linkText='+text.replace(/\xA0/g,' ').replace(/^\s*(.*?)\s*$/,'$1');}}return null;});LocatorBuilders.add('name',function name(e){if(e.name){return'name='+e.name;}return null;});// A radio button or checkbox by its group and value, e.g. one answer of
+// several sharing a name
+LocatorBuilders.add('css:name-value',function cssNameValue(e){if(e.nodeName!='INPUT'||!/^(radio|checkbox)$/i.test(e.type))return null;const name=e.getAttribute('name');const value=e.getAttribute('value');if(!name||value==null||this.isGeneratedValue(name)||this.isGeneratedValue(value))return null;return`css=input[name="${cssString(name)}"][value="${cssString(value)}"]`;});LocatorBuilders.add('css:label-for',function cssLabelFor(e){const target=e.nodeName=='LABEL'&&e.getAttribute('for');if(!target)return null;return`css=label[for="${cssString(target)}"]`;});LocatorBuilders.add('css:aria-label',function cssAriaLabel(e){const label=e.getAttribute('aria-label');if(!label||this.isGeneratedValue(label))return null;return`css=${e.nodeName.toLowerCase()}[aria-label="${cssString(label)}"]`;});LocatorBuilders.add('css:placeholder',function cssPlaceholder(e){if(!/^(INPUT|TEXTAREA)$/.test(e.nodeName))return null;const placeholder=e.getAttribute('placeholder');if(!placeholder)return null;return`css=${e.nodeName.toLowerCase()}[placeholder="${cssString(placeholder)}"]`;});// A short CSS path from the nearest fixed id, leaving out steps with nothing
+// to identify them
+LocatorBuilders.add('css:path',function cssPath(e){const selector=(0,_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.compactPath)(this.pathSteps(e),_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.renderCssPath,css=>this.findsOnly(e,'css',css));return selector?'css='+selector:null;});// Builds a short CSS path, skipping ids and classes that are generated or
+// only style the element, so the selector survives restyling and rebuilds
+LocatorBuilders.add('css:finder',function cssFinder(e){return'css='+_medv_finder__WEBPACK_IMPORTED_MODULE_2___default()(e,{idName:name=>!this.isGeneratedValue(name),className:name=>(0,_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.isStableClass)(name)&&!this.isGeneratedValue(name),attr:(name,value)=>_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.STABLE_ATTRIBUTES.includes(name)&&!this.isGeneratedValue(value)});});LocatorBuilders.add('xpath:link',function xpathLink(e){if(e.nodeName=='A'){let text=e.textContent;if(!text.match(/^\s*$/)){return this.preciseXPath('//'+this.xpathHtmlElement('a')+"[contains(text(),'"+text.replace(/^\s+/,'').replace(/\s+$/,'')+"')]",e);}}return null;});LocatorBuilders.add('xpath:img',function xpathImg(e){if(e.nodeName=='IMG'){if(e.alt!=''){return this.preciseXPath('//'+this.xpathHtmlElement('img')+'[@alt='+this.attributeValue(e.alt)+']',e);}else if(e.title!=''){return this.preciseXPath('//'+this.xpathHtmlElement('img')+'[@title='+this.attributeValue(e.title)+']',e);}else if(e.src!=''){return this.preciseXPath('//'+this.xpathHtmlElement('img')+'[contains(@src,'+this.attributeValue(e.src)+')]',e);}}return null;});LocatorBuilders.add('xpath:attributes',function xpathAttr(e){const PREFERRED_ATTRIBUTES=['id','name','value','type','action','onclick'];let i=0;function attributesXPath(name,attNames,attributes){let locator='//'+this.xpathHtmlElement(name)+'[';for(i=0;i<attNames.length;i++){if(i>0){locator+=' and ';}let attName=attNames[i];locator+='@'+attName+'='+this.attributeValue(attributes[attName]);}locator+=']';return this.preciseXPath(locator,e);}if(e.attributes){let atts=e.attributes;let attsMap={};for(i=0;i<atts.length;i++){let att=atts[i];attsMap[att.name]=att.value;}let names=[];// try preferred attributes
+for(i=0;i<PREFERRED_ATTRIBUTES.length;i++){let name=PREFERRED_ATTRIBUTES[i];if(attsMap[name]!=null){names.push(name);let locator=attributesXPath.call(this,e.nodeName.toLowerCase(),names,attsMap);if(e==this.findElement(locator)){return locator;}}}}return null;});// The XPath version of css:path
+LocatorBuilders.add('xpath:path',function xpathPath(e){const xpath=(0,_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.compactPath)(this.pathSteps(e),_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.renderXPath,path=>this.findsOnly(e,'xpath',path));return xpath?'xpath='+xpath:null;});// A table cell's element found through its row's text, e.g.
+// //table[@id='orders']//tr[td[normalize-space()='Item 2']]/td[2]/input, so it
+// keeps working when rows are added, removed or sorted
+LocatorBuilders.add('xpath:row',function xpathRow(e){const cell=e.closest&&e.closest('td, th');const row=cell&&cell.parentElement;if(!row||row.nodeName!=='TR')return null;const table=row.closest('table');if(!table)return null;const rows=Array.from(table.rows);const tablePath=(0,_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.compactPath)(this.pathSteps(table),_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.renderXPath,xpath=>this.findsOnly(table,'xpath',xpath))||'//table';let inner='';for(let current=e;current!==cell;current=current.parentElement){const position=this.tagPosition(current);inner=`/${current.nodeName.toLowerCase()}${position?`[${position}]`:''}`+inner;}const cellPosition=this.tagPosition(cell);const cellStep=`${cell.nodeName.toLowerCase()}${cellPosition?`[${cellPosition}]`:''}`;for(const keyCell of Array.from(row.cells)){if(keyCell===cell)continue;const text=normalizedText(keyCell);if(!text||text.length>MAX_TEXT_LENGTH)continue;const elsewhere=rows.some(other=>other!==row&&Array.from(other.cells).some(c=>normalizedText(c)===text));if(elsewhere)continue;const key=`${keyCell.nodeName.toLowerCase()}[normalize-space()=${this.attributeValue(text)}]`;const xpath=`${tablePath}//tr[${key}]/${cellStep}${inner}`;if(this.findsOnly(e,'xpath',xpath))return'xpath='+xpath;}return null;});LocatorBuilders.add('xpath:idRelative',function xpathIdRelative(e){let path='';let current=e;while(current!=null){if(current.parentNode!=null){path=this.relativeXPathFromParent(current)+path;if(1==current.parentNode.nodeType&&// ELEMENT_NODE
 current.parentNode.getAttribute('id')){return this.preciseXPath('//'+this.xpathHtmlElement(current.parentNode.nodeName.toLowerCase())+'[@id='+this.attributeValue(current.parentNode.getAttribute('id'))+']'+path,e);}}else{return null;}current=current.parentNode;}return null;});LocatorBuilders.add('xpath:href',function xpathHref(e){if(e.attributes&&e.hasAttribute('href')){let href=e.getAttribute('href');if(href.search(/^http?:\/\//)>=0){return this.preciseXPath('//'+this.xpathHtmlElement('a')+'[@href='+this.attributeValue(href)+']',e);}else{// use contains(), because in IE getAttribute("href") will return absolute path
 return this.preciseXPath('//'+this.xpathHtmlElement('a')+'[contains(@href, '+this.attributeValue(href)+')]',e);}}return null;});LocatorBuilders.add('xpath:position',function xpathPosition(e,opt_contextNode){let path='';let current=e;while(current!=null&&current!=opt_contextNode){let currentPath;if(current.parentNode!=null){currentPath=this.relativeXPathFromParent(current);}else{currentPath='/'+this.xpathHtmlElement(current.nodeName.toLowerCase());}path=currentPath+path;let locator='/'+path;// findElement needs the strategy prefix; without it this never matched
 if(e==this.findElement('xpath='+locator)){return'xpath='+locator;}current=current.parentNode;}return null;});LocatorBuilders.add('xpath:innerText',function xpathInnerText(el){if(el.innerText){return`xpath=//${el.nodeName.toLowerCase()}[contains(.,'${el.innerText}')]`;}else{return null;}});
@@ -679,9 +887,11 @@ this.record('dragAndDropToObject',locatorBuilders.buildAll(dragstartLocator.targ
 let prevTimeOut=null,scrollDetector;handlers.push(['runScript','scroll',function(event){if(pageLoaded===true){// Baseline element count once per scroll burst, not per scroll event
 if(!scrollDetector){nowNode=window.document.documentElement.getElementsByTagName('*').length;}scrollDetector=event.target;clearTimeout(prevTimeOut);prevTimeOut=setTimeout(()=>{scrollDetector=undefined;},500);}},true]);// END
 // © Shuo-Heng Shih, SideeX Team
-let nowNode=0,mouseoverLocator,nodeInsertedLocator,nodeInsertedAttrChange;handlers.push(['mouseOver','mouseover',function(event){if(pageLoaded===true){let clickable=findClickableElement(event.target);if(clickable){// Counting every element is O(page size); only do it when the count
+let nowNode=0,mouseoverLocator,nodeInsertedLocator;handlers.push(['mouseOver','mouseover',function(event){if(pageLoaded===true){let clickable=findClickableElement(event.target);if(clickable){// Counting every element is O(page size); only do it when the count
 // will be compared, not on every mouseover
-nowNode=window.document.documentElement.getElementsByTagName('*').length;nodeInsertedLocator=event.target;nodeInsertedAttrChange=locatorBuilders.buildAll(event.target);setTimeout(()=>{nodeInsertedLocator=undefined;nodeInsertedAttrChange=undefined;},500);}//drop target overlapping
+nowNode=window.document.documentElement.getElementsByTagName('*').length;// Locators are built only if the hover gets recorded (it made new
+// nodes appear); building them on every mouseover blocked large pages
+nodeInsertedLocator=event.target;setTimeout(()=>{nodeInsertedLocator=undefined;},500);}//drop target overlapping
 if(mouseoverQ){//mouse keep down
 if(mouseoverQ.length>=3)mouseoverQ.shift();mouseoverQ.push(event);}}},true]);// END
 let mouseoutLocator=undefined;// © Shuo-Heng Shih, SideeX Team
@@ -691,7 +901,7 @@ observers.push(['FrameDeleted',function(mutations){mutations.forEach(async mutat
 if(!scrollDetector&&!nodeInsertedLocator)return;if(pageLoaded===true&&window.document.documentElement.getElementsByTagName('*').length>nowNode){// Get list of inserted nodes from the mutations list to simulate 'DOMNodeInserted'.
 const insertedNodes=mutations.reduce((nodes,mutation)=>{if(mutation.type==='childList'){nodes.push.apply(nodes,mutation.addedNodes);}return nodes;},[]);// If no nodes inserted, just bail.
 if(!insertedNodes.length){return;}if(scrollDetector){//TODO: fix target
-this.record('runScript','window.scrollTo(0,'+window.scrollY+')','');pageLoaded=false;setTimeout(()=>{pageLoaded=true;},550);scrollDetector=undefined;nodeInsertedLocator=undefined;}if(nodeInsertedLocator){this.record('mouseOver',nodeInsertedAttrChange,'');mouseoutLocator=nodeInsertedLocator;nodeInsertedLocator=undefined;nodeInsertedAttrChange=undefined;mouseoverLocator=undefined;}}},{childList:true,subtree:true}]);// © Shuo-Heng Shih, SideeX Team
+this.record('runScript','window.scrollTo(0,'+window.scrollY+')','');pageLoaded=false;setTimeout(()=>{pageLoaded=true;},550);scrollDetector=undefined;nodeInsertedLocator=undefined;}if(nodeInsertedLocator){this.record('mouseOver',locatorBuilders.buildAll(nodeInsertedLocator),'');mouseoutLocator=nodeInsertedLocator;nodeInsertedLocator=undefined;mouseoverLocator=undefined;}}},{childList:true,subtree:true}]);// © Shuo-Heng Shih, SideeX Team
 let readyTimeOut=null;let pageLoaded=true;handlers.push(['checkPageLoaded','readystatechange',function(event){if(window.document.readyState==='loading'){pageLoaded=false;}else{pageLoaded=false;clearTimeout(readyTimeOut);readyTimeOut=setTimeout(()=>{pageLoaded=true;},1500);//setReady after complete 1.5s
 }},true]);// END
 // © Yun-Wen Lin, SideeX Team
