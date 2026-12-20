@@ -110,35 +110,53 @@
   </div>
 </template>
 
-<script>
-import { computed, nextTick, ref, watch } from 'vue'
+<script lang="ts">
+import { computed, defineComponent, nextTick, ref, watch } from 'vue'
+import type { PropType } from 'vue'
 import { PARAMETER_TYPES, validateFunctionDraft } from '../utils/function-utils'
+import type { FunctionModalValue, Icons, ModalParameter, ModalParameterLink } from '../types'
 
-export default {
-  emits: ['cancel', 'save'],
+/** A parameter row being edited in the modal. */
+interface ParameterRow {
+  key: number
+  name: string
+  type: string
+  link: ModalParameterLink | null
+  originalName: string
+  value: string
+}
+
+export default defineComponent({
+  emits: {
+    cancel: () => true,
+    save: (_value: FunctionModalValue) => true,
+  },
   props: {
     show: { type: Boolean, required: true },
-    mode: { type: String, default: 'create' },
+    mode: { type: String as PropType<'create' | 'edit'>, default: 'create' },
     initialName: { type: String, default: '' },
     initialDescription: { type: String, default: '' },
-    initialParameters: { type: Array, default: () => [] },
+    initialParameters: { type: Array as PropType<ModalParameter[]>, default: () => [] },
     // shown above the buttons, e.g. that an edit applies to every use
     note: { type: String, default: '' },
     // optional extra check of a valid draft; returns error messages
-    validate: { type: Function, default: null },
-    icons: { type: Object, required: true },
+    validate: {
+      type: Function as PropType<(value: FunctionModalValue) => string[]>,
+      default: null,
+    },
+    icons: { type: Object as PropType<Icons>, required: true },
   },
   setup(props, { emit }) {
-    const nameInput = ref(null)
+    const nameInput = ref<HTMLInputElement | null>(null)
     const name = ref('')
     const description = ref('')
-    const parameters = ref([])
-    const errors = ref([])
+    const parameters = ref<ParameterRow[]>([])
+    const errors = ref<string[]>([])
     let parameterKey = 0
 
     // link: suggested from a line (create); originalName/value: existing
     // parameter (edit), so renames and removals can update the lines
-    const toDraftParameter = parameter => ({
+    const toDraftParameter = (parameter: Partial<ModalParameter>): ParameterRow => ({
       key: parameterKey++,
       name: parameter.name || '',
       type: parameter.type || '',
@@ -150,8 +168,8 @@ export default {
     const hasLinkedParameters = computed(() => parameters.value.some(p => p.link))
 
     // Keeps a type saved before it was in the list selectable when editing
-    const typeOptions = parameter =>
-      parameter.type && !PARAMETER_TYPES.includes(parameter.type)
+    const typeOptions = (parameter: ParameterRow): readonly string[] =>
+      parameter.type && !(PARAMETER_TYPES as readonly string[]).includes(parameter.type)
         ? [...PARAMETER_TYPES, parameter.type]
         : PARAMETER_TYPES
 
@@ -159,7 +177,7 @@ export default {
       parameters.value.push(toDraftParameter({}))
     }
 
-    const removeParameter = index => {
+    const removeParameter = (index: number) => {
       parameters.value.splice(index, 1)
     }
 
@@ -205,5 +223,5 @@ export default {
       save,
     }
   },
-}
+})
 </script>

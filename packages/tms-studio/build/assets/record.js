@@ -373,9 +373,50 @@ function same(path, input) {
 
 /***/ },
 
-/***/ "./common/selector-stability.js"
+/***/ "./common/messages.ts"
+/*!****************************!*\
+  !*** ./common/messages.ts ***!
+  \****************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   addMessageListener: () => (/* binding */ addMessageListener),
+/* harmony export */   asMessage: () => (/* binding */ asMessage)
+/* harmony export */ });
+/* harmony import */ var webextension_polyfill__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! webextension-polyfill */ "../../../node_modules/webextension-polyfill/dist/browser-polyfill.js");
+/* harmony import */ var webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0__);
+// Copyright 2026 testMate
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//   http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+// Messages passed between the background, the content scripts and the UI.
+/**
+ * A message from a content script to the background. The recorder's messages
+ * are told apart by which flag is set, so every field is optional.
+ *//** A message from the background to a content script. *//** Options for starting a recording. *//** A request from the studio UI to the background. *//** The recording state reported by `status`. *//** The recording reported by `steps`. *//** A notification from the background to the studio UI. *//**
+ * Handles a runtime message. Returns true to answer later with
+ * sendResponse, a promise to answer with its value, or nothing.
+ *//**
+ * Adds a runtime message listener. The polyfill's types describe each way of
+ * answering as a separate listener type; ours may use any of them.
+ */function addMessageListener(handler){webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.onMessage.addListener(handler);}/** Reads a message as the given type when it is an object, otherwise null. */function asMessage(message){return message&&typeof message==='object'?message:null;}
+
+/***/ },
+
+/***/ "./common/selector-stability.ts"
 /*!**************************************!*\
-  !*** ./common/selector-stability.js ***!
+  !*** ./common/selector-stability.ts ***!
   \**************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -431,13 +472,12 @@ const ANONYMOUS_PENALTY=150;const ANONYMOUS_CHECKED=['css:path','css:finder','xp
 // vs1__combobox, ng-tns-c12-3
 /(^|[-_:.])(j_?idt?|j_id|idt|uid|id|gen|auto|comp|tmp|temp|item|row|col|cell|field|input|elem|el|node|opt|option|tab|panel|menu|dialog|modal|popup|tooltip|vs|c|ctl(?!00(?!\d)))\d+($|[-_:.])/i,// Framework and library prefixes that are generated whatever follows
 /^(ember\d|ext-gen|ext-comp|x-auto-|yui_|gwt-uid|ui-id-|mui-\d|headlessui-|radix-|react-select-\d|react-aria|downshift-|rc-tabs-|rc_select_|__bvid__|el-id-|uniqName_|jsx-|svelte-|css-|sc-|emotion-|ng-tns-|ng-star-|mce_\d|select2-.*-result-)/i,// Timestamps and long counters
-/\d{4,}/];const HEX_RUN=/[0-9a-f]{8,}/i;const countTransitions=text=>{let transitions=0;for(let i=1;i<text.length;i++){if(/\d/.test(text[i])!==/\d/.test(text[i-1]))transitions++;}return transitions;};/**
+/\d{4,}/];const HEX_RUN=/[0-9a-f]{8,}/i;/** One element on the path from an anchor down to a target. *//** Renders the kept steps of a path as a selector. */const countTransitions=text=>{let transitions=0;for(let i=1;i<text.length;i++){if(/\d/.test(text[i])!==/\d/.test(text[i-1]))transitions++;}return transitions;};/**
  * Tells whether an id, class or attribute value looks generated or numbered,
  * such as `ember1234`, `:r5:`, `textfield-id-3`, `j_idt23`, a UUID or a
  * CSS-in-JS hash, rather than a fixed name written by a developer.
  *
  * @param value the value to check
- * @returns {boolean}
  */function isDynamicValue(value){const text=String(value||'').trim();if(!text)return false;if(GENERATED_VALUE_PATTERNS.some(pattern=>pattern.test(text)))return true;// UUIDs and other long hex runs
 if(HEX_RUN.test(text)&&/\d/.test(text)&&/[a-f]/i.test(text))return true;// Hashes mix letters and digits, e.g. a1B2c or Button_x9k3q
 return text.split(/[-_:.]/).some(part=>part.length>=5&&countTransitions(part)>=3);}// Utility classes are a known prefix followed by a utility value, such as
@@ -448,13 +488,11 @@ const UTILITY_PREFIX='-?(?:m[trblxyse]?|p[trblxyse]?|space-[xy]|gap(?:-[xy])?|w|
  * utilities and the like) and so says nothing about what the element is.
  *
  * @param name the class name
- * @returns {boolean}
  */function isUtilityClass(name){const text=String(name||'');if(!text)return false;// Variants and arbitrary values: hover:bg-x, md:flex, w-[10px], w-1/2
 if(/[:[\]/!]/.test(text))return true;return UTILITY_WORDS.has(text)||UTILITY_CLASS.test(text);}/**
  * Tells whether a class name is a good hook for a selector.
  *
  * @param name the class name
- * @returns {boolean}
  */function isStableClass(name){return!isUtilityClass(name)&&!isDynamicValue(name);}const valuesIn=(locator,builder)=>{const body=locator.replace(/^[A-Za-z]+=/,'');if(builder==='id'||builder==='name')return[body];if(builder==='linkText')return[];const values=[];// #id, .class, outside quoted values
 const unquoted=body.replace(/(["'])(?:\\.|(?!\1).)*\1/g,'""');for(const match of unquoted.matchAll(/[#.]((?:\\.|[A-Za-z0-9_-])+)/g))values.push(match[1].replace(/\\(.)/g,'$1'));// [attr="value"], @attr='value' for attributes that name the element;
 // visible text such as a placeholder may hold numbers on purpose
@@ -467,7 +505,6 @@ const named=/(?:^|[[@\s])(id|name|for|class|data-[-A-Za-z0-9_]+)\s*=\s*(["'])(.*
  * @param options.matches how many elements the locator finds, when known
  * @param options.isDynamic tells whether a value is generated; defaults to
  * isDynamicValue, the page can add checks such as numbered series
- * @returns {number}
  */function scoreLocator(locator,builder,{matches,isDynamic=isDynamicValue}={}){const text=String(locator||'');let score=builder in BASE_SCORES?BASE_SCORES[builder]:DEFAULT_SCORE;if(builder!=='xpath:innerText'&&valuesIn(text,builder).some(value=>isDynamic(value)))score-=DYNAMIC_PENALTY;if(typeof matches==='number'&&matches>1)score-=NOT_UNIQUE_PENALTY;score-=countPositions(text)*POSITION_PENALTY;score-=classesIn(text).filter(isUtilityClass).length*UTILITY_CLASS_PENALTY;if(ANONYMOUS_CHECKED.includes(builder)&&!/[#.[]/.test(text.replace(/^[A-Za-z]+=/,'').replace(/\[\d+\]/g,''))){score-=ANONYMOUS_PENALTY;}return score;}/**
  * Orders locators from most to least stable. Locators that score the same
  * keep their order.
@@ -476,7 +513,7 @@ const named=/(?:^|[[@\s])(id|name|for|class|data-[-A-Za-z0-9_]+)\s*=\s*(["'])(.*
  * @param options.countMatches optional, returns how many elements a locator
  * finds
  * @param options.isDynamic optional, tells whether a value is generated
- * @returns {Array} the pairs, reordered
+ * @returns the pairs, reordered
  */function rankLocators(locators,{countMatches,isDynamic}={}){return locators.map((pair,index)=>{const matches=countMatches?countMatches(pair[0]):undefined;return{pair,index,score:scoreLocator(pair[0],pair[1],{matches,isDynamic})};}).sort((a,b)=>b.score-a.score||a.index-b.index).map(entry=>entry.pair);}/**
  * Shortens a path of steps from an anchor (an element with a fixed id, or the
  * top of the page) down to the target. Steps with nothing to identify them,
@@ -491,20 +528,20 @@ const named=/(?:^|[[@\s])(id|name|for|class|data-[-A-Za-z0-9_]+)\s*=\s*(["'])(.*
  * element's index among same-tag siblings, or null when it is the only one
  * @param render renderCssPath or renderXPath
  * @param isUnique tells whether a rendered selector finds only the target
- * @returns {string|null} the selector, or null when none is unique
+ * @returns the selector, or null when none is unique
  */function compactPath(steps,render,isUnique){const last=steps.length-1;if(last<0)return null;const keep=steps.map((step,i)=>i===last||Boolean(step.named));const positioned=new Set();let selector=render(steps,keep,positioned);if(isUnique(selector))return selector;for(let i=last;i>=0;i--){const changed=!keep[i]||steps[i].position&&!positioned.has(i);keep[i]=true;if(steps[i].position)positioned.add(i);if(!changed)continue;selector=render(steps,keep,positioned);if(isUnique(selector))return selector;}return null;}const keptIndexes=keep=>keep.reduce((list,kept,i)=>kept?[...list,i]:list,[]);/**
  * Renders path steps as a CSS selector: `>` between steps that are parent and
  * child, a space where steps were left out.
- */function renderCssPath(steps,keep,positioned){let previous=-1;return keptIndexes(keep).map(i=>{const step=steps[i];const text=step.css+(positioned.has(i)?`:nth-of-type(${step.position})`:'');const joined=previous<0?text:(i===previous+1?' > ':' ')+text;previous=i;return joined;}).join('');}/**
+ */const renderCssPath=(steps,keep,positioned)=>{let previous=-1;return keptIndexes(keep).map(i=>{const step=steps[i];const text=step.css+(positioned.has(i)?`:nth-of-type(${step.position})`:'');const joined=previous<0?text:(i===previous+1?' > ':' ')+text;previous=i;return joined;}).join('');};/**
  * Renders path steps as an XPath: `/` between steps that are parent and
  * child, `//` where steps were left out.
- */function renderXPath(steps,keep,positioned){let previous=-1;return keptIndexes(keep).map(i=>{const step=steps[i];const text=step.xpath.tag+(positioned.has(i)?`[${step.position}]`:'')+step.xpath.predicates;const joined=(previous>=0&&i===previous+1?'/':'//')+text;previous=i;return joined;}).join('');}
+ */const renderXPath=(steps,keep,positioned)=>{let previous=-1;return keptIndexes(keep).map(i=>{const step=steps[i];const text=step.xpath.tag+(positioned.has(i)?`[${step.position}]`:'')+step.xpath.predicates;const joined=(previous>=0&&i===previous+1?'/':'//')+text;previous=i;return joined;}).join('');};
 
 /***/ },
 
-/***/ "./content/find-select.js"
+/***/ "./content/find-select.ts"
 /*!********************************!*\
-  !*** ./content/find-select.js ***!
+  !*** ./content/find-select.ts ***!
   \********************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -513,8 +550,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var webextension_polyfill__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! webextension-polyfill */ "../../../node_modules/webextension-polyfill/dist/browser-polyfill.js");
 /* harmony import */ var webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var scroll_into_view_if_needed__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! scroll-into-view-if-needed */ "../../../node_modules/scroll-into-view-if-needed/es/index.js");
-/* harmony import */ var _locator_builders__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./locator-builders */ "./content/locator-builders.js");
-/* harmony import */ var _target_selector__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./target-selector */ "./content/target-selector.js");
+/* harmony import */ var _locator_builders__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./locator-builders */ "./content/locator-builders.ts");
+/* harmony import */ var _target_selector__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./target-selector */ "./content/target-selector.ts");
+/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../common/messages */ "./common/messages.ts");
 // Licensed to the Software Freedom Conservancy (SFC) under one
 // or more contributor license agreements.  See the NOTICE file
 // distributed with this work for additional information
@@ -534,13 +572,15 @@ __webpack_require__.r(__webpack_exports__);
 //
 // Copied from Selenium IDE (https://github.com/SeleniumHQ/selenium-ide),
 // packages/side-recorder/src/content/find-select.js.
-const locatorBuilders=new _locator_builders__WEBPACK_IMPORTED_MODULE_2__["default"](window);window.addEventListener('message',event=>{if(event.data&&event.data.direction==='from-page-script'&&event.data.action==='find'){const element=window.document.querySelector(event.data.query);highlight(element).then(()=>{event.source.postMessage({id:event.data.id,direction:'from-content-script'},'*');});}});let targetSelector;webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.onMessage.addListener((message,_sender,sendResponse)=>{if(message.action==='select'){sendResponse(true);if(message.selecting){startSelection();}else{cleanSelection();}}});webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.sendMessage({attachSelectorRequest:true}).then(shouldAttach=>{if(shouldAttach){startSelection();}}).catch(()=>{});function startSelection(){targetSelector=new _target_selector__WEBPACK_IMPORTED_MODULE_3__["default"](function(element,win){if(element&&win){const target=locatorBuilders.buildAll(element);if(target!=null&&target instanceof Array){if(target){webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.sendMessage({action:'select',selectTarget:true,target});}}}targetSelector=null;});}function cleanSelection(){targetSelector.cleanup();targetSelector=null;}function highlight(element){return new Promise(res=>{const elementForInjectingStyle=document.createElement('link');elementForInjectingStyle.rel='stylesheet';elementForInjectingStyle.href=webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.getURL('/assets/highlight.css');(document.head||document.documentElement).appendChild(elementForInjectingStyle);const highlightElement=document.createElement('div');highlightElement.id='selenium-highlight';document.body.appendChild(highlightElement);const bodyRects=document.documentElement.getBoundingClientRect();const elementRects=element.getBoundingClientRect();highlightElement.style.left=parseInt(elementRects.left-bodyRects.left)+'px';highlightElement.style.top=parseInt(elementRects.top-bodyRects.top)+'px';highlightElement.style.width=parseInt(elementRects.width)+'px';highlightElement.style.height=parseInt(elementRects.height)+'px';highlightElement.style.position='absolute';highlightElement.style.zIndex='100';highlightElement.style.display='block';highlightElement.style.pointerEvents='none';(0,scroll_into_view_if_needed__WEBPACK_IMPORTED_MODULE_1__["default"])(highlightElement,{centerIfNeeded:true});highlightElement.className='active-selenium-highlight';setTimeout(()=>{document.body.removeChild(highlightElement);elementForInjectingStyle.parentNode.removeChild(elementForInjectingStyle);res();},500);});}
+/** A request from the page to highlight the element a query finds. */const locatorBuilders=new _locator_builders__WEBPACK_IMPORTED_MODULE_2__["default"](window);window.addEventListener('message',event=>{if(event.data&&event.data.direction==='from-page-script'&&event.data.action==='find'){const{query,id}=event.data;const element=window.document.querySelector(query);if(!element)return;highlight(element).then(()=>{;event.source?.postMessage({id,direction:'from-content-script'},'*');});}});let targetSelector=null;(0,_common_messages__WEBPACK_IMPORTED_MODULE_4__.addMessageListener)((rawMessage,_sender,sendResponse)=>{const message=(0,_common_messages__WEBPACK_IMPORTED_MODULE_4__.asMessage)(rawMessage);if(message&&message.action==='select'){sendResponse(true);if(message.selecting){startSelection();}else{cleanSelection();}}});const attachSelectorRequest={attachSelectorRequest:true};webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.sendMessage(attachSelectorRequest).then(shouldAttach=>{if(shouldAttach){startSelection();}}).catch(()=>{});function startSelection(){targetSelector=new _target_selector__WEBPACK_IMPORTED_MODULE_3__["default"](function(element,win){if(element&&win){const target=locatorBuilders.buildAll(element);if(target!=null&&target instanceof Array){if(target){const message={action:'select',selectTarget:true,target};webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.sendMessage(message);}}}targetSelector=null;});}function cleanSelection(){if(targetSelector)targetSelector.cleanup();targetSelector=null;}function highlight(element){return new Promise(res=>{const elementForInjectingStyle=document.createElement('link');elementForInjectingStyle.rel='stylesheet';elementForInjectingStyle.href=webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.getURL('/assets/highlight.css');(document.head||document.documentElement).appendChild(elementForInjectingStyle);const highlightElement=document.createElement('div');highlightElement.id='selenium-highlight';document.body.appendChild(highlightElement);const bodyRects=document.documentElement.getBoundingClientRect();const elementRects=element.getBoundingClientRect();highlightElement.style.left=Math.trunc(elementRects.left-bodyRects.left)+'px';highlightElement.style.top=Math.trunc(elementRects.top-bodyRects.top)+'px';highlightElement.style.width=Math.trunc(elementRects.width)+'px';highlightElement.style.height=Math.trunc(elementRects.height)+'px';highlightElement.style.position='absolute';highlightElement.style.zIndex='100';highlightElement.style.display='block';highlightElement.style.pointerEvents='none';// What the old `centerIfNeeded` option did: scroll-into-view-if-needed v2
+// ignores it and uses these defaults
+(0,scroll_into_view_if_needed__WEBPACK_IMPORTED_MODULE_1__["default"])(highlightElement,{scrollMode:'always',block:'center',inline:'nearest'});highlightElement.className='active-selenium-highlight';setTimeout(()=>{document.body.removeChild(highlightElement);elementForInjectingStyle.remove();res();},500);});}
 
 /***/ },
 
-/***/ "./content/form-context.js"
+/***/ "./content/form-context.ts"
 /*!*********************************!*\
-  !*** ./content/form-context.js ***!
+  !*** ./content/form-context.ts ***!
   \*********************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -575,59 +615,57 @@ __webpack_require__.r(__webpack_exports__);
 // Describes the field a recorded line acted on, so the studio can suggest
 // function parameters and (TMD-11) group lines that belong to one form.
 // Never includes the field's value: context may be kept for learning.
-const MAX_TEXT_LENGTH=80;const MAX_CONTAINER_DEPTH=8;const GROUP_SELECTOR='form, fieldset, dialog, [role="form"], [role="search"], [role="dialog"]';const BUTTON_SELECTOR='button, input[type="submit"], input[type="button"], input[type="image"], [role="button"]';const cleanText=text=>{if(!text)return'';const cleaned=text.replace(/\s+/g,' ').trim();return cleaned.length>MAX_TEXT_LENGTH?cleaned.slice(0,MAX_TEXT_LENGTH):cleaned;};const textOfIds=(doc,ids)=>cleanText(ids.split(/\s+/).map(id=>{const el=doc.getElementById(id);return el?el.textContent:'';}).join(' '));/**
+/** Returns a locator string for an element. *//** A form field or anything acting like one. */const MAX_TEXT_LENGTH=80;const MAX_CONTAINER_DEPTH=8;const GROUP_SELECTOR='form, fieldset, dialog, [role="form"], [role="search"], [role="dialog"]';const BUTTON_SELECTOR='button, input[type="submit"], input[type="button"], input[type="image"], [role="button"]';const cleanText=text=>{if(!text)return'';const cleaned=text.replace(/\s+/g,' ').trim();return cleaned.length>MAX_TEXT_LENGTH?cleaned.slice(0,MAX_TEXT_LENGTH):cleaned;};const textOfIds=(doc,ids)=>cleanText(ids.split(/\s+/).map(id=>{const el=doc.getElementById(id);return el?el.textContent:'';}).join(' '));/**
  * @param element a form field
- * @returns {string} the field's accessible label, or ''
+ * @returns the field's accessible label, or ''
  */function getFieldLabel(element){const doc=element.ownerDocument;const labelledBy=element.getAttribute('aria-labelledby');if(labelledBy){const text=textOfIds(doc,labelledBy);if(text)return text;}const ariaLabel=cleanText(element.getAttribute('aria-label'));if(ariaLabel)return ariaLabel;if(element.labels&&element.labels.length>0){const text=cleanText(element.labels[0].textContent);if(text)return text;}return cleanText(element.getAttribute('placeholder')||element.getAttribute('title'));}/**
  * @param element the element a line acted on
- * @returns {string} input type for inputs, otherwise the lowercase tag name
+ * @returns input type for inputs, otherwise the lowercase tag name
  */function getFieldType(element){const tagName=element.tagName.toLowerCase();if(tagName==='input')return(element.getAttribute('type')||'text').toLowerCase();if(element.isContentEditable)return'contenteditable';return tagName;}/**
  * A click on a <label> (or on text inside one) acts on the label's field,
  * e.g. clicking "Afternoon" next to a radio button selects the radio.
  *
  * @param element the element a line acted on
- * @returns {Element} the label's field, or the element itself
+ * @returns the label's field, or the element itself
  */function resolveField(element){if(!element||typeof element.closest!=='function')return element;const label=element.closest('label');if(label&&label.control&&label.control!==element)return label.control;return element;}/**
  * @param element the element a line acted on
- * @returns {Element|null} the button the element is (or is inside), if any
+ * @returns the button the element is (or is inside), if any
  */function getButton(element){if(!element||typeof element.closest!=='function')return null;return element.closest(BUTTON_SELECTOR);}const submitsForm=button=>{if(!button||!button.form)return false;const tagName=button.tagName.toLowerCase();const type=(button.getAttribute('type')||'').toLowerCase();if(tagName==='button')return type===''||type==='submit';return tagName==='input'&&(type==='submit'||type==='image');};const isFillable=element=>{const fieldType=getFieldType(element);if(['select','textarea','contenteditable'].includes(fieldType))return true;if(element.tagName.toLowerCase()!=='input')return false;return!['button','submit','reset','image','hidden'].includes(fieldType);};/**
  * Finds the element that groups a field with the rest of its form: a real
  * <form> (including a `form="id"` owner), fieldset, dialog or form-like role,
  * or otherwise the nearest ancestor that also contains a button.
  *
  * @param element a form field
- * @returns {Element|null}
  */function getGroupContainer(element){if(element.form)return element.form;const group=element.closest(GROUP_SELECTOR);if(group)return group;let current=element.parentElement;for(let depth=0;current&&depth<MAX_CONTAINER_DEPTH;depth++){if(current.tagName.toLowerCase()==='body')return null;if(current.querySelector(BUTTON_SELECTOR))return current;current=current.parentElement;}return null;}/**
  * @param container an element from getGroupContainer
- * @returns {string} 'form', 'fieldset', 'dialog' or 'container' (any other
- * element that holds fields and a button)
+ * @returns 'form', 'fieldset', 'dialog' or 'container' (any other element
+ * that holds fields and a button)
  */function getGroupKind(container){const tagName=container.tagName.toLowerCase();const role=(container.getAttribute('role')||'').toLowerCase();if(tagName==='form'||role==='form'||role==='search')return'form';if(tagName==='fieldset')return'fieldset';if(tagName==='dialog'||role==='dialog')return'dialog';return'container';}const getGroupLabel=container=>{const ariaLabel=cleanText(container.getAttribute('aria-label'));if(ariaLabel)return ariaLabel;const labelledBy=container.getAttribute('aria-labelledby');if(labelledBy){const text=textOfIds(container.ownerDocument,labelledBy);if(text)return text;}const heading=container.querySelector('legend, h1, h2, h3, h4');return heading?cleanText(heading.textContent):'';};/**
  * Builds the context recorded alongside a line.
  *
  * @param target the element the line acted on; a label stands for its field
  * @param buildLocator function returning a locator string for an element
- * @returns {Object} context with only the fields that have values
+ * @returns context with only the fields that have values
  */function getFieldContext(target,buildLocator){const element=resolveField(target);const button=getButton(element);const context={fieldName:element.getAttribute('name')||element.id||'',fieldType:getFieldType(element),autocomplete:(element.getAttribute('autocomplete')||'').trim().toLowerCase(),label:getFieldLabel(element),isFillable:isFillable(element),// Only clicking a button (or pressing Enter) commits a form; clicks on
 // hint text or links in the middle of a form don't
 isButton:Boolean(button),submitsForm:submitsForm(button)};if(context.fieldType==='number'){context.step=element.getAttribute('step')||'';}const container=getGroupContainer(element);if(container){try{context.groupKey=buildLocator(container);}catch(e){// groupKey is optional
-}context.groupLabel=getGroupLabel(container);context.groupKind=getGroupKind(container);}Object.keys(context).forEach(key=>{if(context[key]===''||context[key]===undefined)delete context[key];});return context;}// Delay before checking whether tracked fields are gone, so a page that is
+}context.groupLabel=getGroupLabel(container);context.groupKind=getGroupKind(container);};Object.keys(context).forEach(key=>{if(context[key]===''||context[key]===undefined)delete context[key];});return context;}// Delay before checking whether tracked fields are gone, so a page that is
 // mid-update is not mistaken for a closed form
 const REMOVAL_CHECK_DELAY_MS=250;const MAX_TRACKED_FIELDS=50;const isGone=element=>!element.isConnected||element.getClientRects().length===0;/**
  * Reports when a form the user filled in is committed (TMD-11): it is
  * submitted, or all the fields recorded in it disappear (e.g. a dialog
  * closes or a single-page app swaps the view). URL changes are seen by the
  * background itself.
- */class FormCommitWatcher{/**
+ *//** Reported when a form is committed. */class FormCommitWatcher{/** the fields recorded in each group, by group key *//**
    * @param window the page's window
    * @param report called with ({trigger, groupKey})
    * @param buildLocator function returning a locator string for an element
-   */constructor(window,report,buildLocator){this.window=window;this.report=report;this.buildLocator=buildLocator;this.fields=new Map();// groupKey -> Set<Element>
-this.timer=null;this.observer=null;this.onSubmit=this.onSubmit.bind(this);this.onMutation=this.onMutation.bind(this);}attach(){this.window.document.addEventListener('submit',this.onSubmit,true);this.observer=new MutationObserver(this.onMutation);this.observer.observe(this.window.document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden','open']});}detach(){this.window.document.removeEventListener('submit',this.onSubmit,true);if(this.observer)this.observer.disconnect();this.observer=null;clearTimeout(this.timer);this.timer=null;this.fields.clear();}/**
+   */constructor(window,report,buildLocator){this.window=window;this.report=report;this.buildLocator=buildLocator;this.fields=new Map();this.timer=null;this.observer=null;this.onSubmit=this.onSubmit.bind(this);this.onMutation=this.onMutation.bind(this);}attach(){this.window.document.addEventListener('submit',this.onSubmit,true);this.observer=new MutationObserver(this.onMutation);this.observer.observe(this.window.document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden','open']});}detach(){this.window.document.removeEventListener('submit',this.onSubmit,true);if(this.observer)this.observer.disconnect();this.observer=null;if(this.timer)clearTimeout(this.timer);this.timer=null;this.fields.clear();}/**
    * Remembers a field a line was recorded on.
    *
    * @param element the field
    * @param context its field context
-   */track(element,context){if(!context||!context.isFillable||!context.groupKey)return;let size=0;this.fields.forEach(set=>size+=set.size);if(size>=MAX_TRACKED_FIELDS)return;if(!this.fields.has(context.groupKey))this.fields.set(context.groupKey,new Set());this.fields.get(context.groupKey).add(element);}/**
+   */track(element,context){if(!context||!context.isFillable||!context.groupKey)return;let size=0;this.fields.forEach(set=>size+=set.size);if(size>=MAX_TRACKED_FIELDS)return;const group=this.fields.get(context.groupKey)||new Set();group.add(element);this.fields.set(context.groupKey,group);}/**
    * After a click was recorded: a button that doesn't submit a real form
    * (e.g. a "Send" button in a <div> form handled by script) still commits
    * the fields filled in its group.
@@ -640,9 +678,9 @@ onMutation(){if(this.fields.size===0||this.timer)return;this.timer=setTimeout(()
 
 /***/ },
 
-/***/ "./content/locator-builders.js"
+/***/ "./content/locator-builders.ts"
 /*!*************************************!*\
-  !*** ./content/locator-builders.js ***!
+  !*** ./content/locator-builders.ts ***!
   \*************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -653,10 +691,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _third_party_find_element__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../third-party/find-element */ "./third-party/find-element.js");
 /* harmony import */ var _third_party_find_element__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_third_party_find_element__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./utils */ "./content/utils.js");
+/* harmony import */ var _utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./utils */ "./content/utils.ts");
 /* harmony import */ var _medv_finder__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @medv/finder */ "../../../node_modules/@medv/finder/dist/index.js");
 /* harmony import */ var _medv_finder__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_medv_finder__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _common_selector_stability__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../common/selector-stability */ "./common/selector-stability.js");
+/* harmony import */ var _common_selector_stability__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../common/selector-stability */ "./common/selector-stability.ts");
 /*
  * Copyright 2005 Shinya Kasatani
  *
@@ -677,133 +715,131 @@ __webpack_require__.r(__webpack_exports__);
  * The original code is copyright its Selenium IDE authors, as stated
  * above. Changes and new code are copyright 2026 testMate. Both are
  * licensed under the Apache License, Version 2.0.
- */function LocatorBuilders(window){this.window=window;}LocatorBuilders.prototype.detach=function(){};LocatorBuilders.prototype.buildWith=function(name,e,opt_contextNode){return LocatorBuilders.builderMap[name].call(this,e,opt_contextNode);};LocatorBuilders.prototype.elementEquals=function(name,e,locator){let fe=this.findElement(locator);//TODO: add match function to the ui locator builder, note the inverted parameters
-return e==fe||LocatorBuilders.builderMap[name]&&LocatorBuilders.builderMap[name].match&&LocatorBuilders.builderMap[name].match(e,fe);};LocatorBuilders.prototype.build=function(e){let locators=this.buildAll(e);if(locators.length>0){return locators[0][0];}else{return'LOCATOR_DETECTION_FAILED';}};LocatorBuilders.prototype.buildAll=function(el){// Page-wide lookups are shared by the builders of this call only, since the
-// page can change between calls
-const ownsCache=!this.cache;if(ownsCache)this.cache=newPageCache();try{return this.buildAllUncached(el);}finally{if(ownsCache)this.cache=null;}};/**
+ *//** A locator and the name of the builder that made it. *//** Makes one kind of locator for an element, or null when it can't. *//** A step of a path, as the builders work with it. *//**
  * Remembers page-wide lookups during one buildAll call. Without it each
  * builder rescanned the page for every id, class and ancestor, which blocked
  * the browser for over a second per click on large pages (Penpot).
- */function newPageCache(){return{idCounts:null,// id -> how many elements have it
-shapeCounts:null,// id or name with its numbers blanked -> how many elements have one like it
-generated:new Map(),// value -> isGeneratedValue
-classCounts:new Map(),// class -> how many elements have it
-pathSteps:new Map(),// element -> pathSteps
-singleMatch:new Map()// type + selector -> the only element found, or null
-};}// Blanks the numbers so row3 and row12 look the same
+ */function newPageCache(){return{idCounts:null,shapeCounts:null,generated:new Map(),classCounts:new Map(),pathSteps:new Map(),singleMatch:new Map()};}/** A page cache whose page-wide counts have been taken. */// Blanks the numbers so row3 and row12 look the same
 const numberShape=text=>text.replace(/\d+/g,'\0');/**
- * Counts every id, and every id or name shape, in one pass over the page.
- */LocatorBuilders.prototype.pageCounts=function(){const cache=this.cache||newPageCache();if(!cache.idCounts){const idCounts=new Map();const shapeCounts=new Map();const add=(map,key)=>map.set(key,(map.get(key)||0)+1);for(const element of this.window.document.querySelectorAll('[id],[name]')){const id=element.getAttribute('id');const name=element.getAttribute('name');if(id)add(idCounts,id);const idShape=id&&/\d/.test(id)?numberShape(id):null;const nameShape=name&&/\d/.test(name)?numberShape(name):null;if(idShape)add(shapeCounts,idShape);// An element counts once even if its id and name look alike
-if(nameShape&&nameShape!==idShape)add(shapeCounts,nameShape);}cache.idCounts=idCounts;cache.shapeCounts=shapeCounts;}return cache;};LocatorBuilders.prototype.buildAllUncached=function(el){let locator;let locators=[];for(let i=0;i<LocatorBuilders.order.length;i++){let finderName=LocatorBuilders.order[i];try{locator=this.buildWith(finderName,el);if(locator){locator=String(locator);//Samit: The following is a quickfix for above commented code to stop exceptions on almost every locator builder
+ * Reads a DOM property that only some elements have, such as `name` or
+ * `type`, when it holds text.
+ */const textProperty=(element,property)=>{const value=element[property];return typeof value==='string'?value:undefined;};// Hooks that name an element well enough to start a path from, when unique
+const ANCHOR_ATTRIBUTES=[..._common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.TEST_ATTRIBUTES,'name','aria-label'];// Weaker hooks, used after classes; the last group only for the target
+const WEAK_ATTRIBUTES=['role'];const TARGET_ATTRIBUTES=['for','placeholder','title','alt','type'];// Elements whose visible text names them, for XPath
+const TEXT_TAGS=/^(A|BUTTON|LABEL|OPTION|SUMMARY|LEGEND|TH|TD|LI|SPAN|H[1-6])$/;const MAX_TEXT_LENGTH=50;const normalizedText=element=>String(element.textContent||'').replace(/\s+/g,' ').trim();function cssIdent(window,value){// CSS isn't on the Window type, and may be missing (jsdom)
+const css=window.CSS;return css&&css.escape?css.escape(value):String(value).replace(/([^A-Za-z0-9_-])/g,'\\$1');}/**
+ * Escapes a value for use inside a double-quoted CSS attribute selector.
+ */function cssString(value){return String(value).replace(/["\\]/g,'\\$&').replace(/\n/g,'\\a ');}class LocatorBuilders{cache=null;// Order listed dictates priority, e.g. the 1st listed is top priority
+static order=[];static builderMap={};static _preferredOrder=[];// NOTE: for some reasons we does not use this part
+// classObservable(LocatorBuilders);
+constructor(window){this.window=window;}detach(){}buildWith(name,e,opt_contextNode){return LocatorBuilders.builderMap[name].call(this,e,opt_contextNode);}elementEquals(name,e,locator){let fe=this.findElement(locator);//TODO: add match function to the ui locator builder, note the inverted parameters
+const builder=LocatorBuilders.builderMap[name];return e==fe||!!(builder&&builder.match&&builder.match(e,fe));}build(e){let locators=this.buildAll(e);if(locators.length>0){return locators[0][0];}else{return'LOCATOR_DETECTION_FAILED';}}buildAll(el){// Page-wide lookups are shared by the builders of this call only, since the
+// page can change between calls
+const ownsCache=!this.cache;if(ownsCache)this.cache=newPageCache();try{return this.buildAllUncached(el);}finally{if(ownsCache)this.cache=null;}}/**
+   * Counts every id, and every id or name shape, in one pass over the page.
+   */pageCounts(){const cache=this.cache||newPageCache();if(!cache.idCounts||!cache.shapeCounts){const idCounts=new Map();const shapeCounts=new Map();const add=(map,key)=>map.set(key,(map.get(key)||0)+1);for(const element of this.window.document.querySelectorAll('[id],[name]')){const id=element.getAttribute('id');const name=element.getAttribute('name');if(id)add(idCounts,id);const idShape=id&&/\d/.test(id)?numberShape(id):null;const nameShape=name&&/\d/.test(name)?numberShape(name):null;if(idShape)add(shapeCounts,idShape);// An element counts once even if its id and name look alike
+if(nameShape&&nameShape!==idShape)add(shapeCounts,nameShape);}cache.idCounts=idCounts;cache.shapeCounts=shapeCounts;}return cache;}buildAllUncached(el){let locator;let locators=[];for(let i=0;i<LocatorBuilders.order.length;i++){let finderName=LocatorBuilders.order[i];try{locator=this.buildWith(finderName,el);if(locator){locator=String(locator);//Samit: The following is a quickfix for above commented code to stop exceptions on almost every locator builder
 //TODO: the builderName should NOT be used as a strategy name, create a feature to allow locatorBuilders to specify this kind of behaviour
 //TODO: Useful if a builder wants to capture a different element like a parent. Use the this.elementEquals
 let fe=this.findElement(locator);if(el==fe){locators.push([locator,finderName]);}}}catch(e){// TODO ignore the buggy locator builder for now
 //this.log.debug("locator exception: " + e);
 }}// Every locator found the element; put the most stable one first
-return (0,_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.rankLocators)(locators,{countMatches:locator=>this.countMatches(locator),isDynamic:value=>this.isGeneratedValue(value)});};/**
- * Tells whether an id, name or class value is generated or numbered. Besides
- * the patterns in isDynamicValue, a value counts as numbered when the page has
- * at least three ids or names that differ from it only in their numbers, like
- * the fields of a table: row3, row4, row5.
- *
- * @param value the value to check
- * @returns {boolean}
- */LocatorBuilders.prototype.isGeneratedValue=function(value){const text=String(value||'');const generated=this.cache&&this.cache.generated;if(generated&&generated.has(text))return generated.get(text);const result=(0,_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.isDynamicValue)(text)||/\d/.test(text)&&(this.pageCounts().shapeCounts.get(numberShape(text))||0)>=3;if(generated)generated.set(text,result);return result;};// Hooks that name an element well enough to start a path from, when unique
-const ANCHOR_ATTRIBUTES=[..._common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.TEST_ATTRIBUTES,'name','aria-label'];// Weaker hooks, used after classes; the last group only for the target
-const WEAK_ATTRIBUTES=['role'];const TARGET_ATTRIBUTES=['for','placeholder','title','alt','type'];// Elements whose visible text names them, for XPath
-const TEXT_TAGS=/^(A|BUTTON|LABEL|OPTION|SUMMARY|LEGEND|TH|TD|LI|SPAN|H[1-6])$/;const MAX_TEXT_LENGTH=50;const normalizedText=element=>String(element.textContent||'').replace(/\s+/g,' ').trim();/**
- * Returns the element's id when it is fixed and unique, so it can anchor a
- * path.
- */LocatorBuilders.prototype.anchorId=function(element){const id=element.getAttribute&&element.getAttribute('id');if(!id||this.isGeneratedValue(id))return null;return this.pageCounts().idCounts.get(id)===1?id:null;};/**
- * Counts the elements with a class, once per buildAll call.
- */LocatorBuilders.prototype.classCount=function(name){const counts=this.cache&&this.cache.classCounts;if(counts&&counts.has(name))return counts.get(name);const count=this.window.document.getElementsByClassName(name).length;if(counts)counts.set(name,count);return count;};/**
- * Returns the element's position among siblings with the same tag, or null
- * when it is the only one.
- */LocatorBuilders.prototype.tagPosition=function(element){const parent=element.parentElement;if(!parent)return null;const sameTag=Array.from(parent.children).filter(child=>child.nodeName===element.nodeName);return sameTag.length>1?sameTag.indexOf(element)+1:null;};/**
- * Describes one element of a path: how CSS and XPath name it, whether that
- * name says anything (a bare div does not), whether it is strong enough to
- * start a path from, and its position among siblings with the same tag.
- */LocatorBuilders.prototype.pathStep=function(element,isTarget){const tag=element.nodeName.toLowerCase();const position=this.tagPosition(element);const step=(css,predicates,anchor=false)=>({named:true,anchor,position,css,xpath:{tag,predicates}});const attributeStep=(attr,anchor)=>{const value=element.getAttribute(attr);if(!value||this.isGeneratedValue(value))return null;// type only tells inputs apart: input[type="email"], not button[type="button"]
+return (0,_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.rankLocators)(locators,{countMatches:locator=>this.countMatches(locator),isDynamic:value=>this.isGeneratedValue(value)});}/**
+   * Tells whether an id, name or class value is generated or numbered. Besides
+   * the patterns in isDynamicValue, a value counts as numbered when the page has
+   * at least three ids or names that differ from it only in their numbers, like
+   * the fields of a table: row3, row4, row5.
+   *
+   * @param value the value to check
+   */isGeneratedValue(value){const text=String(value||'');const generated=this.cache&&this.cache.generated;const known=generated&&generated.get(text);if(known!==undefined&&known!==null)return known;const result=(0,_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.isDynamicValue)(text)||/\d/.test(text)&&(this.pageCounts().shapeCounts.get(numberShape(text))||0)>=3;if(generated)generated.set(text,result);return result;}/**
+   * Returns the element's id when it is fixed and unique, so it can anchor a
+   * path.
+   */anchorId(element){const id=element.getAttribute&&element.getAttribute('id');if(!id||this.isGeneratedValue(id))return null;return this.pageCounts().idCounts.get(id)===1?id:null;}/**
+   * Counts the elements with a class, once per buildAll call.
+   */classCount(name){const counts=this.cache&&this.cache.classCounts;const known=counts&&counts.get(name);if(known!==undefined&&known!==null)return known;const count=this.window.document.getElementsByClassName(name).length;if(counts)counts.set(name,count);return count;}/**
+   * Returns the element's position among siblings with the same tag, or null
+   * when it is the only one.
+   */tagPosition(element){const parent=element.parentElement;if(!parent)return null;const sameTag=Array.from(parent.children).filter(child=>child.nodeName===element.nodeName);return sameTag.length>1?sameTag.indexOf(element)+1:null;}/**
+   * Describes one element of a path: how CSS and XPath name it, whether that
+   * name says anything (a bare div does not), whether it is strong enough to
+   * start a path from, and its position among siblings with the same tag.
+   */pathStep(element,isTarget){const tag=element.nodeName.toLowerCase();const position=this.tagPosition(element);const step=(css,predicates,anchor=false)=>({named:true,anchor,position,css,xpath:{tag,predicates}});const attributeStep=(attr,anchor)=>{const value=element.getAttribute(attr);if(!value||this.isGeneratedValue(value))return null;// type only tells inputs apart: input[type="email"], not button[type="button"]
 if(attr==='type'&&(element.nodeName!=='INPUT'||/^text$/i.test(value)))return null;return step(`${tag}[${attr}="${cssString(value)}"]`,`[@${attr}=${this.attributeValue(value)}]`,anchor);};const firstOf=(attrs,anchor)=>{for(const attr of attrs){const found=attributeStep(attr,anchor);if(found)return found;}return null;};const id=this.anchorId(element);if(id)return step('#'+cssIdent(this.window,id),`[@id=${this.attributeValue(id)}]`,true);const strong=firstOf(ANCHOR_ATTRIBUTES,true);if(strong)return strong;// The rarest fixed class says the most about the element
 const classes=Array.from(element.classList||[]).filter(name=>(0,_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.isStableClass)(name)&&!this.isGeneratedValue(name)).map(name=>({name,count:this.classCount(name)})).sort((a,b)=>a.count-b.count);if(classes.length){const name=classes[0].name;return step(`${tag}.${cssIdent(this.window,name)}`,// short form; findsOnly checks it can't also match a longer class name here
 `[contains(@class,${this.attributeValue(name)})]`);}const weak=firstOf(isTarget?[...WEAK_ATTRIBUTES,...TARGET_ATTRIBUTES]:WEAK_ATTRIBUTES,false);if(weak)return weak;const bare={named:false,anchor:false,position,css:tag,xpath:{tag,predicates:''}};// XPath can name a bare button, link or label by its text
-const text=isTarget&&TEXT_TAGS.test(element.nodeName)?normalizedText(element):'';if(text&&text.length<=MAX_TEXT_LENGTH){bare.xpath={tag,predicates:`[normalize-space()=${this.attributeValue(text)}]`};}return bare;};/**
- * Returns the steps from the nearest ancestor that can anchor a path (a
- * fixed id, test id, name or aria-label that only it has), or from the top of
- * the page, down to the element.
- */LocatorBuilders.prototype.pathSteps=function(e){const cached=this.cache&&this.cache.pathSteps.get(e);if(cached)return cached.slice();const document=this.window.document;const isAnchor=step=>step.anchor&&this.singleMatch('css',step.css)===step.element;const steps=[this.pathStep(e,true)];steps[0].element=e;let current=steps[0].anchor&&isAnchor(steps[0])?null:e.parentElement;while(current&&current!==document.body&&current!==document.documentElement){const step=this.pathStep(current,false);step.element=current;steps.unshift(step);if(isAnchor(step))break;current=current.parentElement;}if(this.cache)this.cache.pathSteps.set(e,steps);return steps.slice();};/**
- * Returns the only element a CSS selector or XPath finds, or null when it
- * finds none or several. Remembered for the rest of the buildAll call.
- */LocatorBuilders.prototype.singleMatch=function(type,selector){const key=type+'\0'+selector;const cache=this.cache&&this.cache.singleMatch;if(cache&&cache.has(key))return cache.get(key);let match=null;try{const document=this.window.document;if(type==='css'){const found=document.querySelectorAll(selector);if(found.length===1)match=found[0];}else{const found=document.evaluate(selector,document,null,XPathResult.ORDERED_NODE_SNAPSHOT_TYPE,null);if(found.snapshotLength===1)match=found.snapshotItem(0);}}catch(error){// an invalid selector finds nothing
-}if(cache)cache.set(key,match);return match;};/**
- * Tells whether a CSS selector or XPath finds the element and nothing else.
- */LocatorBuilders.prototype.findsOnly=function(e,type,selector){return this.singleMatch(type,selector)===e;};function cssIdent(window,value){return window.CSS&&window.CSS.escape?window.CSS.escape(value):String(value).replace(/([^A-Za-z0-9_-])/g,'\\$1');}/**
- * Counts how many elements a locator finds, or returns undefined when that
- * can't be told cheaply (xpath and link text).
- *
- * @param loc the locator, with its strategy prefix
- * @returns {number|undefined}
- */LocatorBuilders.prototype.countMatches=function(loc){try{const locator=(0,_utils__WEBPACK_IMPORTED_MODULE_1__.parse_locator)(loc,true);const document=this.window.document;if(locator.type==='css')return document.querySelectorAll(locator.string).length;if(locator.type==='name')return document.getElementsByName(locator.string).length;if(locator.type==='id')return document.querySelectorAll(`[id="${cssString(locator.string)}"]`).length;}catch(error){// an invalid selector is left unscored
-}return undefined;};/**
- * Escapes a value for use inside a double-quoted CSS attribute selector.
- */function cssString(value){return String(value).replace(/["\\]/g,'\\$&').replace(/\n/g,'\\a ');}LocatorBuilders.prototype.findElement=function(loc){try{const locator=(0,_utils__WEBPACK_IMPORTED_MODULE_1__.parse_locator)(loc,true);// The bundled library walks every element of the page before each XPath
+const text=isTarget&&TEXT_TAGS.test(element.nodeName)?normalizedText(element):'';if(text&&text.length<=MAX_TEXT_LENGTH){bare.xpath={tag,predicates:`[normalize-space()=${this.attributeValue(text)}]`};}return bare;}/**
+   * Returns the steps from the nearest ancestor that can anchor a path (a
+   * fixed id, test id, name or aria-label that only it has), or from the top of
+   * the page, down to the element.
+   */pathSteps(e){const cached=this.cache&&this.cache.pathSteps.get(e);if(cached)return cached.slice();const document=this.window.document;const isAnchor=step=>step.anchor&&this.singleMatch('css',step.css)===step.element;const steps=[this.pathStep(e,true)];steps[0].element=e;let current=steps[0].anchor&&isAnchor(steps[0])?null:e.parentElement;while(current&&current!==document.body&&current!==document.documentElement){const step=this.pathStep(current,false);step.element=current;steps.unshift(step);if(isAnchor(step))break;current=current.parentElement;}if(this.cache)this.cache.pathSteps.set(e,steps);return steps.slice();}/**
+   * Returns the only node a CSS selector or XPath finds, or null when it
+   * finds none or several. Remembered for the rest of the buildAll call.
+   */singleMatch(type,selector){const key=type+'\0'+selector;const cache=this.cache&&this.cache.singleMatch;if(cache&&cache.has(key))return cache.get(key)??null;let match=null;try{const document=this.window.document;if(type==='css'){const found=document.querySelectorAll(selector);if(found.length===1)match=found[0];}else{const found=document.evaluate(selector,document,null,XPathResult.ORDERED_NODE_SNAPSHOT_TYPE,null);if(found.snapshotLength===1)match=found.snapshotItem(0);}}catch(error){// an invalid selector finds nothing
+}if(cache)cache.set(key,match);return match;}/**
+   * Tells whether a CSS selector or XPath finds the element and nothing else.
+   */findsOnly(e,type,selector){return this.singleMatch(type,selector)===e;}/**
+   * Counts how many elements a locator finds, or returns undefined when that
+   * can't be told cheaply (xpath and link text).
+   *
+   * @param loc the locator, with its strategy prefix
+   */countMatches(loc){try{const locator=(0,_utils__WEBPACK_IMPORTED_MODULE_1__.parse_locator)(loc);const document=this.window.document;if(locator.type==='css')return document.querySelectorAll(locator.string).length;if(locator.type==='name')return document.getElementsByName(locator.string).length;if(locator.type==='id'){return document.querySelectorAll(`[id="${cssString(locator.string)}"]`).length;}}catch(error){// an invalid selector is left unscored
+}return undefined;}findElement(loc){try{const locator=(0,_utils__WEBPACK_IMPORTED_MODULE_1__.parse_locator)(loc);// The bundled library walks every element of the page before each XPath
 // lookup, which made recording on large pages (Penpot, Figma-like apps)
 // block the browser. The browser's own evaluate is enough for unprefixed
 // XPaths; prefixed ones (x: for XHTML) still go through the library.
-if(locator.type==='xpath'&&!/(^|[/[(@])[A-Za-z_][\w.-]*:[A-Za-z_*]/.test(locator.string)){const document=this.window.document;return document.evaluate(locator.string,document,null,XPathResult.FIRST_ORDERED_NODE_TYPE,null).singleNodeValue;}return _third_party_find_element__WEBPACK_IMPORTED_MODULE_0___default()({[locator.type]:locator.string},this.window.document);}catch(error){//this.log.debug("findElement failed: " + error + ", locator=" + locator);
-return null;}};/*
- * Class methods
- */LocatorBuilders.order=[];LocatorBuilders.builderMap={};LocatorBuilders._preferredOrder=[];// NOTE: for some reasons we does not use this part
-// classObservable(LocatorBuilders);
-LocatorBuilders.add=function(name,finder){this.order.push(name);this.builderMap[name]=finder;this._orderChanged();};/**
- * Call when the order or preferred order changes
- */LocatorBuilders._orderChanged=function(){let changed=this._ensureAllPresent(this.order,this._preferredOrder);this._sortByRefOrder(this.order,this._preferredOrder);if(changed){// NOTE: for some reasons we does not use this part
+if(locator.type==='xpath'&&!/(^|[/[(@])[A-Za-z_][\w.-]*:[A-Za-z_*]/.test(locator.string)){const document=this.window.document;// Compared with elements only, so a text or attribute node never matches
+return document.evaluate(locator.string,document,null,XPathResult.FIRST_ORDERED_NODE_TYPE,null).singleNodeValue;}return _third_party_find_element__WEBPACK_IMPORTED_MODULE_0___default()({[locator.type]:locator.string},this.window.document);}catch(error){//this.log.debug("findElement failed: " + error + ", locator=" + locator);
+return null;}}/*
+   * Class methods
+   */static add(name,finder){this.order.push(name);this.builderMap[name]=finder;this._orderChanged();}/**
+   * Call when the order or preferred order changes
+   */static _orderChanged(){let changed=this._ensureAllPresent(this.order,this._preferredOrder);this._sortByRefOrder(this.order,this._preferredOrder);if(changed){// NOTE: for some reasons we does not use this part
 // this.notify('preferredOrderChanged', this._preferredOrder);
-}};/**
- * Set the preferred order of the locator builders
- *
- * @param preferredOrder can be an array or a comma separated string of names
- */LocatorBuilders.setPreferredOrder=function(preferredOrder){if(typeof preferredOrder==='string'){this._preferredOrder=preferredOrder.split(',');}else{this._preferredOrder=preferredOrder;}this._orderChanged();};/**
- * Returns the locator builders preferred order as an array
- */LocatorBuilders.getPreferredOrder=function(){return this._preferredOrder;};/**
- * Sorts arrayToSort in the order of elements in sortOrderReference
- * @param arrayToSort
- * @param sortOrderReference
- */LocatorBuilders._sortByRefOrder=function(arrayToSort,sortOrderReference){let raLen=sortOrderReference.length;arrayToSort.sort(function(a,b){let ai=sortOrderReference.indexOf(a);let bi=sortOrderReference.indexOf(b);return(ai>-1?ai:raLen)-(bi>-1?bi:raLen);});};/**
- * Function to add to the bottom of destArray elements from source array that do not exist in destArray
- * @param sourceArray
- * @param destArray
- */LocatorBuilders._ensureAllPresent=function(sourceArray,destArray){let changed=false;sourceArray.forEach(function(e){if(destArray.indexOf(e)==-1){destArray.push(e);changed=true;}});return changed;};/*
- * Utility function: Encode XPath attribute value.
- */LocatorBuilders.prototype.attributeValue=function(value){if(value.indexOf("'")<0){return"'"+value+"'";}else if(value.indexOf('"')<0){return'"'+value+'"';}else{let result='concat(';let part='';let didReachEndOfValue=false;while(!didReachEndOfValue){let apos=value.indexOf("'");let quot=value.indexOf('"');if(apos<0){result+="'"+value+"'";didReachEndOfValue=true;break;}else if(quot<0){result+='"'+value+'"';didReachEndOfValue=true;break;}else if(quot<apos){part=value.substring(0,apos);result+="'"+part+"'";value=value.substring(part.length);}else{part=value.substring(0,quot);result+='"'+part+'"';value=value.substring(part.length);}result+=',';}result+=')';return result;}};LocatorBuilders.prototype.xpathHtmlElement=function(name){if(this.window.document.contentType=='application/xhtml+xml'){// "x:" prefix is required when testing XHTML pages
-return'x:'+name;}else{return name;}};LocatorBuilders.prototype.relativeXPathFromParent=function(current){let index=this.getNodeNbr(current);let currentPath='/'+this.xpathHtmlElement(current.nodeName.toLowerCase());if(index>0){currentPath+='['+(index+1)+']';}return currentPath;};LocatorBuilders.prototype.getNodeNbr=function(current){let childNodes=current.parentNode.childNodes;let total=0;let index=-1;for(let i=0;i<childNodes.length;i++){let child=childNodes[i];if(child.nodeName==current.nodeName){if(child==current){index=total;}total++;}}return index;};LocatorBuilders.prototype.preciseXPath=function(xpath,e){//only create more precise xpath if needed
+}}/**
+   * Set the preferred order of the locator builders
+   *
+   * @param preferredOrder can be an array or a comma separated string of names
+   */static setPreferredOrder(preferredOrder){if(typeof preferredOrder==='string'){this._preferredOrder=preferredOrder.split(',');}else{this._preferredOrder=preferredOrder;}this._orderChanged();}/**
+   * Returns the locator builders preferred order as an array
+   */static getPreferredOrder(){return this._preferredOrder;}/**
+   * Sorts arrayToSort in the order of elements in sortOrderReference
+   * @param arrayToSort
+   * @param sortOrderReference
+   */static _sortByRefOrder(arrayToSort,sortOrderReference){let raLen=sortOrderReference.length;arrayToSort.sort(function(a,b){let ai=sortOrderReference.indexOf(a);let bi=sortOrderReference.indexOf(b);return(ai>-1?ai:raLen)-(bi>-1?bi:raLen);});}/**
+   * Function to add to the bottom of destArray elements from source array that do not exist in destArray
+   * @param sourceArray
+   * @param destArray
+   */static _ensureAllPresent(sourceArray,destArray){let changed=false;sourceArray.forEach(function(e){if(destArray.indexOf(e)==-1){destArray.push(e);changed=true;}});return changed;}/*
+   * Utility function: Encode XPath attribute value.
+   */attributeValue(value){if(value.indexOf("'")<0){return"'"+value+"'";}else if(value.indexOf('"')<0){return'"'+value+'"';}else{let result='concat(';let part='';let didReachEndOfValue=false;while(!didReachEndOfValue){let apos=value.indexOf("'");let quot=value.indexOf('"');if(apos<0){result+="'"+value+"'";didReachEndOfValue=true;break;}else if(quot<0){result+='"'+value+'"';didReachEndOfValue=true;break;}else if(quot<apos){part=value.substring(0,apos);result+="'"+part+"'";value=value.substring(part.length);}else{part=value.substring(0,quot);result+='"'+part+'"';value=value.substring(part.length);}result+=',';}result+=')';return result;}}xpathHtmlElement(name){if(this.window.document.contentType=='application/xhtml+xml'){// "x:" prefix is required when testing XHTML pages
+return'x:'+name;}else{return name;}}relativeXPathFromParent(current){let index=this.getNodeNbr(current);let currentPath='/'+this.xpathHtmlElement(current.nodeName.toLowerCase());if(index>0){currentPath+='['+(index+1)+']';}return currentPath;}getNodeNbr(current){if(!current.parentNode)return-1;let childNodes=current.parentNode.childNodes;let total=0;let index=-1;for(let i=0;i<childNodes.length;i++){let child=childNodes[i];if(child.nodeName==current.nodeName){if(child==current){index=total;}total++;}}return index;}preciseXPath(xpath,e){//only create more precise xpath if needed
 // findElement needs the strategy prefix; without it every xpath got (...)[1]
 if(this.findElement('xpath='+xpath)!=e){let result=e.ownerDocument.evaluate(xpath,e.ownerDocument,null,XPathResult.ORDERED_NODE_SNAPSHOT_TYPE,null);//skip first element (result:0 xpath index:1)
-for(let i=0,len=result.snapshotLength;i<len;i++){let newPath='xpath=('+xpath+')['+(i+1)+']';if(this.findElement(newPath)==e){return newPath;}}}return'xpath='+xpath;};/*
+for(let i=0,len=result.snapshotLength;i<len;i++){let newPath='xpath=('+xpath+')['+(i+1)+']';if(this.findElement(newPath)==e){return newPath;}}}return'xpath='+xpath;}}/*
  * ===== builders =====
  */// order listed dictates priority
 // e.g., 1st listed is top priority
-LocatorBuilders.add('css:data-attr',function cssDataAttr(e){for(const attr of _common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.TEST_ATTRIBUTES){const value=e.getAttribute(attr);if(value){return`css=*[${attr}="${cssString(value)}"]`;}}return null;});LocatorBuilders.add('id',function id(e){if(e.id){return'id='+e.id;}return null;});LocatorBuilders.add('linkText',function linkText(e){if(e.nodeName=='A'){let text=e.textContent;if(!text.match(/^\s*$/)){return'linkText='+text.replace(/\xA0/g,' ').replace(/^\s*(.*?)\s*$/,'$1');}}return null;});LocatorBuilders.add('name',function name(e){if(e.name){return'name='+e.name;}return null;});// A radio button or checkbox by its group and value, e.g. one answer of
+LocatorBuilders.add('css:data-attr',function cssDataAttr(e){for(const attr of _common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.TEST_ATTRIBUTES){const value=e.getAttribute(attr);if(value){return`css=*[${attr}="${cssString(value)}"]`;}}return null;});LocatorBuilders.add('id',function id(e){if(e.id){return'id='+e.id;}return null;});LocatorBuilders.add('linkText',function linkText(e){if(e.nodeName=='A'){let text=e.textContent||'';if(!text.match(/^\s*$/)){return'linkText='+text.replace(/\xA0/g,' ').replace(/^\s*(.*?)\s*$/,'$1');}}return null;});LocatorBuilders.add('name',function name(e){const name=textProperty(e,'name');if(name){return'name='+name;}return null;});// A radio button or checkbox by its group and value, e.g. one answer of
 // several sharing a name
-LocatorBuilders.add('css:name-value',function cssNameValue(e){if(e.nodeName!='INPUT'||!/^(radio|checkbox)$/i.test(e.type))return null;const name=e.getAttribute('name');const value=e.getAttribute('value');if(!name||value==null||this.isGeneratedValue(name)||this.isGeneratedValue(value))return null;return`css=input[name="${cssString(name)}"][value="${cssString(value)}"]`;});LocatorBuilders.add('css:label-for',function cssLabelFor(e){const target=e.nodeName=='LABEL'&&e.getAttribute('for');if(!target)return null;return`css=label[for="${cssString(target)}"]`;});LocatorBuilders.add('css:aria-label',function cssAriaLabel(e){const label=e.getAttribute('aria-label');if(!label||this.isGeneratedValue(label))return null;return`css=${e.nodeName.toLowerCase()}[aria-label="${cssString(label)}"]`;});LocatorBuilders.add('css:placeholder',function cssPlaceholder(e){if(!/^(INPUT|TEXTAREA)$/.test(e.nodeName))return null;const placeholder=e.getAttribute('placeholder');if(!placeholder)return null;return`css=${e.nodeName.toLowerCase()}[placeholder="${cssString(placeholder)}"]`;});// A short CSS path from the nearest fixed id, leaving out steps with nothing
+LocatorBuilders.add('css:name-value',function cssNameValue(e){if(e.nodeName!='INPUT'||!/^(radio|checkbox)$/i.test(textProperty(e,'type')||'')){return null;}const name=e.getAttribute('name');const value=e.getAttribute('value');if(!name||value==null||this.isGeneratedValue(name)||this.isGeneratedValue(value)){return null;}return`css=input[name="${cssString(name)}"][value="${cssString(value)}"]`;});LocatorBuilders.add('css:label-for',function cssLabelFor(e){const target=e.nodeName=='LABEL'&&e.getAttribute('for');if(!target)return null;return`css=label[for="${cssString(target)}"]`;});LocatorBuilders.add('css:aria-label',function cssAriaLabel(e){const label=e.getAttribute('aria-label');if(!label||this.isGeneratedValue(label))return null;return`css=${e.nodeName.toLowerCase()}[aria-label="${cssString(label)}"]`;});LocatorBuilders.add('css:placeholder',function cssPlaceholder(e){if(!/^(INPUT|TEXTAREA)$/.test(e.nodeName))return null;const placeholder=e.getAttribute('placeholder');if(!placeholder)return null;return`css=${e.nodeName.toLowerCase()}[placeholder="${cssString(placeholder)}"]`;});// A short CSS path from the nearest fixed id, leaving out steps with nothing
 // to identify them
 LocatorBuilders.add('css:path',function cssPath(e){const selector=(0,_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.compactPath)(this.pathSteps(e),_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.renderCssPath,css=>this.findsOnly(e,'css',css));return selector?'css='+selector:null;});// Builds a short CSS path, skipping ids and classes that are generated or
 // only style the element, so the selector survives restyling and rebuilds
-LocatorBuilders.add('css:finder',function cssFinder(e){return'css='+_medv_finder__WEBPACK_IMPORTED_MODULE_2___default()(e,{idName:name=>!this.isGeneratedValue(name),className:name=>(0,_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.isStableClass)(name)&&!this.isGeneratedValue(name),attr:(name,value)=>_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.STABLE_ATTRIBUTES.includes(name)&&!this.isGeneratedValue(value)});});LocatorBuilders.add('xpath:link',function xpathLink(e){if(e.nodeName=='A'){let text=e.textContent;if(!text.match(/^\s*$/)){return this.preciseXPath('//'+this.xpathHtmlElement('a')+"[contains(text(),'"+text.replace(/^\s+/,'').replace(/\s+$/,'')+"')]",e);}}return null;});LocatorBuilders.add('xpath:img',function xpathImg(e){if(e.nodeName=='IMG'){if(e.alt!=''){return this.preciseXPath('//'+this.xpathHtmlElement('img')+'[@alt='+this.attributeValue(e.alt)+']',e);}else if(e.title!=''){return this.preciseXPath('//'+this.xpathHtmlElement('img')+'[@title='+this.attributeValue(e.title)+']',e);}else if(e.src!=''){return this.preciseXPath('//'+this.xpathHtmlElement('img')+'[contains(@src,'+this.attributeValue(e.src)+')]',e);}}return null;});LocatorBuilders.add('xpath:attributes',function xpathAttr(e){const PREFERRED_ATTRIBUTES=['id','name','value','type','action','onclick'];let i=0;function attributesXPath(name,attNames,attributes){let locator='//'+this.xpathHtmlElement(name)+'[';for(i=0;i<attNames.length;i++){if(i>0){locator+=' and ';}let attName=attNames[i];locator+='@'+attName+'='+this.attributeValue(attributes[attName]);}locator+=']';return this.preciseXPath(locator,e);}if(e.attributes){let atts=e.attributes;let attsMap={};for(i=0;i<atts.length;i++){let att=atts[i];attsMap[att.name]=att.value;}let names=[];// try preferred attributes
-for(i=0;i<PREFERRED_ATTRIBUTES.length;i++){let name=PREFERRED_ATTRIBUTES[i];if(attsMap[name]!=null){names.push(name);let locator=attributesXPath.call(this,e.nodeName.toLowerCase(),names,attsMap);if(e==this.findElement(locator)){return locator;}}}}return null;});// The XPath version of css:path
+LocatorBuilders.add('css:finder',function cssFinder(e){return'css='+_medv_finder__WEBPACK_IMPORTED_MODULE_2___default()(e,{idName:name=>!this.isGeneratedValue(name),className:name=>(0,_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.isStableClass)(name)&&!this.isGeneratedValue(name),attr:(name,value)=>_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.STABLE_ATTRIBUTES.includes(name)&&!this.isGeneratedValue(value)});});LocatorBuilders.add('xpath:link',function xpathLink(e){if(e.nodeName=='A'){let text=e.textContent||'';if(!text.match(/^\s*$/)){return this.preciseXPath('//'+this.xpathHtmlElement('a')+"[contains(text(),'"+text.replace(/^\s+/,'').replace(/\s+$/,'')+"')]",e);}}return null;});LocatorBuilders.add('xpath:img',function xpathImg(e){if(e.nodeName=='IMG'){const img=e;if(img.alt!=''){return this.preciseXPath('//'+this.xpathHtmlElement('img')+'[@alt='+this.attributeValue(img.alt)+']',e);}else if(img.title!=''){return this.preciseXPath('//'+this.xpathHtmlElement('img')+'[@title='+this.attributeValue(img.title)+']',e);}else if(img.src!=''){return this.preciseXPath('//'+this.xpathHtmlElement('img')+'[contains(@src,'+this.attributeValue(img.src)+')]',e);}}return null;});LocatorBuilders.add('xpath:attributes',function xpathAttr(e){const PREFERRED_ATTRIBUTES=['id','name','value','type','action','onclick'];let i=0;const attributesXPath=(name,attNames,attributes)=>{let locator='//'+this.xpathHtmlElement(name)+'[';for(i=0;i<attNames.length;i++){if(i>0){locator+=' and ';}let attName=attNames[i];locator+='@'+attName+'='+this.attributeValue(attributes[attName]);}locator+=']';return this.preciseXPath(locator,e);};if(e.attributes){let atts=e.attributes;let attsMap={};for(i=0;i<atts.length;i++){let att=atts[i];attsMap[att.name]=att.value;}let names=[];// try preferred attributes
+for(i=0;i<PREFERRED_ATTRIBUTES.length;i++){let name=PREFERRED_ATTRIBUTES[i];if(attsMap[name]!=null){names.push(name);let locator=attributesXPath(e.nodeName.toLowerCase(),names,attsMap);if(e==this.findElement(locator)){return locator;}}}}return null;});// The XPath version of css:path
 LocatorBuilders.add('xpath:path',function xpathPath(e){const xpath=(0,_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.compactPath)(this.pathSteps(e),_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.renderXPath,path=>this.findsOnly(e,'xpath',path));return xpath?'xpath='+xpath:null;});// A table cell's element found through its row's text, e.g.
 // //table[@id='orders']//tr[td[normalize-space()='Item 2']]/td[2]/input, so it
 // keeps working when rows are added, removed or sorted
-LocatorBuilders.add('xpath:row',function xpathRow(e){const cell=e.closest&&e.closest('td, th');const row=cell&&cell.parentElement;if(!row||row.nodeName!=='TR')return null;const table=row.closest('table');if(!table)return null;const rows=Array.from(table.rows);const tablePath=(0,_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.compactPath)(this.pathSteps(table),_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.renderXPath,xpath=>this.findsOnly(table,'xpath',xpath))||'//table';let inner='';for(let current=e;current!==cell;current=current.parentElement){const position=this.tagPosition(current);inner=`/${current.nodeName.toLowerCase()}${position?`[${position}]`:''}`+inner;}const cellPosition=this.tagPosition(cell);const cellStep=`${cell.nodeName.toLowerCase()}${cellPosition?`[${cellPosition}]`:''}`;for(const keyCell of Array.from(row.cells)){if(keyCell===cell)continue;const text=normalizedText(keyCell);if(!text||text.length>MAX_TEXT_LENGTH)continue;const elsewhere=rows.some(other=>other!==row&&Array.from(other.cells).some(c=>normalizedText(c)===text));if(elsewhere)continue;const key=`${keyCell.nodeName.toLowerCase()}[normalize-space()=${this.attributeValue(text)}]`;const xpath=`${tablePath}//tr[${key}]/${cellStep}${inner}`;if(this.findsOnly(e,'xpath',xpath))return'xpath='+xpath;}return null;});LocatorBuilders.add('xpath:idRelative',function xpathIdRelative(e){let path='';let current=e;while(current!=null){if(current.parentNode!=null){path=this.relativeXPathFromParent(current)+path;if(1==current.parentNode.nodeType&&// ELEMENT_NODE
-current.parentNode.getAttribute('id')){return this.preciseXPath('//'+this.xpathHtmlElement(current.parentNode.nodeName.toLowerCase())+'[@id='+this.attributeValue(current.parentNode.getAttribute('id'))+']'+path,e);}}else{return null;}current=current.parentNode;}return null;});LocatorBuilders.add('xpath:href',function xpathHref(e){if(e.attributes&&e.hasAttribute('href')){let href=e.getAttribute('href');if(href.search(/^http?:\/\//)>=0){return this.preciseXPath('//'+this.xpathHtmlElement('a')+'[@href='+this.attributeValue(href)+']',e);}else{// use contains(), because in IE getAttribute("href") will return absolute path
+LocatorBuilders.add('xpath:row',function xpathRow(e){const cell=e.closest&&e.closest('td, th');const row=cell&&cell.parentElement;if(!cell||!row||row.nodeName!=='TR')return null;const table=row.closest('table');if(!table)return null;const rows=Array.from(table.rows);const tablePath=(0,_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.compactPath)(this.pathSteps(table),_common_selector_stability__WEBPACK_IMPORTED_MODULE_3__.renderXPath,xpath=>this.findsOnly(table,'xpath',xpath))||'//table';let inner='';for(let current=e;current&&current!==cell;current=current.parentElement){const position=this.tagPosition(current);inner=`/${current.nodeName.toLowerCase()}${position?`[${position}]`:''}`+inner;}const cellPosition=this.tagPosition(cell);const cellStep=`${cell.nodeName.toLowerCase()}${cellPosition?`[${cellPosition}]`:''}`;for(const keyCell of Array.from(row.cells)){if(keyCell===cell)continue;const text=normalizedText(keyCell);if(!text||text.length>MAX_TEXT_LENGTH)continue;const elsewhere=rows.some(other=>other!==row&&Array.from(other.cells).some(c=>normalizedText(c)===text));if(elsewhere)continue;const key=`${keyCell.nodeName.toLowerCase()}[normalize-space()=${this.attributeValue(text)}]`;const xpath=`${tablePath}//tr[${key}]/${cellStep}${inner}`;if(this.findsOnly(e,'xpath',xpath))return'xpath='+xpath;}return null;});LocatorBuilders.add('xpath:idRelative',function xpathIdRelative(e){let path='';let current=e;while(current!=null){const parent=current.parentNode;if(parent!=null){path=this.relativeXPathFromParent(current)+path;const parentId=1==parent.nodeType// ELEMENT_NODE
+?parent.getAttribute('id'):null;if(parentId){return this.preciseXPath('//'+this.xpathHtmlElement(parent.nodeName.toLowerCase())+'[@id='+this.attributeValue(parentId)+']'+path,e);}}else{return null;}current=parent;}return null;});LocatorBuilders.add('xpath:href',function xpathHref(e){const href=e.attributes&&e.getAttribute('href');if(href!==null&&href!==undefined){if(href.search(/^http?:\/\//)>=0){return this.preciseXPath('//'+this.xpathHtmlElement('a')+'[@href='+this.attributeValue(href)+']',e);}else{// use contains(), because in IE getAttribute("href") will return absolute path
 return this.preciseXPath('//'+this.xpathHtmlElement('a')+'[contains(@href, '+this.attributeValue(href)+')]',e);}}return null;});LocatorBuilders.add('xpath:position',function xpathPosition(e,opt_contextNode){let path='';let current=e;while(current!=null&&current!=opt_contextNode){let currentPath;if(current.parentNode!=null){currentPath=this.relativeXPathFromParent(current);}else{currentPath='/'+this.xpathHtmlElement(current.nodeName.toLowerCase());}path=currentPath+path;let locator='/'+path;// findElement needs the strategy prefix; without it this never matched
-if(e==this.findElement('xpath='+locator)){return'xpath='+locator;}current=current.parentNode;}return null;});LocatorBuilders.add('xpath:innerText',function xpathInnerText(el){if(el.innerText){return`xpath=//${el.nodeName.toLowerCase()}[contains(.,'${el.innerText}')]`;}else{return null;}});
+if(e==this.findElement('xpath='+locator)){return'xpath='+locator;}current=current.parentNode;}return null;});LocatorBuilders.add('xpath:innerText',function xpathInnerText(el){const innerText=textProperty(el,'innerText');if(innerText){return`xpath=//${el.nodeName.toLowerCase()}[contains(.,'${innerText}')]`;}else{return null;}});
 
 /***/ },
 
-/***/ "./content/prompt-injector.js"
+/***/ "./content/prompt-injector.ts"
 /*!************************************!*\
-  !*** ./content/prompt-injector.js ***!
+  !*** ./content/prompt-injector.ts ***!
   \************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -834,13 +870,13 @@ __webpack_require__.r(__webpack_exports__);
 //
 // Copied from Selenium IDE (https://github.com/SeleniumHQ/selenium-ide),
 // packages/side-recorder/src/content/prompt-injector.js.
-let elementForInjectingScript;elementForInjectingScript=document.createElement('script');elementForInjectingScript.src=webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.getURL('/assets/prompt.js');(document.head||document.documentElement).appendChild(elementForInjectingScript);function attach(record){window.postMessage({direction:'from-content-script',attach:true},'*');attachPromptRecorder(record);}function detach(){window.postMessage({direction:'from-content-script',detach:true},'*');}function attachPromptRecorder(record){if(window===window.top){window.addEventListener('message',function(event){if(event.source&&event.source.top==window&&event.data&&event.data.direction=='from-page-script'){if(event.data.recordedType){switch(event.data.recordedType){case'prompt':record('assertPrompt',event.data.recordedMessage,'',false,event.data.frameLocation);if(event.data.recordedResult!=null){record('answerPrompt',event.data.recordedResult,'',false,event.data.frameLocation);}else{record('dismissPrompt','','',false,event.data.frameLocation);}break;case'confirm':record('assertConfirmation',event.data.recordedMessage,'',false,event.data.frameLocation);if(event.data.recordedResult==true){record('acceptConfirmation','','',false,event.data.frameLocation);}else{record('dismissConfirmation','','',false,event.data.frameLocation);}break;case'alert':record('assertAlert',event.data.recordedMessage,'',false,event.data.frameLocation);record('acceptAlert','','',false,event.data.frameLocation);break;}}}});}}
+/** Records a line from a dialog the page opened. *//** What prompt.ts posts when the page opened a dialog. */const elementForInjectingScript=document.createElement('script');elementForInjectingScript.src=webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.getURL('/assets/prompt.js');(document.head||document.documentElement).appendChild(elementForInjectingScript);function attach(record){window.postMessage({direction:'from-content-script',attach:true},'*');attachPromptRecorder(record);}function detach(){window.postMessage({direction:'from-content-script',detach:true},'*');}function attachPromptRecorder(record){if(window===window.top){window.addEventListener('message',function(event){if(event.source&&event.source.top==window&&event.data&&event.data.direction=='from-page-script'){if(event.data.recordedType){switch(event.data.recordedType){case'prompt':record('assertPrompt',event.data.recordedMessage,'',false,event.data.frameLocation);if(event.data.recordedResult!=null){record('answerPrompt',String(event.data.recordedResult),'',false,event.data.frameLocation);}else{record('dismissPrompt','','',false,event.data.frameLocation);}break;case'confirm':record('assertConfirmation',event.data.recordedMessage,'',false,event.data.frameLocation);if(event.data.recordedResult==true){record('acceptConfirmation','','',false,event.data.frameLocation);}else{record('dismissConfirmation','','',false,event.data.frameLocation);}break;case'alert':record('assertAlert',event.data.recordedMessage,'',false,event.data.frameLocation);record('acceptAlert','','',false,event.data.frameLocation);break;}}}});}}
 
 /***/ },
 
-/***/ "./content/record-handlers.js"
+/***/ "./content/record-handlers.ts"
 /*!************************************!*\
-  !*** ./content/record-handlers.js ***!
+  !*** ./content/record-handlers.ts ***!
   \************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -852,8 +888,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var webextension_polyfill__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! webextension-polyfill */ "../../../node_modules/webextension-polyfill/dist/browser-polyfill.js");
 /* harmony import */ var webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _locator_builders__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./locator-builders */ "./content/locator-builders.js");
-/* harmony import */ var _utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./utils */ "./content/utils.js");
+/* harmony import */ var _locator_builders__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./locator-builders */ "./content/locator-builders.ts");
+/* harmony import */ var _utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./utils */ "./content/utils.ts");
 /* eslint no-unused-vars: off, no-useless-escape: off */// Licensed to the Software Freedom Conservancy (SFC) under one
 // or more contributor license agreements.  See the NOTICE file
 // distributed with this work for additional information
@@ -876,67 +912,74 @@ __webpack_require__.r(__webpack_exports__);
 // The original code is copyright its Selenium IDE authors, as stated
 // above. Changes and new code are copyright 2026 testMate. Both are
 // licensed under the Apache License, Version 2.0.
-const locatorBuilders=new _locator_builders__WEBPACK_IMPORTED_MODULE_1__["default"](window);const handlers=[];const observers=[];function eventIsTrusted(event){return _utils__WEBPACK_IMPORTED_MODULE_2__.isTest?true:event.isTrusted;}handlers.push(['type','change',function(event){// © Chen-Chieh Ping, SideeX Team
-if(event.target.tagName&&!this.recordingState.preventType&&this.recordingState.typeLock==0&&(this.recordingState.typeLock=1)){// END
-let tagName=event.target.tagName.toLowerCase();let type=event.target.type;if('input'==tagName&&this.inputTypes.indexOf(type)>=0){if(event.target.value.length>0){this.record('type',locatorBuilders.buildAll(event.target),event.target.value);// © Chen-Chieh Ping, SideeX Team
-if(this.recordingState.enterTarget!=null){let tempTarget=event.target.parentElement;let formChk=tempTarget.tagName.toLowerCase();while(formChk!='form'&&formChk!='body'){tempTarget=tempTarget.parentElement;formChk=tempTarget.tagName.toLowerCase();}this.record('sendKeys',locatorBuilders.buildAll(this.recordingState.enterTarget),'${KEY_ENTER}');this.recordingState.enterTarget=null;}// END
-}else{this.record('type',locatorBuilders.buildAll(event.target),event.target.value);}}else if('textarea'==tagName){this.record('type',locatorBuilders.buildAll(event.target),event.target.value);}}this.recordingState.typeLock=0;}]);handlers.push(['type','input',function(event){this.recordingState.typeTarget=event.target;}]);// © Jie-Lin You, SideeX Team
-handlers.push(['clickAt','click',function(event){if(event.button==0&&!this.recordingState.preventClick&&eventIsTrusted(event)){if(!this.recordingState.preventClickTwice){this.record('click',locatorBuilders.buildAll(event.target),'');this.recordingState.preventClickTwice=true;}setTimeout(()=>{this.recordingState.preventClickTwice=false;},30);}},true]);// END
+/** Handles a DOM event while recording, with the recorder as `this`. *//** [handler name, DOM event name, handler, listen in the capture phase] *//** [observer name, callback with the recorder as `this`, what to observe] *//**
+ * A form field, as the handlers read it: they check the tag name before
+ * using input or select properties.
+ *//** An option, remembering whether it was selected before a change. */const locatorBuilders=new _locator_builders__WEBPACK_IMPORTED_MODULE_1__["default"](window);const handlers=[];const observers=[];/** The element an event happened on. */const targetOf=event=>event.target;/** Registers an event handler; each handler knows its own event type. */function addHandler(handlerName,eventName,handler,capture){const entry=[handlerName,eventName,handler];if(capture!==undefined)entry.push(capture);handlers.push(entry);}function eventIsTrusted(event){return _utils__WEBPACK_IMPORTED_MODULE_2__.isTest?true:event.isTrusted;}addHandler('type','change',function(event){const target=targetOf(event);// © Chen-Chieh Ping, SideeX Team
+if(target.tagName&&!this.recordingState.preventType&&this.recordingState.typeLock==0&&(this.recordingState.typeLock=1)){// END
+let tagName=target.tagName.toLowerCase();let type=target.type;if('input'==tagName&&this.inputTypes.indexOf(type)>=0){if(target.value.length>0){this.record('type',locatorBuilders.buildAll(target),target.value);// © Chen-Chieh Ping, SideeX Team
+if(this.recordingState.enterTarget!=null){this.record('sendKeys',locatorBuilders.buildAll(this.recordingState.enterTarget),'${KEY_ENTER}');this.recordingState.enterTarget=null;}// END
+}else{this.record('type',locatorBuilders.buildAll(target),target.value);}}else if('textarea'==tagName){this.record('type',locatorBuilders.buildAll(target),target.value);}}this.recordingState.typeLock=0;});addHandler('type','input',function(event){this.recordingState.typeTarget=targetOf(event);});// © Jie-Lin You, SideeX Team
+addHandler('clickAt','click',function(event){if(event.button==0&&!this.recordingState.preventClick&&eventIsTrusted(event)){if(!this.recordingState.preventClickTwice){this.record('click',locatorBuilders.buildAll(targetOf(event)),'');this.recordingState.preventClickTwice=true;}setTimeout(()=>{this.recordingState.preventClickTwice=false;},30);}},true);// END
 // © Chen-Chieh Ping, SideeX Team
-handlers.push(['doubleClickAt','dblclick',function(event){this.record('doubleClick',locatorBuilders.buildAll(event.target),'');},true]);// END
-handlers.push(['sendKeys','keydown',function(event){if(event.target.tagName){let key=event.keyCode;let tagName=event.target.tagName.toLowerCase();let type=event.target.type;if(tagName=='input'&&this.inputTypes.indexOf(type)>=0){if(key==13){this.recordingState.enterTarget=event.target;this.recordingState.enterValue=this.recordingState.enterTarget.value;let tempTarget=event.target.parentElement;let formChk=tempTarget.tagName.toLowerCase();if(this.recordingState.tempValue==this.recordingState.enterTarget.value&&this.recordingState.tabCheck==this.recordingState.enterTarget){this.record('sendKeys',locatorBuilders.buildAll(this.recordingState.enterTarget),'${KEY_ENTER}');this.recordingState.enterTarget=null;this.recordingState.preventType=true;}else if(this.recordingState.focusValue==this.recordingState.enterValue){while(formChk!='form'&&formChk!='body'){tempTarget=tempTarget.parentElement;formChk=tempTarget.tagName.toLowerCase();}this.record('sendKeys',locatorBuilders.buildAll(this.recordingState.enterTarget),'${KEY_ENTER}');this.recordingState.enterTarget=null;}if(this.recordingState.typeTarget&&this.recordingState.typeTarget.tagName&&!this.recordingState.preventType&&(this.recordingState.typeLock=1)){// END
-tagName=this.recordingState.typeTarget.tagName.toLowerCase();type=this.recordingState.typeTarget.type;if('input'==tagName&&this.inputTypes.indexOf(type)>=0){if(this.recordingState.typeTarget.value.length>0){this.record('type',locatorBuilders.buildAll(this.recordingState.typeTarget),this.recordingState.typeTarget.value);// © Chen-Chieh Ping, SideeX Team
-if(this.recordingState.enterTarget!=null){tempTarget=this.recordingState.typeTarget.parentElement;formChk=tempTarget.tagName.toLowerCase();while(formChk!='form'&&formChk!='body'){tempTarget=tempTarget.parentElement;formChk=tempTarget.tagName.toLowerCase();}this.record('sendKeys',locatorBuilders.buildAll(this.recordingState.enterTarget),'${KEY_ENTER}');this.recordingState.enterTarget=null;}// END
-}else{this.record('type',locatorBuilders.buildAll(this.recordingState.typeTarget),this.recordingState.typeTarget.value);}}else if('textarea'==tagName){this.record('type',locatorBuilders.buildAll(this.recordingState.typeTarget),this.recordingState.typeTarget.value);}}this.recordingState.preventClick=true;setTimeout(()=>{this.recordingState.preventClick=false;},500);setTimeout(()=>{if(this.recordingState.enterValue!=event.target.value)this.recordingState.enterTarget=null;},50);}let tempbool=false;if((key==38||key==40)&&event.target.value!=''){if(this.recordingState.focusTarget!=null&&this.recordingState.focusTarget.value!=this.recordingState.tempValue){tempbool=true;this.recordingState.tempValue=this.recordingState.focusTarget.value;}if(tempbool){this.record('type',locatorBuilders.buildAll(event.target),this.recordingState.tempValue);}setTimeout(()=>{this.recordingState.tempValue=this.recordingState.focusTarget.value;},250);if(key==38)this.record('sendKeys',locatorBuilders.buildAll(event.target),'${KEY_UP}');else this.record('sendKeys',locatorBuilders.buildAll(event.target),'${KEY_DOWN}');this.recordingState.tabCheck=event.target;}if(key==9){if(this.recordingState.tabCheck==event.target){this.record('sendKeys',locatorBuilders.buildAll(event.target),'${KEY_TAB}');this.recordingState.preventType=true;}}}}},true]);// END
-let mousedown,mouseup,selectMouseup,selectMousedown,mouseoverQ,clickLocator;// © Shuo-Heng Shih, SideeX Team
-handlers.push(['dragAndDrop','mousedown',function(event){if(event.clientX<window.document.documentElement.clientWidth&&event.clientY<window.document.documentElement.clientHeight){mousedown=event;mouseup=setTimeout(()=>{mousedown=undefined;},200);selectMouseup=setTimeout(()=>{selectMousedown=event;},200);}mouseoverQ=[];if(event.target.nodeName){let tagName=event.target.nodeName.toLowerCase();if('option'==tagName){let parent=event.target.parentNode;if(parent.multiple){let options=parent.options;for(let i=0;i<options.length;i++){options[i]._wasSelected=options[i].selected;}}}}},true]);// END
+addHandler('doubleClickAt','dblclick',function(event){this.record('doubleClick',locatorBuilders.buildAll(targetOf(event)),'');},true);// END
+addHandler('sendKeys','keydown',function(event){const target=targetOf(event);const state=this.recordingState;if(target.tagName){let key=event.keyCode;let tagName=target.tagName.toLowerCase();let type=target.type;if(tagName=='input'&&this.inputTypes.indexOf(type)>=0){if(key==13){const enterTarget=target;state.enterTarget=enterTarget;state.enterValue=enterTarget.value;if(state.tempValue==enterTarget.value&&state.tabCheck==enterTarget){this.record('sendKeys',locatorBuilders.buildAll(enterTarget),'${KEY_ENTER}');state.enterTarget=null;state.preventType=true;}else if(state.focusValue==state.enterValue){this.record('sendKeys',locatorBuilders.buildAll(enterTarget),'${KEY_ENTER}');state.enterTarget=null;}const typeTarget=state.typeTarget;if(typeTarget&&typeTarget.tagName&&!state.preventType&&(state.typeLock=1)){// END
+tagName=typeTarget.tagName.toLowerCase();type=typeTarget.type;if('input'==tagName&&this.inputTypes.indexOf(type)>=0){if(typeTarget.value.length>0){this.record('type',locatorBuilders.buildAll(typeTarget),typeTarget.value);// © Chen-Chieh Ping, SideeX Team
+if(state.enterTarget!=null){this.record('sendKeys',locatorBuilders.buildAll(state.enterTarget),'${KEY_ENTER}');state.enterTarget=null;}// END
+}else{this.record('type',locatorBuilders.buildAll(typeTarget),typeTarget.value);}}else if('textarea'==tagName){this.record('type',locatorBuilders.buildAll(typeTarget),typeTarget.value);}}state.preventClick=true;setTimeout(()=>{state.preventClick=false;},500);setTimeout(()=>{if(state.enterValue!=target.value)state.enterTarget=null;},50);}let tempbool=false;if((key==38||key==40)&&target.value!=''){if(state.focusTarget!=null&&state.focusTarget.value!=state.tempValue){tempbool=true;state.tempValue=state.focusTarget.value;}if(tempbool){this.record('type',locatorBuilders.buildAll(target),state.tempValue??'');}setTimeout(()=>{// Throws when focus has moved on, as before: the update is skipped
+state.tempValue=state.focusTarget.value;},250);if(key==38)this.record('sendKeys',locatorBuilders.buildAll(target),'${KEY_UP}');else this.record('sendKeys',locatorBuilders.buildAll(target),'${KEY_DOWN}');state.tabCheck=target;}if(key==9){if(state.tabCheck==target){this.record('sendKeys',locatorBuilders.buildAll(target),'${KEY_TAB}');state.preventType=true;}}}}},true);// END
+let mousedown;let mouseup;let selectMouseup;let selectMousedown;let mouseoverQ;let clickLocator;// © Shuo-Heng Shih, SideeX Team
+addHandler('dragAndDrop','mousedown',function(event){if(event.clientX<window.document.documentElement.clientWidth&&event.clientY<window.document.documentElement.clientHeight){mousedown=event;mouseup=setTimeout(()=>{mousedown=undefined;},200);selectMouseup=setTimeout(()=>{selectMousedown=event;},200);}mouseoverQ=[];const target=targetOf(event);if(target.nodeName){let tagName=target.nodeName.toLowerCase();if('option'==tagName){let parent=target.parentNode;if(parent&&parent.multiple&&parent.options){let options=parent.options;for(let i=0;i<options.length;i++){const option=options[i];option._wasSelected=option.selected;}}}}},true);// END
 // © Shuo-Heng Shih, SideeX Team
-handlers.push(['dragAndDrop','mouseup',function(event){function getSelectionText(){let text='';let activeEl=window.document.activeElement;let activeElTagName=activeEl?activeEl.tagName.toLowerCase():null;if(activeElTagName=='textarea'||activeElTagName=='input'){text=activeEl.value.slice(activeEl.selectionStart,activeEl.selectionEnd);}else if(window.getSelection){text=window.getSelection().toString();}return text.trim();}clearTimeout(selectMouseup);if(selectMousedown){let x=event.clientX-selectMousedown.clientX;let y=event.clientY-selectMousedown.clientY;if(selectMousedown&&event.button===0&&x+y&&event.clientX<window.document.documentElement.clientWidth&&event.clientY<window.document.documentElement.clientHeight&&getSelectionText()===''){let sourceRelateX=selectMousedown.pageX-selectMousedown.target.getBoundingClientRect().left-window.scrollX;let sourceRelateY=selectMousedown.pageY-selectMousedown.target.getBoundingClientRect().top-window.scrollY;let targetRelateX,targetRelateY;if(!!mouseoverQ.length&&mouseoverQ[1].relatedTarget==mouseoverQ[0].target&&mouseoverQ[0].target==event.target){targetRelateX=event.pageX-mouseoverQ[1].target.getBoundingClientRect().left-window.scrollX;targetRelateY=event.pageY-mouseoverQ[1].target.getBoundingClientRect().top-window.scrollY;this.record('mouseDownAt',locatorBuilders.buildAll(selectMousedown.target),sourceRelateX+','+sourceRelateY);this.record('mouseMoveAt',locatorBuilders.buildAll(mouseoverQ[1].target),targetRelateX+','+targetRelateY);this.record('mouseUpAt',locatorBuilders.buildAll(mouseoverQ[1].target),targetRelateX+','+targetRelateY);}else{targetRelateX=event.pageX-event.target.getBoundingClientRect().left-window.scrollX;targetRelateY=event.pageY-event.target.getBoundingClientRect().top-window.scrollY;this.record('mouseDownAt',locatorBuilders.buildAll(event.target),targetRelateX+','+targetRelateY);this.record('mouseMoveAt',locatorBuilders.buildAll(event.target),targetRelateX+','+targetRelateY);this.record('mouseUpAt',locatorBuilders.buildAll(event.target),targetRelateX+','+targetRelateY);}}}else{clickLocator=undefined;mouseup=undefined;let x=event.clientX-mousedown.clientX;let y=event.clientY-mousedown.clientY;if(mousedown&&mousedown.target!==event.target&&!(x+y)){this.record('mouseDown',locatorBuilders.buildAll(mousedown.target),'');this.record('mouseUp',locatorBuilders.buildAll(event.target),'');}else if(mousedown&&mousedown.target===event.target){let target=locatorBuilders.buildAll(mousedown.target);// setTimeout(function() {
+addHandler('dragAndDrop','mouseup',function(event){function getSelectionText(){let text='';let activeEl=window.document.activeElement;let activeElTagName=activeEl?activeEl.tagName.toLowerCase():null;if(activeEl&&(activeElTagName=='textarea'||activeElTagName=='input')){text=activeEl.value.slice(activeEl.selectionStart??undefined,activeEl.selectionEnd??undefined);}else if(window.getSelection){text=window.getSelection()?.toString()??'';}return text.trim();}const eventTarget=targetOf(event);clearTimeout(selectMouseup);if(selectMousedown){let x=event.clientX-selectMousedown.clientX;let y=event.clientY-selectMousedown.clientY;if(selectMousedown&&event.button===0&&x+y&&event.clientX<window.document.documentElement.clientWidth&&event.clientY<window.document.documentElement.clientHeight&&getSelectionText()===''){const sourceTarget=targetOf(selectMousedown);let sourceRelateX=selectMousedown.pageX-sourceTarget.getBoundingClientRect().left-window.scrollX;let sourceRelateY=selectMousedown.pageY-sourceTarget.getBoundingClientRect().top-window.scrollY;let targetRelateX,targetRelateY;const queue=mouseoverQ||[];if(!!queue.length&&queue[1].relatedTarget==queue[0].target&&queue[0].target==event.target){const overTarget=targetOf(queue[1]);targetRelateX=event.pageX-overTarget.getBoundingClientRect().left-window.scrollX;targetRelateY=event.pageY-overTarget.getBoundingClientRect().top-window.scrollY;this.record('mouseDownAt',locatorBuilders.buildAll(sourceTarget),sourceRelateX+','+sourceRelateY);this.record('mouseMoveAt',locatorBuilders.buildAll(overTarget),targetRelateX+','+targetRelateY);this.record('mouseUpAt',locatorBuilders.buildAll(overTarget),targetRelateX+','+targetRelateY);}else{targetRelateX=event.pageX-eventTarget.getBoundingClientRect().left-window.scrollX;targetRelateY=event.pageY-eventTarget.getBoundingClientRect().top-window.scrollY;this.record('mouseDownAt',locatorBuilders.buildAll(eventTarget),targetRelateX+','+targetRelateY);this.record('mouseMoveAt',locatorBuilders.buildAll(eventTarget),targetRelateX+','+targetRelateY);this.record('mouseUpAt',locatorBuilders.buildAll(eventTarget),targetRelateX+','+targetRelateY);}}}else{clickLocator=undefined;mouseup=undefined;// Throws without a mousedown (e.g. it was outside the page), as before:
+// nothing is recorded
+const down=mousedown;let x=event.clientX-down.clientX;let y=event.clientY-down.clientY;if(mousedown&&mousedown.target!==event.target&&!(x+y)){this.record('mouseDown',locatorBuilders.buildAll(targetOf(mousedown)),'');this.record('mouseUp',locatorBuilders.buildAll(eventTarget),'');}else if(mousedown&&mousedown.target===event.target){let target=locatorBuilders.buildAll(targetOf(mousedown));// setTimeout(function() {
 //     if (!self.clickLocator)
 //         this.record("click", target, '');
 // }.bind(this), 100);
-}}mousedown=undefined;selectMousedown=undefined;mouseoverQ=undefined;},true]);// END
-let dropLocator,dragstartLocator;// © Shuo-Heng Shih, SideeX Team
-handlers.push(['dragAndDropToObject','dragstart',function(event){dropLocator=setTimeout(()=>{dragstartLocator=event;},200);},true]);// END
+}}mousedown=undefined;selectMousedown=undefined;mouseoverQ=undefined;},true);// END
+let dropLocator;let dragstartLocator;// © Shuo-Heng Shih, SideeX Team
+addHandler('dragAndDropToObject','dragstart',function(event){dropLocator=setTimeout(()=>{dragstartLocator=event;},200);},true);// END
 // © Shuo-Heng Shih, SideeX Team
-handlers.push(['dragAndDropToObject','drop',function(event){clearTimeout(dropLocator);if(dragstartLocator&&event.button==0&&dragstartLocator.target!==event.target){//value no option
-this.record('dragAndDropToObject',locatorBuilders.buildAll(dragstartLocator.target),locatorBuilders.buildAll(event.target));}dragstartLocator=undefined;selectMousedown=undefined;},true]);// END
+addHandler('dragAndDropToObject','drop',function(event){clearTimeout(dropLocator);if(dragstartLocator&&event.button==0&&dragstartLocator.target!==event.target){//value no option
+this.record('dragAndDropToObject',locatorBuilders.buildAll(targetOf(dragstartLocator)),// The drop target's locators, as Selenium IDE records them
+locatorBuilders.buildAll(targetOf(event)));}dragstartLocator=undefined;selectMousedown=undefined;},true);// END
 // © Shuo-Heng Shih, SideeX Team
-let prevTimeOut=null,scrollDetector;handlers.push(['runScript','scroll',function(event){if(pageLoaded===true){// Baseline element count once per scroll burst, not per scroll event
-if(!scrollDetector){nowNode=window.document.documentElement.getElementsByTagName('*').length;}scrollDetector=event.target;clearTimeout(prevTimeOut);prevTimeOut=setTimeout(()=>{scrollDetector=undefined;},500);}},true]);// END
+let prevTimeOut,scrollDetector;addHandler('runScript','scroll',function(event){if(pageLoaded===true){// Baseline element count once per scroll burst, not per scroll event
+if(!scrollDetector){nowNode=window.document.documentElement.getElementsByTagName('*').length;}scrollDetector=event.target;clearTimeout(prevTimeOut);prevTimeOut=setTimeout(()=>{scrollDetector=undefined;},500);}},true);// END
 // © Shuo-Heng Shih, SideeX Team
-let nowNode=0,mouseoverLocator,nodeInsertedLocator;handlers.push(['mouseOver','mouseover',function(event){if(pageLoaded===true){let clickable=findClickableElement(event.target);if(clickable){// Counting every element is O(page size); only do it when the count
+let nowNode=0,mouseoverLocator,nodeInsertedLocator;addHandler('mouseOver','mouseover',function(event){if(pageLoaded===true){let clickable=findClickableElement(targetOf(event));if(clickable){// Counting every element is O(page size); only do it when the count
 // will be compared, not on every mouseover
 nowNode=window.document.documentElement.getElementsByTagName('*').length;// Locators are built only if the hover gets recorded (it made new
 // nodes appear); building them on every mouseover blocked large pages
-nodeInsertedLocator=event.target;setTimeout(()=>{nodeInsertedLocator=undefined;},500);}//drop target overlapping
+nodeInsertedLocator=targetOf(event);setTimeout(()=>{nodeInsertedLocator=undefined;},500);}//drop target overlapping
 if(mouseoverQ){//mouse keep down
-if(mouseoverQ.length>=3)mouseoverQ.shift();mouseoverQ.push(event);}}},true]);// END
+if(mouseoverQ.length>=3)mouseoverQ.shift();mouseoverQ.push(event);}}},true);// END
 let mouseoutLocator=undefined;// © Shuo-Heng Shih, SideeX Team
-handlers.push(['mouseOut','mouseout',function(event){if(mouseoutLocator!==null&&event.target===mouseoutLocator){this.record('mouseOut',locatorBuilders.buildAll(event.target),'');}mouseoutLocator=undefined;},true]);// END
-observers.push(['FrameDeleted',function(mutations){mutations.forEach(async mutation=>{const removedNodes=await mutation.removedNodes;if(removedNodes.length&&removedNodes[0].nodeName==='IFRAME'){webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.sendMessage({frameRemoved:true}).catch(()=>{});}});},{childList:true}]);observers.push(['DOMNodeInserted',function(mutations){// Nothing pending to record: skip the full-page element count, which
+addHandler('mouseOut','mouseout',function(event){if(mouseoutLocator!==null&&event.target===mouseoutLocator){this.record('mouseOut',locatorBuilders.buildAll(targetOf(event)),'');}mouseoutLocator=undefined;},true);// END
+observers.push(['FrameDeleted',function(mutations){mutations.forEach(async mutation=>{const removedNodes=await mutation.removedNodes;if(removedNodes.length&&removedNodes[0].nodeName==='IFRAME'){const message={frameRemoved:true};webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.sendMessage(message).catch(()=>{});}});},{childList:true}]);observers.push(['DOMNodeInserted',function(mutations){// Nothing pending to record: skip the full-page element count, which
 // would otherwise run on every DOM change of busy pages
 if(!scrollDetector&&!nodeInsertedLocator)return;if(pageLoaded===true&&window.document.documentElement.getElementsByTagName('*').length>nowNode){// Get list of inserted nodes from the mutations list to simulate 'DOMNodeInserted'.
-const insertedNodes=mutations.reduce((nodes,mutation)=>{if(mutation.type==='childList'){nodes.push.apply(nodes,mutation.addedNodes);}return nodes;},[]);// If no nodes inserted, just bail.
+const insertedNodes=mutations.reduce((nodes,mutation)=>{if(mutation.type==='childList'){nodes.push(...Array.from(mutation.addedNodes));}return nodes;},[]);// If no nodes inserted, just bail.
 if(!insertedNodes.length){return;}if(scrollDetector){//TODO: fix target
 this.record('runScript','window.scrollTo(0,'+window.scrollY+')','');pageLoaded=false;setTimeout(()=>{pageLoaded=true;},550);scrollDetector=undefined;nodeInsertedLocator=undefined;}if(nodeInsertedLocator){this.record('mouseOver',locatorBuilders.buildAll(nodeInsertedLocator),'');mouseoutLocator=nodeInsertedLocator;nodeInsertedLocator=undefined;mouseoverLocator=undefined;}}},{childList:true,subtree:true}]);// © Shuo-Heng Shih, SideeX Team
-let readyTimeOut=null;let pageLoaded=true;handlers.push(['checkPageLoaded','readystatechange',function(event){if(window.document.readyState==='loading'){pageLoaded=false;}else{pageLoaded=false;clearTimeout(readyTimeOut);readyTimeOut=setTimeout(()=>{pageLoaded=true;},1500);//setReady after complete 1.5s
-}},true]);// END
+let readyTimeOut;let pageLoaded=true;addHandler('checkPageLoaded','readystatechange',function(_event){if(window.document.readyState==='loading'){pageLoaded=false;}else{pageLoaded=false;clearTimeout(readyTimeOut);readyTimeOut=setTimeout(()=>{pageLoaded=true;},1500);//setReady after complete 1.5s
+}},true);// END
 // © Yun-Wen Lin, SideeX Team
-let getEle;let checkFocus=0;let contentTest;handlers.push(['editContent','focus',function(event){let editable=event.target.contentEditable;if(editable=='true'){getEle=event.target;contentTest=getEle.innerHTML;checkFocus=1;}},true]);// END
+let getEle;let checkFocus=0;let contentTest;addHandler('editContent','focus',function(event){const target=targetOf(event);let editable=target.contentEditable;if(editable=='true'){getEle=target;contentTest=getEle.innerHTML;checkFocus=1;}},true);// END
 // © Yun-Wen Lin, SideeX Team
-handlers.push(['editContent','blur',function(event){if(checkFocus==1){if(event.target==getEle){if(getEle.innerHTML!=contentTest){this.record('editContent',locatorBuilders.buildAll(event.target),getEle.innerHTML);}checkFocus=0;}}},true]);// END
+addHandler('editContent','blur',function(event){if(checkFocus==1){if(getEle&&event.target==getEle){if(getEle.innerHTML!=contentTest){this.record('editContent',locatorBuilders.buildAll(targetOf(event)),getEle.innerHTML);}checkFocus=0;}}},true);// END
 function findClickableElement(e){if(!e.tagName)return null;let tagName=e.tagName.toLowerCase();let type=e.type;if(e.hasAttribute('onclick')||e.hasAttribute('href')||tagName=='button'||tagName=='input'&&(type=='submit'||type=='button'||type=='image'||type=='radio'||type=='checkbox'||type=='reset')){return e;}else{if(e.parentNode!=null){return findClickableElement(e.parentNode);}else{return null;}}}//select / addSelect / removeSelect
-handlers.push(['select','focus',function(event){if(event.target.nodeName){let tagName=event.target.nodeName.toLowerCase();if('select'==tagName&&event.target.multiple){let options=event.target.options;for(let i=0;i<options.length;i++){if(options[i]._wasSelected==null){// is the focus was gained by mousedown event, _wasSelected would be already set
-options[i]._wasSelected=options[i].selected;}}}}},true]);handlers.push(['select','change',function(event){if(event.target.tagName){let tagName=event.target.tagName.toLowerCase();if('select'==tagName){if(!event.target.multiple){let option=event.target.options[event.target.selectedIndex];this.record('select',locatorBuilders.buildAll(event.target),getOptionLocator(option));}else{let options=event.target.options;for(let i=0;i<options.length;i++){if(options[i]._wasSelected!=options[i].selected){let value=getOptionLocator(options[i]);if(options[i].selected){this.record('addSelection',locatorBuilders.buildAll(event.target),value);}else{this.record('removeSelection',locatorBuilders.buildAll(event.target),value);}options[i]._wasSelected=options[i].selected;}}}}}}]);function getOptionLocator(option){let label=option.text.replace(/^ *(.*?) *$/,'$1');if(label.match(/\xA0/)){// if the text contains &nbsp;
+addHandler('select','focus',function(event){const target=targetOf(event);if(target.nodeName){let tagName=target.nodeName.toLowerCase();if('select'==tagName&&target.multiple&&target.options){let options=target.options;for(let i=0;i<options.length;i++){const option=options[i];if(option._wasSelected==null){// is the focus was gained by mousedown event, _wasSelected would be already set
+option._wasSelected=option.selected;}}}}},true);addHandler('select','change',function(event){const target=targetOf(event);if(target.tagName){let tagName=target.tagName.toLowerCase();if('select'==tagName&&target.options){if(!target.multiple){let option=target.options[target.selectedIndex??-1];this.record('select',locatorBuilders.buildAll(target),getOptionLocator(option));}else{let options=target.options;for(let i=0;i<options.length;i++){const option=options[i];if(option._wasSelected!=option.selected){let value=getOptionLocator(option);if(option.selected){this.record('addSelection',locatorBuilders.buildAll(target),value);}else{this.record('removeSelection',locatorBuilders.buildAll(target),value);}option._wasSelected=option.selected;}}}}}});function getOptionLocator(option){let label=option.text.replace(/^ *(.*?) *$/,'$1');if(label.match(/\xA0/)){// if the text contains &nbsp;
 return'label=regexp:'+label.replace(/[(\)\[\]\\\^\$\*\+\?\.\|\{\}]/g,function(str){// eslint-disable-line no-useless-escape
 return'\\'+str;}).replace(/\s+/g,function(str){if(str.match(/\xA0/)){if(str.length>1){return'\\s+';}else{return'\\s';}}else{return str;}});}else{return'label='+label;}}
 
 /***/ },
 
-/***/ "./content/recorder.js"
+/***/ "./content/recorder.ts"
 /*!*****************************!*\
-  !*** ./content/recorder.js ***!
+  !*** ./content/recorder.ts ***!
   \*****************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -947,10 +990,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var webextension_polyfill__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! webextension-polyfill */ "../../../node_modules/webextension-polyfill/dist/browser-polyfill.js");
 /* harmony import */ var webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _record_handlers__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./record-handlers */ "./content/record-handlers.js");
-/* harmony import */ var _prompt_injector__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./prompt-injector */ "./content/prompt-injector.js");
-/* harmony import */ var _locator_builders__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./locator-builders */ "./content/locator-builders.js");
-/* harmony import */ var _form_context__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./form-context */ "./content/form-context.js");
+/* harmony import */ var _record_handlers__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./record-handlers */ "./content/record-handlers.ts");
+/* harmony import */ var _prompt_injector__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./prompt-injector */ "./content/prompt-injector.ts");
+/* harmony import */ var _locator_builders__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./locator-builders */ "./content/locator-builders.ts");
+/* harmony import */ var _form_context__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./form-context */ "./content/form-context.ts");
+/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../common/messages */ "./common/messages.ts");
 // Licensed to the Software Freedom Conservancy (SFC) under one
 // or more contributor license agreements.  See the NOTICE file
 // distributed with this work for additional information
@@ -973,47 +1017,47 @@ __webpack_require__.r(__webpack_exports__);
 // The original code is copyright its Selenium IDE authors, as stated
 // above. Changes and new code are copyright 2026 testMate. Both are
 // licensed under the Apache License, Version 2.0.
-const BUTTON_CLICK_COMMANDS=['click','clickAt'];const GROUP_LOCATOR_ORDER=['id','name','css:data-attr','xpath:attributes','xpath:idRelative','xpath:position'];/**
- * @param {Window} window
- */class Recorder{constructor(window){this.window=window;this.eventListeners={};this.mutationObservers={};this.attached=false;this.recordingState={};this.frameLocation='';this.inputTypes=Recorder.inputTypes;this.locatorBuilders=new _locator_builders__WEBPACK_IMPORTED_MODULE_3__["default"](window);this.buildGroupLocator=this.buildGroupLocator.bind(this);this.formCommitWatcher=new _form_context__WEBPACK_IMPORTED_MODULE_4__.FormCommitWatcher(window,commit=>{webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.sendMessage({formCommit:true,...commit}).catch(()=>{});},this.buildGroupLocator);this.recalculateFrameLocation=this.recalculateFrameLocation.bind(this);this.attachRecorderHandler=this.attachRecorderHandler.bind(this);this.detachRecorderHandler=this.detachRecorderHandler.bind(this);this.setWindowHandle=this.setWindowHandle.bind(this);this.window.addEventListener('message',this.setWindowHandle);this.window.addEventListener('message',this.setActiveContext);webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.onMessage.addListener(this.recalculateFrameLocation);webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.onMessage.addListener(this.attachRecorderHandler);webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.onMessage.addListener(this.detachRecorderHandler);webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.sendMessage({attachRecorderRequest:true}).then(shouldAttach=>{if(shouldAttach){this.addRecorderTracingAttribute();this.attach();}}).catch(()=>{})// runs in the content script of each frame
+const BUTTON_CLICK_COMMANDS=['click','clickAt'];const GROUP_LOCATOR_ORDER=['id','name','css:data-attr','xpath:attributes','xpath:idRelative','xpath:position'];/** A form field being typed into, as the handlers read it. *//** What the event handlers remember between events while recording. *//** A message the page script posts to the content script. */class Recorder{/** Event handlers by event key (`C_` + event name for the capture phase). */static eventHandlers={};/** Mutation observer callbacks and what they observe, by name. */static mutationObservers={};static inputTypes=['text','password','file','datetime','datetime-local','date','month','time','week','number','range','email','url','search','tel','color'];constructor(window){this.window=window;this.eventListeners={};this.mutationObservers={};this.attached=false;// Filled in by attach()
+this.recordingState={};this.frameLocation='';this.inputTypes=Recorder.inputTypes;this.locatorBuilders=new _locator_builders__WEBPACK_IMPORTED_MODULE_3__["default"](window);this.buildGroupLocator=this.buildGroupLocator.bind(this);this.formCommitWatcher=new _form_context__WEBPACK_IMPORTED_MODULE_4__.FormCommitWatcher(window,commit=>{const message={formCommit:true,...commit};webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.sendMessage(message).catch(()=>{});},this.buildGroupLocator);this.recalculateFrameLocation=this.recalculateFrameLocation.bind(this);this.attachRecorderHandler=this.attachRecorderHandler.bind(this);this.detachRecorderHandler=this.detachRecorderHandler.bind(this);this.setWindowHandle=this.setWindowHandle.bind(this);this.window.addEventListener('message',this.setWindowHandle);this.window.addEventListener('message',this.setActiveContext);(0,_common_messages__WEBPACK_IMPORTED_MODULE_5__.addMessageListener)(this.recalculateFrameLocation);(0,_common_messages__WEBPACK_IMPORTED_MODULE_5__.addMessageListener)(this.attachRecorderHandler);(0,_common_messages__WEBPACK_IMPORTED_MODULE_5__.addMessageListener)(this.detachRecorderHandler);const attachRecorderRequest={attachRecorderRequest:true};webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.sendMessage(attachRecorderRequest).then(shouldAttach=>{if(shouldAttach){this.addRecorderTracingAttribute();this.attach();}}).catch(()=>{})// runs in the content script of each frame
 // e.g., once on load
-;(async()=>{await this.getFrameLocation();})();}addRecorderTracingAttribute(){this.window.document.body.setAttribute('data-side-attach-once-loaded','');}attachRecorderHandler(message,_sender,sendResponse){if(message.attachRecorder){this.attach();sendResponse(true);}}detachRecorderHandler(message,_sender,sendResponse){if(message.detachRecorder){this.detach();sendResponse(true);}}/* record */record(command,target,value,insertBeforeLastCommand,actualFrameLocation){const context=this.getContext(target);return webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.sendMessage({command:command,target:target,value:value,context:context,insertBeforeLastCommand:insertBeforeLastCommand,frameLocation:actualFrameLocation!==undefined?actualFrameLocation:this.frameLocation}).then(response=>{// After the line is sent, so the background sees it before the commit
+;(async()=>{await this.getFrameLocation();})();}/**
+	 * Registers an event handler for every recorder.
+	 *
+	 * @param handlerName the command the handler records
+	 * @param eventName the DOM event it handles
+	 * @param handler called with the recorder as `this`
+	 * @param options whether to listen in the capture phase
+	 */static addEventHandler(handlerName,eventName,handler,options){;handler.handlerName=handlerName;if(!options)options=false;let key=options?'C_'+eventName:eventName;if(!this.eventHandlers[key]){this.eventHandlers[key]=[];}this.eventHandlers[key].push(handler);}/**
+	 * @param observerName the observer's name
+	 * @param callback invoked with the Recorder instance as `this`
+	 * @param config what to observe
+	 */static addMutationObserver(observerName,callback,config){// Observers are created per instance in attach() so the callback can be
+// bound to the recorder; a static MutationObserver would bind `this` to
+// the observer and break `this.record`.
+this.mutationObservers[observerName]={callback,config};}addRecorderTracingAttribute(){this.window.document.body.setAttribute('data-side-attach-once-loaded','');}attachRecorderHandler(rawMessage,_sender,sendResponse){const message=(0,_common_messages__WEBPACK_IMPORTED_MODULE_5__.asMessage)(rawMessage);if(message&&message.attachRecorder){this.attach();sendResponse(true);}}detachRecorderHandler(rawMessage,_sender,sendResponse){const message=(0,_common_messages__WEBPACK_IMPORTED_MODULE_5__.asMessage)(rawMessage);if(message&&message.detachRecorder){this.detach();sendResponse(true);}}/* record */record(command,target,value,insertBeforeLastCommand,actualFrameLocation){const context=this.getContext(target);const message={command:command,target:target,value:value,context:context,insertBeforeLastCommand:insertBeforeLastCommand,frameLocation:actualFrameLocation!==undefined?actualFrameLocation:this.frameLocation};return webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.sendMessage(message).then(response=>{// After the line is sent, so the background sees it before the commit
 if(BUTTON_CLICK_COMMANDS.includes(command))this.formCommitWatcher.buttonClicked(context);return response;}).catch(()=>{this.detach();});}/**
 	 * Describes the element a recorded line targets, found again from the
 	 * line's first locator. Best-effort: lines without an element target, or
 	 * whose element is already gone, get no context.
 	 *
 	 * @param target the recorded target: [[locator, strategy], ...] or a string
-	 * @returns {Object|undefined}
 	 */getContext(target){if(!Array.isArray(target)||!target.length||!Array.isArray(target[0])){return undefined;}try{const element=this.locatorBuilders.findElement(target[0][0]);if(!element||element.nodeType!==1)return undefined;const context=(0,_form_context__WEBPACK_IMPORTED_MODULE_4__.getFieldContext)(element,this.buildGroupLocator);this.formCommitWatcher.track((0,_form_context__WEBPACK_IMPORTED_MODULE_4__.resolveField)(element),context);return context;}catch(e){return undefined;}}/**
-	 * @param {Element} container a form or field container
-	 * @returns {string} its locator, or '' if none could be built
+	 * @param container a form or field container
+	 * @returns its locator, or '' if none could be built
 	 */buildGroupLocator(container){// Prefer locators that describe the container itself over css:finder,
 // which on utility-class pages (Tailwind) gives keys like css=.gap-8
 // that change as the page changes
-const locators=this.locatorBuilders.buildAll(container);for(const strategy of GROUP_LOCATOR_ORDER){const found=locators.find(([,name])=>name===strategy);if(found)return found[0];}return locators.length?locators[0][0]:'';}setWindowHandle(event){if(event.data&&event.data.direction==='from-page-script'&&event.data.action==='set-handle'){webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.sendMessage({setWindowHandle:true,handle:event.data.args.handle,sessionId:event.data.args.sessionId}).then(()=>{event.source.postMessage({id:event.data.id,direction:'from-content-script'},'*');});}}setActiveContext(event){if(event.data&&event.data.direction==='from-page-script'&&event.data.action==='set-frame'){webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.sendMessage({setActiveContext:true,frameLocation:event.data.args.frameLocation,sessionId:event.data.args.sessionId}).then(()=>{event.source.postMessage({id:event.data.id,direction:'from-content-script'},'*');});}}/**
-	 * @param {string} eventKey
+const locators=this.locatorBuilders.buildAll(container);for(const strategy of GROUP_LOCATOR_ORDER){const found=locators.find(([,name])=>name===strategy);if(found)return found[0];}return locators.length?locators[0][0]:'';}setWindowHandle(event){const data=event.data;if(data&&data.direction==='from-page-script'&&data.action==='set-handle'){const message={setWindowHandle:true,handle:data.args.handle,sessionId:data.args.sessionId};webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.sendMessage(message).then(()=>{;event.source?.postMessage({id:data.id,direction:'from-content-script'},'*');});}}setActiveContext(event){const data=event.data;if(data&&data.direction==='from-page-script'&&data.action==='set-frame'){const message={setActiveContext:true,frameLocation:data.args.frameLocation,sessionId:data.args.sessionId};webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.sendMessage(message).then(()=>{;event.source?.postMessage({id:data.id,direction:'from-content-script'},'*');});}}/**
+	 * @param eventKey an event name, prefixed with `C_` for the capture phase
 	 */parseEventKey(eventKey){if(eventKey.match(/^C_/)){return{eventName:eventKey.substring(2),capture:true};}else{return{eventName:eventKey,capture:false};}}attach(){if(!this.attached){for(let eventKey in Recorder.eventHandlers){const eventInfo=this.parseEventKey(eventKey);const eventName=eventInfo.eventName;const capture=eventInfo.capture;const handlers=Recorder.eventHandlers[eventKey];this.eventListeners[eventKey]=[];for(let i=0;i<handlers.length;i++){// Keep the bound listener so detach() can remove the same reference
 const listener=handlers[i].bind(this);this.window.document.addEventListener(eventName,listener,capture);this.eventListeners[eventKey].push(listener);}}for(let observerName in Recorder.mutationObservers){const{callback,config}=Recorder.mutationObservers[observerName];const observer=new MutationObserver(callback.bind(this));observer.observe(this.window.document.body,config);this.mutationObservers[observerName]=observer;}this.attached=true;this.recordingState={typeTarget:undefined,typeLock:0,focusTarget:null,focusValue:null,tempValue:null,preventType:false,preventClickTwice:false,preventClick:false,enterTarget:null,enterValue:null,tabCheck:null};attachInputListeners(this.recordingState,this.window);(0,_prompt_injector__WEBPACK_IMPORTED_MODULE_2__.attach)(this.record.bind(this));this.formCommitWatcher.attach();}}detach(){for(let eventKey in this.eventListeners){const eventInfo=this.parseEventKey(eventKey);const eventName=eventInfo.eventName;const capture=eventInfo.capture;for(let i=0;i<this.eventListeners[eventKey].length;i++){this.window.document.removeEventListener(eventName,this.eventListeners[eventKey][i],capture);}}for(let observerName in this.mutationObservers){this.mutationObservers[observerName].disconnect();}this.mutationObservers={};this.eventListeners={};this.attached=false;detachInputListeners(this.recordingState,this.window);this.formCommitWatcher.detach();(0,_prompt_injector__WEBPACK_IMPORTED_MODULE_2__.detach)();}// set frame id
-getFrameLocation(){let currentWindow=this.window;let currentParentWindow;while(currentWindow!==this.window.top){currentParentWindow=currentWindow.parent;if(!currentParentWindow.frames.length){break;}for(let idx=0;idx<currentParentWindow.frames.length;idx++){const frame=currentParentWindow.frames[idx];if(frame===currentWindow){this.frameLocation=':'+this.frameLocation;currentWindow=currentParentWindow;break;}}}this.frameLocation='root'+this.frameLocation;return webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.sendMessage({frameLocation:this.frameLocation}).catch(()=>{});}recalculateFrameLocation(message,_sender,sendResponse){if(message.recalculateFrameLocation){;(async()=>{this.frameLocation='';await this.getFrameLocation();sendResponse(true);})();return true;}}}/** @type {{ [key: string]: EventListener[] }} */Recorder.eventHandlers={};/** @type {{ [observerName: string]: MutationObserver }} */Recorder.mutationObservers={};/**
- * @param {string} handlerName
- * @param {string} eventName
- * @param {EventListener} handler
- * @param {boolean} options
- */Recorder.addEventHandler=function(handlerName,eventName,handler,options){handler.handlerName=handlerName;if(!options)options=false;let key=options?'C_'+eventName:eventName;if(!this.eventHandlers[key]){this.eventHandlers[key]=[];}this.eventHandlers[key].push(handler);};/**
- * @param {string} observerName
- * @param {MutationCallback} callback invoked with the Recorder instance as `this`
- * @param {MutationObserverInit} config
- */Recorder.addMutationObserver=function(observerName,callback,config){// Observers are created per instance in attach() so the callback can be
-// bound to the recorder; a static MutationObserver would bind `this` to
-// the observer and break `this.record`.
-this.mutationObservers[observerName]={callback,config};};Recorder.inputTypes=['text','password','file','datetime','datetime-local','date','month','time','week','number','range','email','url','search','tel','color'];_record_handlers__WEBPACK_IMPORTED_MODULE_1__.handlers.forEach(handler=>{Recorder.addEventHandler(...handler);});_record_handlers__WEBPACK_IMPORTED_MODULE_1__.observers.forEach(observer=>{Recorder.addMutationObserver(...observer);});function updateInputElementsOfRelevantType(action,win){let inp=win.document.getElementsByTagName('input');for(let i=0;i<inp.length;i++){if(Recorder.inputTypes.indexOf(inp[i].type)>=0){action(inp[i]);}}}function focusEvent(recordingState,event){recordingState.focusTarget=event.target;recordingState.focusValue=recordingState.focusTarget.value;recordingState.tempValue=recordingState.focusValue;recordingState.preventType=false;}function blurEvent(recordingState){recordingState.focusTarget=null;recordingState.focusValue=null;recordingState.tempValue=null;}function attachInputListeners(recordingState,win){updateInputElementsOfRelevantType(input=>{input.addEventListener('focus',focusEvent.bind(null,recordingState));input.addEventListener('blur',blurEvent.bind(null,recordingState));},win);}function detachInputListeners(recordingState,win){updateInputElementsOfRelevantType(input=>{input.removeEventListener('focus',focusEvent.bind(null,recordingState));input.removeEventListener('blur',blurEvent.bind(null,recordingState));},win);}
+getFrameLocation(){let currentWindow=this.window;let currentParentWindow;while(currentWindow!==this.window.top){currentParentWindow=currentWindow.parent;if(!currentParentWindow.frames.length){break;}for(let idx=0;idx<currentParentWindow.frames.length;idx++){const frame=currentParentWindow.frames[idx];if(frame===currentWindow){this.frameLocation=':'+this.frameLocation;currentWindow=currentParentWindow;break;}}}this.frameLocation='root'+this.frameLocation;const message={frameLocation:this.frameLocation};return webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.sendMessage(message).catch(()=>{});}recalculateFrameLocation(rawMessage,_sender,sendResponse){const message=(0,_common_messages__WEBPACK_IMPORTED_MODULE_5__.asMessage)(rawMessage);if(message&&message.recalculateFrameLocation){;(async()=>{this.frameLocation='';await this.getFrameLocation();sendResponse(true);})();return true;}}}_record_handlers__WEBPACK_IMPORTED_MODULE_1__.handlers.forEach(handler=>{Recorder.addEventHandler(...handler);});_record_handlers__WEBPACK_IMPORTED_MODULE_1__.observers.forEach(observer=>{Recorder.addMutationObserver(...observer);});function updateInputElementsOfRelevantType(action,win){let inp=win.document.getElementsByTagName('input');for(let i=0;i<inp.length;i++){if(Recorder.inputTypes.indexOf(inp[i].type)>=0){action(inp[i]);}}}function focusEvent(recordingState,event){const focusTarget=event.target;recordingState.focusTarget=focusTarget;recordingState.focusValue=focusTarget.value;recordingState.tempValue=recordingState.focusValue;recordingState.preventType=false;}function blurEvent(recordingState){recordingState.focusTarget=null;recordingState.focusValue=null;recordingState.tempValue=null;}function attachInputListeners(recordingState,win){updateInputElementsOfRelevantType(input=>{input.addEventListener('focus',focusEvent.bind(null,recordingState));input.addEventListener('blur',blurEvent.bind(null,recordingState));},win);}function detachInputListeners(recordingState,win){updateInputElementsOfRelevantType(input=>{input.removeEventListener('focus',focusEvent.bind(null,recordingState));input.removeEventListener('blur',blurEvent.bind(null,recordingState));},win);}
 
 /***/ },
 
-/***/ "./content/target-selector.js"
+/***/ "./content/target-selector.ts"
 /*!************************************!*\
-  !*** ./content/target-selector.js ***!
+  !*** ./content/target-selector.ts ***!
   \************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -1046,18 +1090,19 @@ __webpack_require__.r(__webpack_exports__);
 // The original code is copyright its Selenium IDE authors, as stated
 // above. Changes and new code are copyright 2026 testMate. Both are
 // licensed under the Apache License, Version 2.0.
-class TargetSelector{constructor(callback,cleanupCallback){this.callback=callback;this.cleanupCallback=cleanupCallback;// Instead, we simply assign global content window to this.win
-this.win=window;const doc=this.win.document;const div=doc.createElement('div');div.setAttribute('style','display: none;');doc.body.insertBefore(div,doc.body.firstChild);this.div=div;this.e=null;this.r=null;if(window===window.top){this.showBanner(doc);doc.body.insertBefore(this.banner,div);}doc.addEventListener('mousemove',this,true);doc.addEventListener('click',this,true);doc.addEventListener('mouseout',this,true);}cleanup(){try{if(this.div){if(this.div.parentNode){this.div.parentNode.removeChild(this.div);}this.div=null;}if(this.header){if(this.header.parentNode){this.header.parentNode.removeChild(this.header);}this.header=null;}if(this.win){const doc=this.win.document;doc.removeEventListener('mousemove',this,true);doc.removeEventListener('click',this,true);doc.removeEventListener('mouseout',this,true);}}catch(e){if(e!="TypeError: can't access dead object"){throw e;}}this.win=null;if(this.cleanupCallback){this.cleanupCallback();}}handleEvent(evt){switch(evt.type){case'mousemove':this.highlight(evt.target.ownerDocument,evt.clientX,evt.clientY);break;case'click':if(evt.button==0&&this.e&&this.callback){this.callback(this.e,this.win);}//Right click would cancel the select
-evt.preventDefault();evt.stopPropagation();this.cleanup();break;case'mouseout':this.removeHighlight();this.e=null;break;}}highlight(doc,x,y){if(doc){const e=doc.elementFromPoint(x,y);if(e&&e.tagName==='IFRAME'){this.removeHighlight();this.e=null;}else if(e&&e!=this.e){this.highlightElement(e);}}}highlightElement(element){if(element&&element!=this.e&&element!==this.banner){this.e=element;}else{return;}const r=element.getBoundingClientRect();const or=this.r;if(r.left>=0&&r.top>=0&&r.width>0&&r.height>0){if(or&&r.top==or.top&&r.left==or.left&&r.width==or.width&&r.height==or.height){return;}this.r=r;const style='pointer-events: none; position: absolute; background-color: rgb(78, 171, 230); opacity: 0.4; border: 1px solid #0e0e0e; z-index: 1000000;';const pos=`top:${r.top+this.win.scrollY}px; left:${r.left+this.win.scrollX}px; width:${r.width}px; height:${r.height}px;`;this.div.setAttribute('style',style+pos);}else if(or){this.div.setAttribute('style','display: none;');}}removeHighlight(){this.div.setAttribute('style','display: none;');}showBanner(doc){this.banner=doc.createElement('div');this.banner.setAttribute('style','position: fixed;top: 0;left: 0;bottom: 0;right: 0;background: trasparent;z-index: 10000;');const header=doc.createElement('div');header.setAttribute('style',"pointer-events: none;display: flex;align-items: center;justify-content: center;flex-direction: row;position: fixed;top: 20%;left: 50%;transform: translateX(-50%);background: #f7f7f7;color: #114990;font-size: 22px;font-weight: 200;z-index: 10001;font-family: system, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;box-shadow: 0 7px 10px 0 rgba(0,0,0,0.1);border: 1px black solid; border-radius: 50px;padding: 10px;");const img=doc.createElement('img');img.src=webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.getURL('/icons/icon128.png');img.setAttribute('style','width: 28px;margin: 0 10px;');header.appendChild(img);const span=doc.createElement('span');span.setAttribute('style','border-left: 1px solid #c6c6c6;padding: 3px 10px;');span.innerText='Select an element';header.appendChild(span);setTimeout(()=>{// this has to happen after a timeout, since adding it sync will add the event
+/** Called with the element the user picked and its window. */class TargetSelector{header=null;banner=null;/** the highlighted element *//** where the highlight was drawn */constructor(callback,cleanupCallback){this.callback=callback;this.cleanupCallback=cleanupCallback;// Instead, we simply assign global content window to this.win
+this.win=window;const doc=this.win.document;const div=doc.createElement('div');div.setAttribute('style','display: none;');doc.body.insertBefore(div,doc.body.firstChild);this.div=div;this.e=null;this.r=null;if(window===window.top){doc.body.insertBefore(this.showBanner(doc),div);}doc.addEventListener('mousemove',this,true);doc.addEventListener('click',this,true);doc.addEventListener('mouseout',this,true);}cleanup(){try{if(this.div){if(this.div.parentNode){this.div.parentNode.removeChild(this.div);}this.div=null;}if(this.header){if(this.header.parentNode){this.header.parentNode.removeChild(this.header);}this.header=null;}if(this.win){const doc=this.win.document;doc.removeEventListener('mousemove',this,true);doc.removeEventListener('click',this,true);doc.removeEventListener('mouseout',this,true);}}catch(e){if(e!="TypeError: can't access dead object"){throw e;}}this.win=null;if(this.cleanupCallback){this.cleanupCallback();}}handleEvent(evt){// Only registered for mouse events
+const mouseEvent=evt;switch(evt.type){case'mousemove':this.highlight(evt.target?.ownerDocument,mouseEvent.clientX,mouseEvent.clientY);break;case'click':if(mouseEvent.button==0&&this.e&&this.callback){this.callback(this.e,this.win);}//Right click would cancel the select
+evt.preventDefault();evt.stopPropagation();this.cleanup();break;case'mouseout':this.removeHighlight();this.e=null;break;}}highlight(doc,x,y){if(doc){const e=doc.elementFromPoint(x,y);if(e&&e.tagName==='IFRAME'){this.removeHighlight();this.e=null;}else if(e&&e!=this.e){this.highlightElement(e);}}}highlightElement(element){if(element&&element!=this.e&&element!==this.banner){this.e=element;}else{return;}const r=element.getBoundingClientRect();const or=this.r;const win=this.win;const div=this.div;if(!win||!div)return;if(r.left>=0&&r.top>=0&&r.width>0&&r.height>0){if(or&&r.top==or.top&&r.left==or.left&&r.width==or.width&&r.height==or.height){return;}this.r=r;const style='pointer-events: none; position: absolute; background-color: rgb(78, 171, 230); opacity: 0.4; border: 1px solid #0e0e0e; z-index: 1000000;';const pos=`top:${r.top+win.scrollY}px; left:${r.left+win.scrollX}px; width:${r.width}px; height:${r.height}px;`;div.setAttribute('style',style+pos);}else if(or){div.setAttribute('style','display: none;');}}removeHighlight(){if(this.div)this.div.setAttribute('style','display: none;');}showBanner(doc){const banner=doc.createElement('div');this.banner=banner;banner.setAttribute('style','position: fixed;top: 0;left: 0;bottom: 0;right: 0;background: trasparent;z-index: 10000;');const header=doc.createElement('div');header.setAttribute('style',"pointer-events: none;display: flex;align-items: center;justify-content: center;flex-direction: row;position: fixed;top: 20%;left: 50%;transform: translateX(-50%);background: #f7f7f7;color: #114990;font-size: 22px;font-weight: 200;z-index: 10001;font-family: system, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;box-shadow: 0 7px 10px 0 rgba(0,0,0,0.1);border: 1px black solid; border-radius: 50px;padding: 10px;");const img=doc.createElement('img');img.src=webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.getURL('/icons/icon128.png');img.setAttribute('style','width: 28px;margin: 0 10px;');header.appendChild(img);const span=doc.createElement('span');span.setAttribute('style','border-left: 1px solid #c6c6c6;padding: 3px 10px;');span.innerText='Select an element';header.appendChild(span);setTimeout(()=>{// this has to happen after a timeout, since adding it sync will add the event
 // before the window is focused which will case mousemove to fire before the
 // user actually moves the mouse
-this.banner.addEventListener('mousemove',()=>{setTimeout(()=>{this.banner.style.visibility='hidden';},300);},false);},300);this.banner.appendChild(header);}}
+banner.addEventListener('mousemove',()=>{setTimeout(()=>{banner.style.visibility='hidden';},300);},false);},300);banner.appendChild(header);return banner;}}
 
 /***/ },
 
-/***/ "./content/utils.js"
+/***/ "./content/utils.ts"
 /*!**************************!*\
-  !*** ./content/utils.js ***!
+  !*** ./content/utils.ts ***!
   \**************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -1092,7 +1137,7 @@ __webpack_require__.r(__webpack_exports__);
 //
 // Copied from Selenium IDE (https://github.com/SeleniumHQ/selenium-ide),
 // packages/side-recorder/src/content/utils.js.
-const isTest="development"==='test';const userAgent=ua_parser_js__WEBPACK_IMPORTED_MODULE_0___default()(window.navigator.userAgent);function isChrome(){userAgent.browser.name==='Chrome';}function isFirefox(){userAgent.browser.name==='Firefox';}/**
+const isTest="development"==='test';const userAgent=ua_parser_js__WEBPACK_IMPORTED_MODULE_0___default()(window.navigator.userAgent);function isChrome(){return userAgent.browser.name==='Chrome';}function isFirefox(){return userAgent.browser.name==='Firefox';}/**
  * Parses a Selenium locator, returning its type and the unprefixed locator
  * string as an object.
  *
@@ -3692,11 +3737,11 @@ var __webpack_exports__ = {};
 (() => {
 "use strict";
 /*!**************************!*\
-  !*** ./content/index.js ***!
+  !*** ./content/index.ts ***!
   \**************************/
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _find_select__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./find-select */ "./content/find-select.js");
-/* harmony import */ var _recorder__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./recorder */ "./content/recorder.js");
+/* harmony import */ var _find_select__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./find-select */ "./content/find-select.ts");
+/* harmony import */ var _recorder__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./recorder */ "./content/recorder.ts");
 // Licensed to the Software Freedom Conservancy (SFC) under one
 // or more contributor license agreements.  See the NOTICE file
 // distributed with this work for additional information

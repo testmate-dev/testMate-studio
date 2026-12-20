@@ -88,9 +88,9 @@ module.exports = function(arraybuffer, start, end) {
 
 /***/ },
 
-/***/ "./background/recorder.js"
+/***/ "./background/recorder.ts"
 /*!********************************!*\
-  !*** ./background/recorder.js ***!
+  !*** ./background/recorder.ts ***!
   \********************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -101,6 +101,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var webextension_polyfill__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! webextension-polyfill */ "../../../node_modules/webextension-polyfill/dist/browser-polyfill.js");
 /* harmony import */ var webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../common/messages */ "./common/messages.ts");
 // Licensed to the Software Freedom Conservancy (SFC) under one
 // or more contributor license agreements.  See the NOTICE file
 // distributed with this work for additional information
@@ -123,71 +124,72 @@ __webpack_require__.r(__webpack_exports__);
 // The original code is copyright its Selenium IDE authors, as stated
 // above. Changes and new code are copyright 2026 testMate. Both are
 // licensed under the Apache License, Version 2.0.
-class BackgroundRecorder{constructor(windowSession,record,recordOpensWindow,hasRecorded){// The only way to know if a tab is recordable is to assume it is, and verify it sends a record
+/** Records a line. *//** The attachment state as plain data. *//** A message handler before it is wrapped by rebind(). *//** The tab a message came from, when it has one. */const senderTab=sender=>sender&&sender.tab&&sender.tab.id!=undefined?sender.tab:null;class BackgroundRecorder{constructor(windowSession,record,recordOpensWindow,hasRecorded){// The only way to know if a tab is recordable is to assume it is, and verify it sends a record
 // In order to do that we need to optimistically attach the recorder to all tabs, and try to
 // remove it, even if it's in a priviledged tab
 this.windowSession=windowSession;this.lastAttachedTabId=undefined;this.lastActivatedTabId=undefined;this.isAttaching=false;this.attached=false;this.record=record;this.recordOpensWindow=recordOpensWindow;this.hasRecorded=hasRecorded;this.isRestored=true;this.ready=Promise.resolve();this.rebind();// Listeners are registered once, synchronously: an MV3 background woken
 // by an event only receives it if the listener was added at startup.
 // The handlers ignore events unless a recording is attached.
-if((webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default())&&(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime)&&(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime).onMessage){webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.onMessage.addListener(this.attachRecorderRequestHandler);webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.onMessage.addListener(this.setWindowHandleHandler);webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.onMessage.addListener(this.setActiveContext);webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.onMessage.addListener(this.addCommandMessageHandler);}if((webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default())&&(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs)&&(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().windows)&&(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().webNavigation)){webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.onActivated.addListener(this.tabsOnActivatedHandler);webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().windows.onFocusChanged.addListener(this.windowsOnFocusChangedHandler);webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.onRemoved.addListener(this.tabsOnRemovedHandler);webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().webNavigation.onCreatedNavigationTarget.addListener(this.webNavigationOnCreatedNavigationTargetHandler);}}/**
+if((webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default())&&(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime)&&(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime).onMessage){(0,_common_messages__WEBPACK_IMPORTED_MODULE_1__.addMessageListener)(this.attachRecorderRequestHandler);(0,_common_messages__WEBPACK_IMPORTED_MODULE_1__.addMessageListener)(this.setWindowHandleHandler);(0,_common_messages__WEBPACK_IMPORTED_MODULE_1__.addMessageListener)(this.setActiveContext);(0,_common_messages__WEBPACK_IMPORTED_MODULE_1__.addMessageListener)(this.addCommandMessageHandler);}if((webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default())&&(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs)&&(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().windows)&&(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().webNavigation)){webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.onActivated.addListener(this.tabsOnActivatedHandler);webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().windows.onFocusChanged.addListener(this.windowsOnFocusChangedHandler);webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.onRemoved.addListener(this.tabsOnRemovedHandler);webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().webNavigation.onCreatedNavigationTarget.addListener(this.webNavigationOnCreatedNavigationTargetHandler);}}/**
    * Holds back event handling until the background has restored its saved
    * state, so events that wake an unloaded background see the recording.
    *
    * @param restored promise that settles once state has been restored
    */waitUntilRestored(restored){this.isRestored=false;const markRestored=()=>{this.isRestored=true;};this.ready=restored.then(markRestored,markRestored);}/**
-   * @returns {Object} the attachment state as plain data
+   * @returns the attachment state as plain data
    */serialize(){return{attached:this.attached,sessionId:this.sessionId,lastAttachedTabId:this.lastAttachedTabId,lastActivatedTabId:this.lastActivatedTabId};}/**
    * @param state a value previously returned by serialize()
-   */restore(state){if(!state)return;this.attached=!!state.attached;this.sessionId=state.sessionId;this.lastAttachedTabId=state.lastAttachedTabId;this.lastActivatedTabId=state.lastActivatedTabId;}async attachToTab(tabId){let attached=false;for(let attempt=0;attempt<10;attempt++){try{await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.sendMessage(tabId,{attachRecorder:true});attached=true;break;}catch(e){await new Promise(resolve=>setTimeout(resolve,200));}}if(!attached){throw new Error('Recorder content script not available in target tab.');}}async detachFromTab(tabId){await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.sendMessage(tabId,{detachRecorder:true}).catch(()=>{// the tab was deleted during the test, ignoring
+   */restore(state){if(!state)return;this.attached=!!state.attached;this.sessionId=state.sessionId;this.lastAttachedTabId=state.lastAttachedTabId;this.lastActivatedTabId=state.lastActivatedTabId;}/** The window handles of the tabs in the current recording, by tab ID. */get sessionTabs(){return this.sessionId===undefined?undefined:this.windowSession.openedTabIds[this.sessionId];}async attachToTab(tabId){let attached=false;const message={attachRecorder:true};for(let attempt=0;attempt<10;attempt++){try{await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.sendMessage(tabId,message);attached=true;break;}catch(e){await new Promise(resolve=>setTimeout(resolve,200));}}if(!attached){throw new Error('Recorder content script not available in target tab.');}}async detachFromTab(tabId){const message={detachRecorder:true};await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.sendMessage(tabId,message).catch(()=>{// the tab was deleted during the test, ignoring
 });}async reattachToTab(tabId){if(tabId!==this.lastAttachedTabId){if(this.lastAttachedTabId&&this.lastAttachedTabId!==tabId){await this.detachFromTab(this.lastAttachedTabId);}try{await this.attachToTab(tabId);}catch(e){// tab was created by onCreatedNavigationTarget
 // its not in ready state, but we know it will
 // bootstrap once it is ready
 // so we set the last attached tabId anyway
 }this.lastAttachedTabId=tabId;}}// TODO: rename method
-tabsOnActivatedHandler(activeInfo){this.lastActivatedTabId=activeInfo.tabId;if(!this.sessionId){return;}if(!this.windowSession.openedTabIds[this.sessionId]){return;}if(this.windowSession.openedTabIds[this.sessionId]&&this.doesTabBelongToRecording(activeInfo.tabId)){this.reattachToTab(activeInfo.tabId);}// Because event listener is so fast that selectWindow command is added
+tabsOnActivatedHandler(activeInfo){this.lastActivatedTabId=activeInfo.tabId;const sessionId=this.sessionId;if(!sessionId){return;}const sessionTabs=this.windowSession.openedTabIds[sessionId];if(!sessionTabs){return;}if(this.doesTabBelongToRecording(activeInfo.tabId)){this.reattachToTab(activeInfo.tabId);}// Because event listener is so fast that selectWindow command is added
 // before other commands like clicking a link to browse in new tab.
 // Delay a little time to add command in order.
-setTimeout(()=>{if(this.windowSession.currentUsedTabId[this.sessionId]===activeInfo.tabId&&this.windowSession.currentUsedWindowId[this.sessionId]===activeInfo.windowId)return;// If no command has been recorded, ignore selectWindow command
+setTimeout(()=>{if(this.windowSession.currentUsedTabId[sessionId]===activeInfo.tabId&&this.windowSession.currentUsedWindowId[sessionId]===activeInfo.windowId)return;// If no command has been recorded, ignore selectWindow command
 // until the user has select a starting page to record the commands
 if(!this.hasRecorded())return;// Ignore all unknown tabs, the activated tab may not derived from
 // other opened tabs, or it may managed by other SideeX panels
-if(this.windowSession.openedTabIds[this.sessionId][activeInfo.tabId]==undefined)return;// Tab information has existed, add selectWindow command
-this.windowSession.currentUsedTabId[this.sessionId]=activeInfo.tabId;this.windowSession.currentUsedWindowId[this.sessionId]=activeInfo.windowId;this.windowSession.currentUsedFrameLocation[this.sessionId]='root';this.record('selectWindow',[[`handle=\${${this.windowSession.openedTabIds[this.sessionId][activeInfo.tabId]}}`]],'');},150);}windowsOnFocusChangedHandler(windowId){if(!this.sessionId){return;}if(!this.windowSession.openedTabIds[this.sessionId]){return;}if(windowId===(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().windows).WINDOW_ID_NONE){// In some Linux window managers, WINDOW_ID_NONE will be listened before switching
+if(sessionTabs[activeInfo.tabId]==undefined)return;// Tab information has existed, add selectWindow command
+this.windowSession.currentUsedTabId[sessionId]=activeInfo.tabId;this.windowSession.currentUsedWindowId[sessionId]=activeInfo.windowId;this.windowSession.currentUsedFrameLocation[sessionId]='root';this.record('selectWindow',[[`handle=\${${sessionTabs[activeInfo.tabId]}}`]],'');},150);}windowsOnFocusChangedHandler(windowId){const sessionId=this.sessionId;if(!sessionId){return;}if(!this.windowSession.openedTabIds[sessionId]){return;}if(windowId===(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().windows).WINDOW_ID_NONE){// In some Linux window managers, WINDOW_ID_NONE will be listened before switching
 // See MDN reference :
 // https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/windows/onFocusChanged
-return;}webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.query({windowId:windowId,active:true}).then(tabs=>{const tab=tabs[0];this.lastActivatedTabId=tab.id;if(this.windowSession.openedTabIds[this.sessionId]&&this.doesTabBelongToRecording(tab.id)){this.reattachToTab(tab.id);}});// If the activated window is the same as the last, just do nothing
+return;}webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.query({windowId:windowId,active:true}).then(tabs=>{const tab=tabs[0];this.lastActivatedTabId=tab.id;if(tab.id!==undefined&&this.windowSession.openedTabIds[sessionId]&&this.doesTabBelongToRecording(tab.id)){this.reattachToTab(tab.id);}});// If the activated window is the same as the last, just do nothing
 // selectWindow command will be handled by tabs.onActivated listener
 // if there also has a event of switching a activated tab
-if(this.windowSession.currentUsedWindowId[this.sessionId]===windowId)return;webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.query({windowId:windowId,active:true}).then(tabs=>{if(tabs.length===0||this.isPrivilegedPage(tabs[0].url)){return;}// The activated tab is not the same as the last
-if(tabs[0].id!==this.windowSession.currentUsedTabId[this.sessionId]){// If no command has been recorded, ignore selectWindow command
+if(this.windowSession.currentUsedWindowId[sessionId]===windowId)return;webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.query({windowId:windowId,active:true}).then(tabs=>{const tab=tabs[0];if(!tab||tab.id===undefined||this.isPrivilegedPage(tab.url)){return;}// The activated tab is not the same as the last
+if(tab.id!==this.windowSession.currentUsedTabId[sessionId]){// If no command has been recorded, ignore selectWindow command
 // until the user has select a starting page to record commands
 if(!this.hasRecorded())return;// Ignore all unknown tabs, the activated tab may not derived from
 // other opened tabs, or it may managed by other SideeX panels
-if(this.windowSession.openedTabIds[this.sessionId][tabs[0].id]==undefined)return;// Tab information has existed, add selectWindow command
-this.windowSession.currentUsedWindowId[this.sessionId]=windowId;this.windowSession.currentUsedTabId[this.sessionId]=tabs[0].id;this.windowSession.currentUsedFrameLocation[this.sessionId]='root';this.record('selectWindow',[[`handle=\${${this.windowSession.openedTabIds[this.sessionId][tabs[0].id]}}`]],'');}});}tabsOnRemovedHandler(tabId,_removeInfo){if(!this.sessionId){return;}if(!this.windowSession.openedTabIds[this.sessionId]){return;}if(this.windowSession.openedTabIds[this.sessionId][tabId]!=undefined){if(this.windowSession.currentUsedTabId[this.sessionId]!==tabId){this.record('selectWindow',[[`handle=\${${this.windowSession.openedTabIds[this.sessionId][tabId]}}`]],'');this.record('close','','');this.record('selectWindow',[[`handle=\${${this.windowSession.openedTabIds[this.sessionId][this.windowSession.currentUsedTabId[this.sessionId]]}}`]],'');}else{this.record('close','','');}delete this.windowSession.openedTabIds[this.sessionId][tabId];this.windowSession.currentUsedFrameLocation[this.sessionId]='root';}}webNavigationOnCreatedNavigationTargetHandler(details){// we can't necessarily know that this will indicate a tab being
+const sessionTabs=this.windowSession.openedTabIds[sessionId];if(sessionTabs[tab.id]==undefined)return;// Tab information has existed, add selectWindow command
+this.windowSession.currentUsedWindowId[sessionId]=windowId;this.windowSession.currentUsedTabId[sessionId]=tab.id;this.windowSession.currentUsedFrameLocation[sessionId]='root';this.record('selectWindow',[[`handle=\${${sessionTabs[tab.id]}}`]],'');}});}tabsOnRemovedHandler(tabId,_removeInfo){const sessionId=this.sessionId;if(!sessionId){return;}const sessionTabs=this.windowSession.openedTabIds[sessionId];if(!sessionTabs){return;}if(sessionTabs[tabId]!=undefined){const currentTabId=this.windowSession.currentUsedTabId[sessionId];if(currentTabId!==tabId){this.record('selectWindow',[[`handle=\${${sessionTabs[tabId]}}`]],'');this.record('close','','');this.record('selectWindow',[[`handle=\${${currentTabId===undefined?undefined:sessionTabs[currentTabId]}}`]],'');}else{this.record('close','','');}delete sessionTabs[tabId];this.windowSession.currentUsedFrameLocation[sessionId]='root';}}webNavigationOnCreatedNavigationTargetHandler(details){// we can't necessarily know that this will indicate a tab being
 // activated, and we hope tabs.onActivated will get called for us
-if(!this.sessionId)return;if(this.windowSession.openedTabIds[this.sessionId][details.sourceTabId]!=undefined){this.windowSession.openedTabIds[this.sessionId][details.tabId]=`win${Math.floor(Math.random()*10000)}`;this.recordOpensWindow(this.windowSession.openedTabIds[this.sessionId][details.tabId]);if(details.windowId!=undefined){this.windowSession.setOpenedWindow(details.windowId);}else{// Google Chrome does not support windowId.
+const sessionTabs=this.sessionTabs;if(!this.sessionId||!sessionTabs)return;if(sessionTabs[details.sourceTabId]!=undefined){const handle=`win${Math.floor(Math.random()*10000)}`;sessionTabs[details.tabId]=handle;this.recordOpensWindow(handle);// Not in every browser's event, despite the type
+const windowId=details.windowId;if(windowId!=undefined){this.windowSession.setOpenedWindow(windowId);}else{// Google Chrome does not support windowId.
 // Retrieve windowId from tab information.
-webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.get(details.tabId).then(tabInfo=>{this.windowSession.setOpenedWindow(tabInfo.windowId);});}this.windowSession.openedTabCount[this.sessionId]++;if(this.lastAttachedTabId!==this.lastActivatedTabId&&this.lastActivatedTabId===details.tabId){this.reattachToTab(details.tabId);}}}attachRecorderRequestHandler(message,sender,sendResponse){if(message.attachRecorderRequest){if(!sender||!sender.tab||sender.tab.id==undefined){return sendResponse(false);}if(this.doesTabBelongToRecording(sender.tab.id)){return sendResponse(this.attached);}return sendResponse(false);}}setWindowHandleHandler(message,sender,sendResponse){if(message.setWindowHandle){if(!sender||!sender.tab||sender.tab.id==undefined){return sendResponse(false);}if(!this.windowSession.openedTabIds[message.sessionId]){this.initSession(sender.tab,message.sessionId);}this.windowSession.openedTabIds[message.sessionId][sender.tab.id]=message.handle;if(sender.tab.windowId!=undefined){this.windowSession.setOpenedWindow(sender.tab.windowId);}else{// Google Chrome does not support windowId.
+webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.get(details.tabId).then(tabInfo=>{if(tabInfo.windowId!==undefined)this.windowSession.setOpenedWindow(tabInfo.windowId);});}this.windowSession.openedTabCount[this.sessionId]++;if(this.lastAttachedTabId!==this.lastActivatedTabId&&this.lastActivatedTabId===details.tabId){this.reattachToTab(details.tabId);}}}attachRecorderRequestHandler(message,sender,sendResponse){if(message.attachRecorderRequest){const tab=senderTab(sender);if(!tab){return sendResponse(false);}if(this.doesTabBelongToRecording(tab.id)){return sendResponse(this.attached);}return sendResponse(false);}}setWindowHandleHandler(message,sender,sendResponse){if(message.setWindowHandle){const tab=senderTab(sender);const{sessionId,handle}=message;if(!tab||sessionId===undefined||handle===undefined){return sendResponse(false);}if(!this.windowSession.openedTabIds[sessionId]){this.initSession(tab,sessionId);}this.windowSession.openedTabIds[sessionId][tab.id]=handle;if(tab.windowId!=undefined){this.windowSession.setOpenedWindow(tab.windowId);}else{// Google Chrome does not support windowId.
 // Retrieve windowId from tab information.
-webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.get(sender.tab.id).then(tabInfo=>{this.windowSession.setOpenedWindow(tabInfo.windowId);});}this.windowSession.openedTabCount[message.sessionId]++;return sendResponse(true);}}setActiveContext(message,sender,sendResponse){if(message.setActiveContext){if(!sender||!sender.tab||sender.tab.id==undefined){return sendResponse(false);}const{sessionId,frameLocation}=message;this.windowSession.currentUsedFrameLocation[sessionId]=frameLocation;this.windowSession.currentUsedTabId[sessionId]=sender.tab.id;if(sender.tab.windowId!=undefined){this.windowSession.currentUsedWindowId[sessionId]=sender.tab.windowId;}else{// Google Chrome does not support windowId.
+webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.get(tab.id).then(tabInfo=>{if(tabInfo.windowId!==undefined)this.windowSession.setOpenedWindow(tabInfo.windowId);});}this.windowSession.openedTabCount[sessionId]++;return sendResponse(true);}}setActiveContext(message,sender,sendResponse){if(message.setActiveContext){const tab=senderTab(sender);const{sessionId,frameLocation}=message;if(!tab||sessionId===undefined||frameLocation===undefined){return sendResponse(false);}this.windowSession.currentUsedFrameLocation[sessionId]=frameLocation;this.windowSession.currentUsedTabId[sessionId]=tab.id;if(tab.windowId!=undefined){this.windowSession.currentUsedWindowId[sessionId]=tab.windowId;}else{// Google Chrome does not support windowId.
 // Retrieve windowId from tab information.
-webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.get(sender.tab.id).then(tabInfo=>{this.windowSession.currentUsedWindowId[sessionId]=tabInfo.windowId;});}return sendResponse(true);}}addCommandMessageHandler(message,sender,sendResponse){if(!this.attached&&!this.isAttaching)return;if(message.frameRemoved){webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.sendMessage(sender.tab.id,{recalculateFrameLocation:true});return sendResponse(true);}if(!message.command||this.windowSession.openedWindowIds[sender.tab.windowId]==undefined){return;}sendResponse(true);if(!this.hasRecorded()){this.record('open',sender.tab.url,'');}if(this.windowSession.openedTabIds[this.sessionId][sender.tab.id]==undefined)return;if(this.windowSession.currentUsedTabId[this.sessionId]!=sender.tab.id){this.windowSession.currentUsedTabId[this.sessionId]=sender.tab.id;this.windowSession.currentUsedWindowId[this.sessionId]=sender.tab.windowId;this.windowSession.currentUsedFrameLocation[this.sessionId]='root';this.record('selectWindow',[[`handle=\${${this.windowSession.openedTabIds[this.sessionId][sender.tab.id]}}`]],'');}if(message.frameLocation!==this.windowSession.currentUsedFrameLocation[this.sessionId]){let newFrameLevels=message.frameLocation.split(':');let oldFrameLevels=this.windowSession.currentUsedFrameLocation[this.sessionId].split(':');while(oldFrameLevels.length>newFrameLevels.length){this.record('selectFrame','relative=parent','');oldFrameLevels.pop();}while(oldFrameLevels.length!=0&&oldFrameLevels[oldFrameLevels.length-1]!=newFrameLevels[oldFrameLevels.length-1]){this.record('selectFrame','relative=parent','');oldFrameLevels.pop();}while(oldFrameLevels.length<newFrameLevels.length){this.record('selectFrame','index='+newFrameLevels[oldFrameLevels.length],'');oldFrameLevels.push(newFrameLevels[oldFrameLevels.length]);}this.windowSession.currentUsedFrameLocation[this.sessionId]=message.frameLocation;}this.sendRecordNotification(sender.tab.id,message.command,message.target,message.value);this.record(message.command,message.target,message.value,message.insertBeforeLastCommand,message.context);}sendRecordNotification(tabId,command,target,value){webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.sendMessage(tabId,{recordNotification:true,command,target,value},{frameId:0}).catch(()=>{});}isPrivilegedPage(url){if(url.substr(0,13)=='moz-extension'||url.substr(0,16)=='chrome-extension'){return true;}return false;}rebind(){// Tab and window events: wait for restored state, then only act while
+webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.get(tab.id).then(tabInfo=>{this.windowSession.currentUsedWindowId[sessionId]=tabInfo.windowId;});}return sendResponse(true);}}addCommandMessageHandler(message,sender,sendResponse){if(!this.attached&&!this.isAttaching)return;const tab=senderTab(sender);if(!tab)return;if(message.frameRemoved){const reply={recalculateFrameLocation:true};webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.sendMessage(tab.id,reply);return sendResponse(true);}if(!message.command||tab.windowId===undefined||this.windowSession.openedWindowIds[tab.windowId]==undefined){return;}sendResponse(true);if(!this.hasRecorded()){this.record('open',tab.url||'','');}const sessionId=this.sessionId;const sessionTabs=this.sessionTabs;if(!sessionId||!sessionTabs||sessionTabs[tab.id]==undefined)return;if(this.windowSession.currentUsedTabId[sessionId]!=tab.id){this.windowSession.currentUsedTabId[sessionId]=tab.id;this.windowSession.currentUsedWindowId[sessionId]=tab.windowId;this.windowSession.currentUsedFrameLocation[sessionId]='root';this.record('selectWindow',[[`handle=\${${sessionTabs[tab.id]}}`]],'');}const frameLocation=message.frameLocation||'root';if(frameLocation!==this.windowSession.currentUsedFrameLocation[sessionId]){let newFrameLevels=frameLocation.split(':');let oldFrameLevels=this.windowSession.currentUsedFrameLocation[sessionId].split(':');while(oldFrameLevels.length>newFrameLevels.length){this.record('selectFrame','relative=parent','');oldFrameLevels.pop();}while(oldFrameLevels.length!=0&&oldFrameLevels[oldFrameLevels.length-1]!=newFrameLevels[oldFrameLevels.length-1]){this.record('selectFrame','relative=parent','');oldFrameLevels.pop();}while(oldFrameLevels.length<newFrameLevels.length){this.record('selectFrame','index='+newFrameLevels[oldFrameLevels.length],'');oldFrameLevels.push(newFrameLevels[oldFrameLevels.length]);}this.windowSession.currentUsedFrameLocation[sessionId]=frameLocation;}const target=message.target??'';const value=message.value??'';this.sendRecordNotification(tab.id,message.command,target,value);this.record(message.command,target,value,message.insertBeforeLastCommand,message.context);}sendRecordNotification(tabId,command,target,value){const message={recordNotification:true,command,target,value};webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.sendMessage(tabId,message,{frameId:0}).catch(()=>{});}isPrivilegedPage(url){if(!url)return false;if(url.substr(0,13)=='moz-extension'||url.substr(0,16)=='chrome-extension'){return true;}return false;}rebind(){// Tab and window events: wait for restored state, then only act while
 // a recording is attached
 const whileRecording=handler=>(...args)=>this.ready.then(()=>{if(this.attached||this.isAttaching)return handler.apply(this,args);});// Messages: answered immediately once restored; before that, the reply is
 // delivered through the returned promise after restoration
-const afterRestore=(isRelevant,handler)=>(message,sender,sendResponse)=>{if(!message||!isRelevant(message))return;if(this.isRestored)return handler.call(this,message,sender,sendResponse);return this.ready.then(()=>new Promise(resolve=>{const result=handler.call(this,message,sender,resolve);if(result!==true)resolve(result);}));};this.tabsOnActivatedHandler=whileRecording(this.tabsOnActivatedHandler);this.windowsOnFocusChangedHandler=whileRecording(this.windowsOnFocusChangedHandler);this.tabsOnRemovedHandler=whileRecording(this.tabsOnRemovedHandler);this.webNavigationOnCreatedNavigationTargetHandler=whileRecording(this.webNavigationOnCreatedNavigationTargetHandler);this.setWindowHandleHandler=afterRestore(m=>m.setWindowHandle,this.setWindowHandleHandler);this.setActiveContext=afterRestore(m=>m.setActiveContext,this.setActiveContext);this.addCommandMessageHandler=afterRestore(m=>m.command||m.frameRemoved,this.addCommandMessageHandler);this.attachRecorderRequestHandler=afterRestore(m=>m.attachRecorderRequest,this.attachRecorderRequestHandler);}async attach(sessionId){if(this.attached||this.isAttaching){return;}try{this.isAttaching=true;this.sessionId=sessionId;await this.attachToExistingRecording();this.attached=true;this.isAttaching=false;}catch(err){this.isAttaching=false;throw err;}}async attachWithTab(sessionId,tab){if(this.attached||this.isAttaching){return;}try{this.isAttaching=true;this.sessionId=sessionId;this.lastAttachedTabId=tab.id;this.initSession(tab,sessionId);this.windowSession.openedTabCount[sessionId]=1;await this.attachToTab(tab.id);this.attached=true;this.isAttaching=false;}catch(err){this.isAttaching=false;throw err;}}async detach(){if(!this.attached){return;}await this.detachFromTab(this.lastAttachedTabId);this.lastAttachedTabId=undefined;this.attached=false;}// this will attempt to connect to a previous recording
+const afterRestore=(isRelevant,handler)=>(rawMessage,sender,sendResponse)=>{const message=(0,_common_messages__WEBPACK_IMPORTED_MODULE_1__.asMessage)(rawMessage);if(!message||!isRelevant(message))return;if(this.isRestored)return handler.call(this,message,sender,sendResponse);return this.ready.then(()=>new Promise(resolve=>{const result=handler.call(this,message,sender,resolve);if(result!==true)resolve(result);}));};this.tabsOnActivatedHandler=whileRecording(this.tabsOnActivatedHandler);this.windowsOnFocusChangedHandler=whileRecording(this.windowsOnFocusChangedHandler);this.tabsOnRemovedHandler=whileRecording(this.tabsOnRemovedHandler);this.webNavigationOnCreatedNavigationTargetHandler=whileRecording(this.webNavigationOnCreatedNavigationTargetHandler);this.setWindowHandleHandler=afterRestore(m=>m.setWindowHandle,this.setWindowHandleHandler);this.setActiveContext=afterRestore(m=>m.setActiveContext,this.setActiveContext);this.addCommandMessageHandler=afterRestore(m=>m.command||m.frameRemoved,this.addCommandMessageHandler);this.attachRecorderRequestHandler=afterRestore(m=>m.attachRecorderRequest,this.attachRecorderRequestHandler);}async attach(sessionId){if(this.attached||this.isAttaching){return;}try{this.isAttaching=true;this.sessionId=sessionId;await this.attachToExistingRecording();this.attached=true;this.isAttaching=false;}catch(err){this.isAttaching=false;throw err;}}async attachWithTab(sessionId,tab){if(this.attached||this.isAttaching){return;}if(tab.id===undefined)throw new Error('The recording tab has no ID.');try{this.isAttaching=true;this.sessionId=sessionId;this.lastAttachedTabId=tab.id;this.initSession(tab,sessionId);this.windowSession.openedTabCount[sessionId]=1;await this.attachToTab(tab.id);this.attached=true;this.isAttaching=false;}catch(err){this.isAttaching=false;throw err;}}async detach(){if(!this.attached){return;}if(this.lastAttachedTabId!==undefined)await this.detachFromTab(this.lastAttachedTabId);this.lastAttachedTabId=undefined;this.attached=false;}// this will attempt to connect to a previous recording
 // else it will create a new window for recording
-async attachToExistingRecording(){if(this.windowSession.currentUsedWindowId[this.sessionId]){// test was recorded before and has a dedicated window
-const win=await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().windows.update(this.windowSession.currentUsedWindowId[this.sessionId],{focused:true});const tab=(await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.query({windowId:win.id,active:true}))[0];this.windowSession.currentUsedTabId[this.sessionId]=tab.id;this.reattachToTab(tab.id);}else if(this.windowSession.generalUseLastPlayedTestCaseId===this.sessionId){// the last played test was the one the user wishes to record now
-this.windowSession.dedicateGeneralUseSession(this.sessionId);await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().windows.update(this.windowSession.currentUsedWindowId[this.sessionId],{focused:true});}else{// the test was never recorded before, nor it was the last test ran
-await this.getRecordingWindow();await this.attachToTab(this.lastAttachedTabId);}}async getRecordingWindow(){const windows=await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().windows.getAll({populate:true,windowTypes:['normal']});const win=windows[0];const tab=win.tabs.find(tab=>tab.active);this.lastAttachedTabId=tab.id;this.initSession(tab,this.sessionId);this.windowSession.openedTabCount[this.sessionId]=1;}initSession(tab,sessionId){this.windowSession.setOpenedWindow(tab.windowId);this.windowSession.openedTabIds[sessionId]={};this.windowSession.currentUsedFrameLocation[sessionId]='root';this.windowSession.currentUsedTabId[sessionId]=tab.id;this.windowSession.currentUsedWindowId[sessionId]=tab.windowId;this.windowSession.openedTabIds[sessionId][tab.id]='root';this.windowSession.openedTabCount[sessionId]=0;}doesTabBelongToRecording(tabId){return this.windowSession.openedTabIds[this.sessionId]&&Object.keys(this.windowSession.openedTabIds[this.sessionId]).includes(`${tabId}`);}}
+async attachToExistingRecording(){const sessionId=this.sessionId;if(!sessionId)throw new Error('No recording session to attach to.');const windowId=this.windowSession.currentUsedWindowId[sessionId];if(windowId){// test was recorded before and has a dedicated window
+const win=await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().windows.update(windowId,{focused:true});const tab=(await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.query({windowId:win.id,active:true}))[0];this.windowSession.currentUsedTabId[sessionId]=tab.id;if(tab.id!==undefined)this.reattachToTab(tab.id);}else if(this.windowSession.generalUseLastPlayedTestCaseId===sessionId){// the last played test was the one the user wishes to record now
+this.windowSession.dedicateGeneralUseSession(sessionId);const dedicatedWindowId=this.windowSession.currentUsedWindowId[sessionId];if(dedicatedWindowId!==undefined){await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().windows.update(dedicatedWindowId,{focused:true});}}else{// the test was never recorded before, nor it was the last test ran
+const tabId=await this.getRecordingWindow();await this.attachToTab(tabId);}}/** Starts the session in the first normal window's active tab. */async getRecordingWindow(){const windows=await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().windows.getAll({populate:true,windowTypes:['normal']});const win=windows[0];const tab=win&&win.tabs&&win.tabs.find(tab=>tab.active);if(!tab||tab.id===undefined||!this.sessionId){throw new Error('No window to record in.');}this.lastAttachedTabId=tab.id;this.initSession(tab,this.sessionId);this.windowSession.openedTabCount[this.sessionId]=1;return tab.id;}initSession(tab,sessionId){if(tab.windowId!==undefined)this.windowSession.setOpenedWindow(tab.windowId);this.windowSession.openedTabIds[sessionId]={};this.windowSession.currentUsedFrameLocation[sessionId]='root';this.windowSession.currentUsedTabId[sessionId]=tab.id;this.windowSession.currentUsedWindowId[sessionId]=tab.windowId;if(tab.id!==undefined)this.windowSession.openedTabIds[sessionId][tab.id]='root';this.windowSession.openedTabCount[sessionId]=0;}doesTabBelongToRecording(tabId){const sessionTabs=this.sessionTabs;return!!sessionTabs&&Object.keys(sessionTabs).includes(`${tabId}`);}}
 
 /***/ },
 
-/***/ "./background/select.js"
+/***/ "./background/select.ts"
 /*!******************************!*\
-  !*** ./background/select.js ***!
+  !*** ./background/select.ts ***!
   \******************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -199,6 +201,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var webextension_polyfill__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! webextension-polyfill */ "../../../node_modules/webextension-polyfill/dist/browser-polyfill.js");
 /* harmony import */ var webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../common/messages */ "./common/messages.ts");
 // Licensed to the Software Freedom Conservancy (SFC) under one
 // or more contributor license agreements.  See the NOTICE file
 // distributed with this work for additional information
@@ -218,16 +221,16 @@ __webpack_require__.r(__webpack_exports__);
 //
 // Copied from Selenium IDE (https://github.com/SeleniumHQ/selenium-ide),
 // packages/side-recorder/src/background/select.js.
-let selecting;function select(tabId){return new Promise((res,rej)=>{;(async()=>{if(selecting){await disableSelect();selecting.rej(new Error('Different call for selection sent'));// eslint-disable-next-line require-atomic-updates
-selecting=null;}await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.sendMessage(tabId,{action:'select',selecting:true});// eslint-disable-next-line require-atomic-updates
+let selecting=null;function select(tabId){return new Promise((res,rej)=>{;(async()=>{if(selecting){await disableSelect();selecting.rej(new Error('Different call for selection sent'));// eslint-disable-next-line require-atomic-updates
+selecting=null;}const message={action:'select',selecting:true};await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.sendMessage(tabId,message);// eslint-disable-next-line require-atomic-updates
 selecting={tabId,res,rej};})();});}async function cancelSelect(){if(selecting){await disableSelect();// eslint-disable-next-line require-atomic-updates
-selecting=null;}}async function disableSelect(){await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.sendMessage(selecting.tabId,{action:'select',selecting:false}).catch(()=>{});}webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.onMessage.addListener((message,sender,sendResponse)=>{if(selecting&&message.action==='select'){disableSelect().then(()=>{if(message.selectTarget){selecting.res(message.target);}else{selecting.rej(new Error('Locator selection cancelled'));}selecting=null;sendResponse(true);});return true;}else if(selecting&&message.attachSelectorRequest){if(sender.tab.id===selecting.tabId){sendResponse({shouldAttach:true});}else{sendResponse({shouldAttach:false});}}});
+selecting=null;}}async function disableSelect(){if(!selecting)return;const message={action:'select',selecting:false};await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.sendMessage(selecting.tabId,message).catch(()=>{});}(0,_common_messages__WEBPACK_IMPORTED_MODULE_1__.addMessageListener)((rawMessage,sender,sendResponse)=>{const message=(0,_common_messages__WEBPACK_IMPORTED_MODULE_1__.asMessage)(rawMessage);if(!message)return;if(selecting&&message.action==='select'){const current=selecting;disableSelect().then(()=>{if(message.selectTarget){current.res(message.target);}else{current.rej(new Error('Locator selection cancelled'));}selecting=null;sendResponse(true);});return true;}else if(selecting&&message.attachSelectorRequest){if(sender.tab&&sender.tab.id===selecting.tabId){sendResponse({shouldAttach:true});}else{sendResponse({shouldAttach:false});}}});
 
 /***/ },
 
-/***/ "./background/suggestion-engine.js"
+/***/ "./background/suggestion-engine.ts"
 /*!*****************************************!*\
-  !*** ./background/suggestion-engine.js ***!
+  !*** ./background/suggestion-engine.ts ***!
   \*****************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -236,8 +239,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (/* binding */ SuggestionEngine)
 /* harmony export */ });
-/* harmony import */ var _common_function_model__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../common/function-model */ "./common/function-model.js");
-/* harmony import */ var _common_form_detection__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../common/form-detection */ "./common/form-detection.js");
+/* harmony import */ var _common_function_model__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../common/function-model */ "./common/function-model.ts");
+/* harmony import */ var _common_form_detection__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../common/form-detection */ "./common/form-detection.ts");
 // Licensed to the Software Freedom Conservancy (SFC) under one
 // or more contributor license agreements.  See the NOTICE file
 // distributed with this work for additional information
@@ -254,7 +257,7 @@ __webpack_require__.r(__webpack_exports__);
 // KIND, either express or implied.  See the License for the
 // specific language governing permissions and limitations
 // under the License.
-/**
+/** A suggestion before it gets an ID and fingerprint. *//** What the engine saves between background restarts. *//**
  * Decides which "turn these lines into a function" suggestion the studio
  * shows. There is at most one at a time:
  * - `form` (TMD-11): a form was filled in and committed
@@ -263,7 +266,7 @@ __webpack_require__.r(__webpack_exports__);
  *
  * Dismissed suggestions are not offered again in this recording. Everything
  * is scoped to the current recording.
- */class SuggestionEngine{constructor(){this.reset();}reset(){this.suggestion=null;this.dismissed=new Set();}serialize(){return{suggestion:this.suggestion,dismissed:Array.from(this.dismissed)};}restore(state){if(!state)return;this.suggestion=state.suggestion||null;this.dismissed=new Set(Array.isArray(state.dismissed)?state.dismissed:[]);}/**
+ */class SuggestionEngine{suggestion=null;dismissed=new Set();constructor(){this.reset();}reset(){this.suggestion=null;this.dismissed=new Set();}serialize(){return{suggestion:this.suggestion,dismissed:Array.from(this.dismissed)};}restore(state){if(!state)return;this.suggestion=state.suggestion||null;this.dismissed=new Set(Array.isArray(state.dismissed)?state.dismissed:[]);}/**
    * After a line is recorded: offer to replace the latest lines with an
    * existing function they match.
    *
@@ -284,14 +287,14 @@ __webpack_require__.r(__webpack_exports__);
    * @param id the suggestion's ID
    * @param outcome 'dismissed' (not offered again) or 'accepted'
    * @returns {boolean} whether the suggestion changed
-   */resolve(id,outcome){if(!this.suggestion||this.suggestion.id!==id)return false;if(outcome==='dismissed')this.dismissed.add(this.suggestion.signature);this.suggestion=null;return true;}isCurrent(items){const{start,end,fingerprint}=this.suggestion;return end<items.length&&(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.fingerprintRange)(items,start,end)===fingerprint;}offerMatch(items,match){return this.offer(items,{kind:'match',...match,// Declining a match declines that function for the rest of the recording
+   */resolve(id,outcome){if(!this.suggestion||this.suggestion.id!==id)return false;if(outcome==='dismissed')this.dismissed.add(this.suggestion.signature);this.suggestion=null;return true;}isCurrent(items){if(!this.suggestion)return false;const{start,end,fingerprint}=this.suggestion;return end<items.length&&(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.fingerprintRange)(items,start,end)===fingerprint;}offerMatch(items,match){return this.offer(items,{kind:'match',...match,// Declining a match declines that function for the rest of the recording
 signature:`match:${match.functionId}`});}offer(items,suggestion){if(this.dismissed.has(suggestion.signature))return false;const current=this.suggestion;if(current&&current.signature===suggestion.signature&&current.start===suggestion.start&&current.end===suggestion.end){return false;}this.suggestion={...suggestion,id:(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.createId)('sg'),fingerprint:(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.fingerprintRange)(items,suggestion.start,suggestion.end)};return true;}}
 
 /***/ },
 
-/***/ "./background/window-session.js"
+/***/ "./background/window-session.ts"
 /*!**************************************!*\
-  !*** ./background/window-session.js ***!
+  !*** ./background/window-session.ts ***!
   \**************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -324,7 +327,7 @@ __webpack_require__.r(__webpack_exports__);
 // The original code is copyright its Selenium IDE authors, as stated
 // above. Changes and new code are copyright 2026 testMate. Both are
 // licensed under the Apache License, Version 2.0.
-class WindowSession{constructor(){// tabs opened during IDE session
+/** A recording session's ID, or the identifier for general playback. *//** Values kept per session. *//** The recording bookkeeping as plain data. */class WindowSession{/** tabs opened during the session: tab ID -> window handle */constructor(){// tabs opened during IDE session
 this.openedTabIds={};// number of tabs opened during IDE session (for select window #)
 this.openedTabCount={};// windows opened during IDE session
 this.openedWindowIds={};this.currentUsedTabId={};this.currentUsedWindowId={};this.currentUsedFrameLocation={};// window to use for general playback (not dedicated to a specific test)
@@ -333,22 +336,21 @@ this.generalUseLastPlayedTestCaseId=undefined;}/**
    * The recording bookkeeping as plain data, so it can be saved and restored
    * when an MV3 background (Chrome's service worker, Firefox's event page) is
    * unloaded while idle. Playback-only state is not included.
-   *
-   * @returns {Object}
    */serialize(){return{openedTabIds:this.openedTabIds,openedTabCount:this.openedTabCount,openedWindowIds:this.openedWindowIds,currentUsedTabId:this.currentUsedTabId,currentUsedWindowId:this.currentUsedWindowId,currentUsedFrameLocation:this.currentUsedFrameLocation};}/**
    * @param state a value previously returned by serialize()
-   */restore(state){if(!state)return;Object.keys(this.serialize()).forEach(key=>{if(state[key]&&typeof state[key]==='object')this[key]=state[key];});}// set window as opened in the session
+   */restore(state){if(!state)return;const keys=Object.keys(this.serialize());keys.forEach(key=>{const value=state[key];// Saved by serialize(), so each value has the shape of its property
+if(value&&typeof value==='object')Object.assign(this,{[key]:value});});}// set window as opened in the session
 setOpenedWindow(windowId){this.openedWindowIds[windowId]=true;}getTabIdsByIdentifier(identifier){return Object.keys(this.openedTabIds[identifier]).map(i=>parseInt(i));}// dedicates all the general used tabs to a specific identifier
 dedicateGeneralUseSession(identifier){this.openedTabIds[identifier]=this.openedTabIds[this.generalUseIdentifier];delete this.openedTabIds[this.generalUseIdentifier];this.openedTabCount[identifier]=this.openedTabCount[this.generalUseIdentifier];delete this.openedTabCount[this.generalUseIdentifier];this.currentUsedTabId[identifier]=this.currentUsedTabId[this.generalUseIdentifier];delete this.currentUsedTabId[this.generalUseIdentifier];this.currentUsedWindowId[identifier]=this.currentUsedWindowId[this.generalUseIdentifier];delete this.currentUsedWindowId[this.generalUseIdentifier];this.currentUsedFrameLocation[identifier]=this.currentUsedFrameLocation[this.generalUseIdentifier];delete this.currentUsedFrameLocation[this.generalUseIdentifier];this.generalUseLastPlayedTestCaseId=undefined;}// removes all tabs from test case except the first one available
 async removeSecondaryTabs(identifier){const tabsIds=this.getTabIdsByIdentifier(identifier);const tabs=[];for(let tabId of tabsIds){try{tabs.push(await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.get(tabId));}catch(e){// eslint-disable-line no-empty
 }}if(tabs.length){// remove all tabs except the first in the window
-await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.remove(tabs.map(tab=>tab.id).slice(1));this.currentUsedTabId[identifier]=tabs[0].id;this.currentUsedFrameLocation[identifier]='root';this.openedTabCount[identifier]=1;this.openedTabIds[identifier]={[tabs[0].id]:'root'};}}async closeAllOpenedWindows(){const windowIds=Object.keys(this.openedWindowIds).map(id=>parseInt(id));for(let windowId of windowIds){await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().windows.remove(windowId);}this.openedWindowIds={};}async focusPlayingWindow(){await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().windows.update(this.generalUsePlayingWindowId,{focused:true});}}
+const tabIds=tabs.map(tab=>tab.id).filter(id=>id!==undefined);await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.remove(tabIds.slice(1));this.currentUsedTabId[identifier]=tabIds[0];this.currentUsedFrameLocation[identifier]='root';this.openedTabCount[identifier]=1;this.openedTabIds[identifier]={[tabIds[0]]:'root'};}}async closeAllOpenedWindows(){const windowIds=Object.keys(this.openedWindowIds).map(id=>parseInt(id));for(let windowId of windowIds){await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().windows.remove(windowId);}this.openedWindowIds={};}async focusPlayingWindow(){if(this.generalUsePlayingWindowId===undefined)return;await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().windows.update(this.generalUsePlayingWindowId,{focused:true});}}
 
 /***/ },
 
-/***/ "./common/form-detection.js"
+/***/ "./common/form-detection.ts"
 /*!**********************************!*\
-  !*** ./common/form-detection.js ***!
+  !*** ./common/form-detection.ts ***!
   \**********************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -364,7 +366,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   scoreFormRun: () => (/* binding */ scoreFormRun),
 /* harmony export */   suggestFunctionName: () => (/* binding */ suggestFunctionName)
 /* harmony export */ });
-/* harmony import */ var _function_model__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./function-model */ "./common/function-model.js");
+/* harmony import */ var _function_model__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./function-model */ "./common/function-model.ts");
 // Licensed to the Software Freedom Conservancy (SFC) under one
 // or more contributor license agreements.  See the NOTICE file
 // distributed with this work for additional information
@@ -383,12 +385,12 @@ __webpack_require__.r(__webpack_exports__);
 // under the License.
 // TMD-11: recognises a run of recorded lines that fill in and commit one form
 // (no DOM; runs in the background on the recorded lines' field context).
-// Commands that put a value into a field
+/** A run of lines that fill in one form, found by detectFormRun. */// Commands that put a value into a field
 const FILL_COMMANDS=['type','editContent','select','addSelection','removeSelection','check','uncheck'];const CLICK_COMMANDS=['click','clickAt','doubleClick','doubleClickAt','submit'];// What closed the run, and how strongly that says "form finished"
 const COMMIT_TRIGGER_WEIGHTS={submit:3,removed:2,navigation:2,// A button that isn't a form submit: weaker, as it may not finish the form
 click:2};const STRONG_GROUP_KINDS=['form','fieldset','dialog'];const FORM_SCORE_THRESHOLD=5;const MAX_NAME_LENGTH=40;const contextOf=item=>item&&!(0,_function_model__WEBPACK_IMPORTED_MODULE_0__.isFunctionItem)(item)&&item.context||{};const isFillLine=item=>!(0,_function_model__WEBPACK_IMPORTED_MODULE_0__.isFunctionItem)(item)&&FILL_COMMANDS.includes(item.command)&&contextOf(item).isFillable!==false;/**
  * @param item a recording item
- * @returns {boolean} whether the line commits a form: a click on a button,
+ * @returns whether the line commits a form: a click on a button,
  * or Enter. Clicks on labels, hint text or links don't. Lines recorded
  * before buttons were flagged fall back to "a click on anything but a field".
  */function isCommitLine(item){if(!item||(0,_function_model__WEBPACK_IMPORTED_MODULE_0__.isFunctionItem)(item))return false;if(item.command==='sendKeys'){return typeof item.value==='string'&&item.value.includes('KEY_ENTER');}if(!CLICK_COMMANDS.includes(item.command))return false;const context=contextOf(item);if(typeof context.isButton==='boolean')return context.isButton;return context.isFillable!==true;}const lastFillIndex=lines=>{for(let i=lines.length-1;i>=0;i--)if(isFillLine(lines[i]))return i;return-1;};const autocompleteTokens=context=>(context.autocomplete||'').split(/\s+/).filter(token=>token&&token!=='on'&&token!=='off');/**
@@ -399,7 +401,7 @@ click:2};const STRONG_GROUP_KINDS=['form','fieldset','dialog'];const FORM_SCORE_
  * @param items recording items
  * @param options.groupKey the group to look for; by default the group of the
  * last filled field
- * @returns {Object|null} the run's range and the signals found in it
+ * @returns the run's range and the signals found in it
  */function detectFormRun(items,{groupKey}={}){let floor=0;for(let i=items.length-1;i>=0;i--){if((0,_function_model__WEBPACK_IMPORTED_MODULE_0__.isFunctionItem)(items[i])){floor=i+1;break;}}let key=groupKey;if(!key){for(let i=items.length-1;i>=floor&&!key;i--){if(isFillLine(items[i]))key=contextOf(items[i]).groupKey;}}if(!key)return null;let end=-1;for(let i=items.length-1;i>=floor;i--){if(contextOf(items[i]).groupKey===key){end=i;break;}}if(end<0)return null;// Walk back to the previous commit. Commit lines after the run's last
 // filled field (the button click, then e.g. a mouseOver on it) belong to
 // this run; a commit before a filled field ends an earlier one.
@@ -412,9 +414,8 @@ endsWithCommit:lines.slice(lastFillIndex(lines)+1).some(isCommitLine)};}/**
  * @param run a run from detectFormRun
  * @param trigger what closed the run: 'submit', 'removed', 'navigation' or
  * 'click'
- * @returns {number}
- */function scoreFormRun(run,trigger){let score=STRONG_GROUP_KINDS.includes(run.groupKind)?2:1;score+=COMMIT_TRIGGER_WEIGHTS[trigger]||0;if(run.hasPassword)score+=2;score+=Math.min(2,run.autocompleteCount);if(run.endsWithCommit)score+=1;if(run.fillCount>=3)score+=1;return score;}/**
- * @returns {string} identifies a form run so a dismissed suggestion is not
+ */function scoreFormRun(run,trigger){let score=STRONG_GROUP_KINDS.includes(run.groupKind)?2:1;score+=trigger&&COMMIT_TRIGGER_WEIGHTS[trigger]||0;if(run.hasPassword)score+=2;score+=Math.min(2,run.autocompleteCount);if(run.endsWithCommit)score+=1;if(run.fillCount>=3)score+=1;return score;}/**
+ * @returns identifies a form run so a dismissed suggestion is not
  * offered again for the same form
  */function formRunSignature(items,run){const fields=items.slice(run.start,run.end+1).filter(isFillLine).map(line=>Array.isArray(line.target)&&Array.isArray(line.target[0])?line.target[0][0]:String(line.target)).sort();return`form:${run.groupKey}:${fields.join('|')}`;}const toIdentifier=text=>{const words=String(text||'').replace(/[^A-Za-z0-9]+/g,' ').trim().split(' ').filter(Boolean);if(!words.length)return'';const name=words.map((word,index)=>index===0?word.charAt(0).toLowerCase()+word.slice(1):word.charAt(0).toUpperCase()+word.slice(1)).join('').slice(0,MAX_NAME_LENGTH);return /^[A-Za-z_]/.test(name)?name:`_${name}`;};// Well-known flows, recognised from what the fields mean
 const has=(tokens,...names)=>names.some(name=>tokens.has(name));/**
@@ -424,14 +425,13 @@ const has=(tokens,...names)=>names.some(name=>tokens.has(name));/**
  *
  * @param lines the run's lines
  * @param groupLabel the form's label or heading
- * @returns {string}
  */function suggestFunctionName(lines,groupLabel){const tokens=new Set();lines.filter(isFillLine).forEach(line=>{const context=contextOf(line);autocompleteTokens(context).forEach(token=>tokens.add(token));if(context.fieldType)tokens.add(`type:${context.fieldType}`);[context.fieldName,context.label].forEach(text=>{if(text&&/search/i.test(text))tokens.add('search');});});if(has(tokens,'new-password'))return'signUp';if(has(tokens,'current-password','type:password'))return'login';if(has(tokens,'cc-number','cc-exp','cc-csc','cc-name'))return'enterPayment';if(has(tokens,'type:search','search'))return'search';if(has(tokens,'street-address','address-line1','postal-code','address-level2')){return'enterAddress';}return toIdentifier(groupLabel)||'fillForm';}
 
 /***/ },
 
-/***/ "./common/function-model.js"
+/***/ "./common/function-model.ts"
 /*!**********************************!*\
-  !*** ./common/function-model.js ***!
+  !*** ./common/function-model.ts ***!
   \**********************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -486,20 +486,19 @@ __webpack_require__.r(__webpack_exports__);
 //   { id, name, description, parameters: [{name, type?}], steps: [item, ...] }
 // A definition's steps may themselves call other functions, whose arguments
 // may reference the outer function's parameters as `$name`.
-const MAX_DEPTH=20;/**
+const MAX_DEPTH=20;/** Function definitions by ID. *//** A segment of text: a parameter reference, or literal text. *//** Parameter values implied by matching items against a function. *//** Where a function's steps were found among the recording's items. *//** A sequence of calls that keeps appearing in the same order. *//**
  * @param item a recording item
- * @returns {boolean} whether the item is a function call
+ * @returns whether the item is a function call
  */function isFunctionItem(item){return!!item&&item.type==='function';}/**
  * Creates a unique ID, e.g. `fn-…` for definitions and `call-…` for calls.
  *
  * @param prefix the ID prefix
- * @returns {string}
  */function createId(prefix='fn'){return`${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`;}/**
  * @param functions function definitions
- * @returns {Map<string, Object>} definitions by ID
+ * @returns definitions by ID
  */function indexFunctions(functions){return new Map((functions||[]).map(fn=>[fn.id,fn]));}/**
  * @param fn a function definition
- * @returns {string[]} its parameter names
+ * @returns its parameter names
  */function parameterNames(fn){return(fn&&fn.parameters||[]).map(p=>p.name);}/**
  * Splits text into literal text and PHP-style parameter references (`$name`).
  * Only declared names are references, the longest declared name wins
@@ -508,31 +507,30 @@ const MAX_DEPTH=20;/**
  *
  * @param text the text to parse
  * @param names declared parameter names
- * @returns {Array<{ref: string}|{literal: string, raw: string}>} segments;
- * literal segments carry the unescaped text and the text as written
+ * @returns segments; literal segments carry the unescaped text and the text
+ * as written
  */function parseParameterReferences(text,names){const source=typeof text==='string'?text:'';const longestFirst=[...names].sort((a,b)=>b.length-a.length);const segments=[];let literal='';let raw='';const flush=()=>{if(raw)segments.push({literal,raw});literal='';raw='';};for(let i=0;i<source.length;i++){if(source[i]==='\\'&&source[i+1]==='$'){literal+='$';raw+='\\$';i++;continue;}if(source[i]==='$'){const name=longestFirst.find(candidate=>source.startsWith(candidate,i+1));if(name){flush();segments.push({ref:name});i+=name.length;continue;}}literal+=source[i];raw+=source[i];}flush();return segments;}/**
  * Replaces parameter references (`$name`) in text. `\$` is left as written.
+ * Values that aren't text are returned unchanged.
  *
  * @param text the text
  * @param names declared parameter names
  * @param replacer called with each referenced name; returns the replacement,
  * or null/undefined to keep the reference as is
- * @returns {string}
- */function replaceParameterReferences(text,names,replacer){if(typeof text!=='string'||!names.length)return text;return parseParameterReferences(text,names).map(segment=>{if(!segment.ref)return segment.raw;const replacement=replacer(segment.ref);return replacement==null?`$${segment.ref}`:replacement;}).join('');}/**
+ */function replaceParameterReferences(text,names,replacer){if(typeof text!=='string'||!names.length)return text;return parseParameterReferences(text,names).map(segment=>{if(segment.ref===undefined)return segment.raw;const replacement=replacer(segment.ref);return replacement==null?`$${segment.ref}`:replacement;}).join('');}/**
  * Escapes references to the given parameters so literal text such as a
  * typed "$email" is not later read as the `email` parameter.
  *
  * @param text the text
  * @param names declared parameter names
- * @returns {string}
  */function escapeParameterReferences(text,names){return replaceParameterReferences(text,names,name=>`\\$${name}`);}/**
  * Applies a mapping to every value an item holds: a line's value, or each of
  * a call's arguments.
  *
  * @param item a recording item
  * @param mapper function from a value to its new value
- * @returns {Object} a new item
- */function mapItemValues(item,mapper){if(isFunctionItem(item)){const args={};Object.keys(item.arguments||{}).forEach(name=>{args[name]=mapper(item.arguments[name]);});return{...item,arguments:args};}return{...item,value:mapper(item.value)};}/**
+ * @returns a new item
+ */function mapItemValues(item,mapper){if(isFunctionItem(item)){const args={};const source=item.arguments||{};Object.keys(source).forEach(name=>{args[name]=mapper(source[name]);});return{...item,arguments:args};}return{...item,value:mapper(item.value)};}/**
  * Fills a definition's item with a call's values: each `$name` the call has
  * a value for is replaced by it; references without a value stay as they
  * are.
@@ -540,44 +538,43 @@ const MAX_DEPTH=20;/**
  * @param item one of the definition's items (a line or a nested call)
  * @param fn the called definition
  * @param args the call's arguments, by parameter name
- * @returns {Object} a new item
+ * @returns a new item
  */function bindArguments(item,fn,args={}){const names=parameterNames(fn);return mapItemValues(item,value=>replaceParameterReferences(value,names,name=>typeof args[name]==='string'&&args[name]!==''?args[name]:null));}/**
  * Expands items into the recorded lines they stand for, replacing each
  * call's parameter references with its arguments.
  *
  * @param items recording items
  * @param functionsById definitions by ID
- * @returns {Object[]} recorded lines
+ * @returns recorded lines
  */function expandItems(items,functionsById,depth=0){const lines=[];(items||[]).forEach(item=>{if(!isFunctionItem(item)){lines.push(item);return;}const fn=functionsById.get(item.functionId);if(!fn||depth>=MAX_DEPTH)return;const names=parameterNames(fn);const args=item.arguments||{};expandItems(fn.steps,functionsById,depth+1).forEach(line=>{lines.push({...line,value:replaceParameterReferences(line.value,names,name=>typeof args[name]==='string'?args[name]:null)});});});return lines;}/**
  * @param functions function definitions
  * @param roots items whose calls are in use
- * @returns {Object[]} the definitions reachable from the roots, directly or
- * through other definitions, in library order
+ * @returns the definitions reachable from the roots, directly or through
+ * other definitions, in library order
  */function reachableFunctions(functions,roots){const byId=indexFunctions(functions);const used=new Set();const visit=items=>(items||[]).forEach(item=>{if(!isFunctionItem(item)||used.has(item.functionId))return;const fn=byId.get(item.functionId);if(!fn)return;used.add(fn.id);visit(fn.steps);});visit(roots);return(functions||[]).filter(fn=>used.has(fn.id));}/**
  * @param fn a function definition
  * @param targetId a definition ID
  * @param functionsById definitions by ID
- * @returns {boolean} whether fn calls targetId, directly or indirectly
- */function callsFunction(fn,targetId,functionsById,depth=0){if(!fn||depth>=MAX_DEPTH)return false;return(fn.steps||[]).some(item=>isFunctionItem(item)&&(item.functionId===targetId||callsFunction(functionsById.get(item.functionId),targetId,functionsById,depth+1)));}/**
+ * @returns whether fn calls targetId, directly or indirectly
+ */function callsFunction(fn,targetId,functionsById,depth=0){if(!fn||depth>=MAX_DEPTH)return false;return(fn.steps||[]).some(item=>isFunctionItem(item)&&(item.functionId===targetId||callsFunction(functionsById.get(item.functionId),targetId,functionsById,depth+1)));}/** A function item saved before the library existed. */const isLegacyFunctionItem=item=>isFunctionItem(item)&&!item.functionId&&Array.isArray(item.steps);/**
  * Converts function items saved before the library existed (each holding its
  * own copy of its lines and parameter values) into a definition plus a call.
  *
  * @param items recording items
  * @param functions function definitions
- * @returns {{items: Object[], functions: Object[]}}
- */function migrateLegacyFunctions(items,functions){const library=(functions||[]).slice();const migrated=(items||[]).map(item=>{if(!isFunctionItem(item)||item.functionId||!Array.isArray(item.steps))return item;const args={};const parameters=(item.parameters||[]).map(({value,...parameter})=>{if(typeof value==='string')args[parameter.name]=value;return parameter;});library.push({id:item.id,name:item.name,description:item.description||'',parameters,steps:item.steps});return{type:'function',id:createId('call'),functionId:item.id,collapsed:!!item.collapsed,arguments:args};});return{items:migrated,functions:library};}// === Matching ===
+ */function migrateLegacyFunctions(items,functions){const library=(functions||[]).slice();const migrated=(items||[]).map(item=>{if(!isLegacyFunctionItem(item))return item;const args={};const parameters=(item.parameters||[]).map(({value,...parameter})=>{if(typeof value==='string')args[parameter.name]=value;return parameter;});library.push({id:item.id,name:item.name,description:item.description||'',parameters,steps:item.steps});return{type:'function',id:createId('call'),functionId:item.id,collapsed:!!item.collapsed,arguments:args};});return{items:migrated,functions:library};}// === Matching ===
 const escapeRegExp=text=>text.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');/**
  * Matches text against a template that may reference parameters.
  *
  * @param template the template, e.g. `label=$city`
  * @param text the text to match, e.g. `label=Paris`
  * @param names declared parameter names
- * @returns {Object|null} the referenced parameters' values, e.g.
- * `{city: 'Paris'}`, or null if the text does not fit the template
- */function matchTemplate(template,text,names){const source=typeof text==='string'?text:'';const segments=parseParameterReferences(template,names);const refs=segments.filter(s=>s.ref).map(s=>s.ref);const pattern=segments.map(s=>s.ref?'([\\s\\S]*?)':escapeRegExp(s.literal)).join('');const match=new RegExp(`^${pattern}$`).exec(source);if(!match)return null;const bindings={};for(let i=0;i<refs.length;i++){const value=match[i+1];if(refs[i]in bindings&&bindings[refs[i]]!==value)return null;bindings[refs[i]]=value;}return bindings;}const locatorsOf=target=>{if(Array.isArray(target)){return target.map(entry=>Array.isArray(entry)?entry[0]:entry).filter(locator=>typeof locator==='string'&&locator);}return typeof target==='string'&&target?[target]:[];};// Positions and generated IDs change between runs of the same form
+ * @returns the referenced parameters' values, e.g. `{city: 'Paris'}`, or
+ * null if the text does not fit the template
+ */function matchTemplate(template,text,names){const source=typeof text==='string'?text:'';const segments=parseParameterReferences(template,names);const refs=segments.flatMap(s=>s.ref===undefined?[]:[s.ref]);const pattern=segments.map(s=>s.ref!==undefined?'([\\s\\S]*?)':escapeRegExp(s.literal)).join('');const match=new RegExp(`^${pattern}$`).exec(source);if(!match)return null;const bindings={};for(let i=0;i<refs.length;i++){const value=match[i+1];if(refs[i]in bindings&&bindings[refs[i]]!==value)return null;bindings[refs[i]]=value;}return bindings;}const locatorsOf=target=>{if(Array.isArray(target)){return target.map(entry=>Array.isArray(entry)?entry[0]:entry).filter(locator=>typeof locator==='string'&&!!locator);}return typeof target==='string'&&target?[target]:[];};// Positions and generated IDs change between runs of the same form
 const normalizeLocator=locator=>locator.replace(/\d+/g,'#');/**
- * @returns {boolean} whether two recorded targets point at the same element:
- * they share a locator, or one that only differs in its numbers
+ * @returns whether two recorded targets point at the same element: they
+ * share a locator, or one that only differs in its numbers
  */function targetsSimilar(a,b){const first=locatorsOf(a);const second=locatorsOf(b);if(!first.length||!second.length)return first.length===second.length;if(first.some(locator=>second.includes(locator)))return true;const normalized=new Set(first.map(normalizeLocator));return second.some(locator=>normalized.has(normalizeLocator(locator)));}const mergeBindings=(into,from)=>{if(!from)return false;return Object.keys(from).every(name=>{if(name in into&&into[name]!==from[name])return false;into[name]=from[name];return true;});};/**
  * Matches recording items against a function's steps. Lines match when they
  * use the same command on a similar target and their value fits the step's
@@ -587,31 +584,27 @@ const normalizeLocator=locator=>locator.replace(/\d+/g,'#');/**
  * @param items recording items
  * @param templates the function's steps (or their expanded lines)
  * @param names the function's parameter names
- * @returns {Object|null} the parameter values the items imply, or null
- */function matchSequence(items,templates,names){if(!items.length||items.length!==templates.length)return null;const bindings={};for(let i=0;i<items.length;i++){const item=items[i];const template=templates[i];if(isFunctionItem(item)!==isFunctionItem(template))return null;if(isFunctionItem(item)){if(item.functionId!==template.functionId)return null;const args=item.arguments||{};const templateArgs=template.arguments||{};const ok=Object.keys(templateArgs).every(name=>mergeBindings(bindings,matchTemplate(templateArgs[name],args[name],names)));if(!ok)return null;}else{if(item.command!==template.command)return null;if(!targetsSimilar(item.target,template.target))return null;if(!mergeBindings(bindings,matchTemplate(template.value,item.value,names))){return null;}}}return bindings;}/**
+ * @returns the parameter values the items imply, or null
+ */function matchSequence(items,templates,names){if(!items.length||items.length!==templates.length)return null;const bindings={};for(let i=0;i<items.length;i++){const item=items[i];const template=templates[i];if(isFunctionItem(item)){if(!isFunctionItem(template))return null;if(item.functionId!==template.functionId)return null;const args=item.arguments||{};const templateArgs=template.arguments||{};const ok=Object.keys(templateArgs).every(name=>mergeBindings(bindings,matchTemplate(templateArgs[name],args[name],names)));if(!ok)return null;}else{if(isFunctionItem(template))return null;if(item.command!==template.command)return null;if(!targetsSimilar(item.target,template.target))return null;if(!mergeBindings(bindings,matchTemplate(template.value,item.value,names))){return null;}}}return bindings;}/**
  * Matches items against a function, either step for step or against the
  * lines its nested calls expand to.
  *
- * @returns {Object|null} the call's arguments, or null
+ * @returns the call's arguments, or null
  */function matchFunction(items,fn,functionsById){const names=parameterNames(fn);const direct=matchSequence(items,fn.steps||[],names);if(direct)return direct;if(!(fn.steps||[]).some(isFunctionItem))return null;return matchSequence(items,expandItems(fn.steps,functionsById),names);}const lengthsToTry=(fn,functionsById)=>{const lengths=new Set([(fn.steps||[]).length]);if((fn.steps||[]).some(isFunctionItem)){lengths.add(expandItems(fn.steps,functionsById).length);}return Array.from(lengths).filter(length=>length>=2);};/**
  * Finds the function the last recorded items are an instance of, preferring
  * the match covering the most items.
  *
  * @param items recording items
  * @param functions function definitions
- * @returns {{functionId: string, start: number, end: number, arguments: Object}|null}
- */function findTrailingMatch(items,functions){const byId=indexFunctions(functions);let best=null;(functions||[]).forEach(fn=>{lengthsToTry(fn,byId).forEach(length=>{if(length>items.length||best&&best.end-best.start+1>=length)return;const start=items.length-length;const args=matchFunction(items.slice(start),fn,byId);if(args)best={functionId:fn.id,start,end:items.length-1,arguments:args};});});return best;}/**
+ */function findTrailingMatch(items,functions){const byId=indexFunctions(functions);let best=null;(functions||[]).forEach(fn=>{lengthsToTry(fn,byId).forEach(length=>{const current=best;if(length>items.length||current&&current.end-current.start+1>=length)return;const start=items.length-length;const args=matchFunction(items.slice(start),fn,byId);if(args)best={functionId:fn.id,start,end:items.length-1,arguments:args};});});return best;}/**
  * Finds a function that the items in [start, end] are an instance of.
- *
- * @returns {{functionId: string, start: number, end: number, arguments: Object}|null}
  */function findRangeMatch(items,start,end,functions){const byId=indexFunctions(functions);const range=items.slice(start,end+1);for(const fn of functions||[]){const args=matchFunction(range,fn,byId);if(args)return{functionId:fn.id,start,end,arguments:args};}return null;}/**
  * Finds other places where a function's steps appear as top-level items.
  *
  * @param items recording items
  * @param fn the function definition
  * @param functions all function definitions
- * @returns {Array<{start: number, end: number, arguments: Object}>} in order,
- * not overlapping
+ * @returns matches in order, not overlapping
  */function findOccurrences(items,fn,functions){const byId=indexFunctions(functions);const found=[];const lengths=lengthsToTry(fn,byId);for(let start=0;start<items.length;start++){for(const length of lengths){if(start+length>items.length)continue;const args=matchFunction(items.slice(start,start+length),fn,byId);if(args){found.push({start,end:start+length-1,arguments:args});start+=length-1;break;}}}return found;}/**
  * Finds a sequence of function calls that keeps appearing in the same order
  * and is not already a function of its own, so it can be offered for
@@ -620,19 +613,59 @@ const normalizeLocator=locator=>locator.replace(/\d+/g,'#');/**
  * @param items recording items
  * @param functions function definitions
  * @param isDismissed called with a sequence's signature
- * @returns {{functionIds: string[], signature: string, count: number, start: number, end: number}|null}
- * the longest such sequence (then the most frequent); start/end are its last
- * occurrence
- */function findRepeatedCalls(items,functions,isDismissed=()=>false){const wrapped=new Set((functions||[]).filter(fn=>fn.steps.length>0&&fn.steps.every(isFunctionItem)).map(fn=>fn.steps.map(step=>step.functionId).join('>')));const starts=new Map();let runStart=-1;for(let i=0;i<=items.length;i++){if(i<items.length&&isFunctionItem(items[i])){if(runStart<0)runStart=i;continue;}if(runStart>=0){for(let length=2;length<=i-runStart;length++){for(let s=runStart;s+length<=i;s++){const key=items.slice(s,s+length).map(item=>item.functionId).join('>');if(!starts.has(key))starts.set(key,[]);starts.get(key).push(s);}}}runStart=-1;}let best=null;starts.forEach((positions,key)=>{const length=key.split('>').length;const separate=[];positions.forEach(position=>{if(!separate.length||position>=separate[separate.length-1]+length){separate.push(position);}});const signature=`wrap:${key}`;if(separate.length<2||wrapped.has(key)||isDismissed(signature))return;const last=separate[separate.length-1];const better=!best||length>best.functionIds.length||length===best.functionIds.length&&separate.length>best.count||length===best.functionIds.length&&separate.length===best.count&&last>best.start;if(better){best={functionIds:key.split('>'),signature,count:separate.length,start:last,end:last+length-1};}});return best;}/**
- * @returns {string} an identity for the items in [start, end], used to tell
- * whether they have changed since a suggestion was made
+ * @returns the longest such sequence (then the most frequent); start/end are
+ * its last occurrence
+ */function findRepeatedCalls(items,functions,isDismissed=()=>false){const wrapped=new Set((functions||[]).filter(fn=>fn.steps.length>0&&fn.steps.every(isFunctionItem)).map(fn=>fn.steps.map(step=>step.functionId).join('>')));const starts=new Map();let runStart=-1;for(let i=0;i<=items.length;i++){if(i<items.length&&isFunctionItem(items[i])){if(runStart<0)runStart=i;continue;}if(runStart>=0){for(let length=2;length<=i-runStart;length++){for(let s=runStart;s+length<=i;s++){const key=items.slice(s,s+length).map(item=>item.functionId).join('>');const positions=starts.get(key)||[];positions.push(s);starts.set(key,positions);}}}runStart=-1;}let best=null;starts.forEach((positions,key)=>{const length=key.split('>').length;const separate=[];positions.forEach(position=>{if(!separate.length||position>=separate[separate.length-1]+length){separate.push(position);}});const signature=`wrap:${key}`;if(separate.length<2||wrapped.has(key)||isDismissed(signature))return;const last=separate[separate.length-1];const current=best;const better=!current||length>current.functionIds.length||length===current.functionIds.length&&separate.length>current.count||length===current.functionIds.length&&separate.length===current.count&&last>current.start;if(better){best={functionIds:key.split('>'),signature,count:separate.length,start:last,end:last+length-1};}});return best;}/**
+ * @returns an identity for the items in [start, end], used to tell whether
+ * they have changed since a suggestion was made
  */function fingerprintRange(items,start,end){return JSON.stringify(items.slice(start,end+1).map(item=>isFunctionItem(item)?['f',item.functionId,item.arguments||{}]:[item.command,item.target,item.value]));}
 
 /***/ },
 
-/***/ "./common/ui-window.js"
+/***/ "./common/messages.ts"
+/*!****************************!*\
+  !*** ./common/messages.ts ***!
+  \****************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   addMessageListener: () => (/* binding */ addMessageListener),
+/* harmony export */   asMessage: () => (/* binding */ asMessage)
+/* harmony export */ });
+/* harmony import */ var webextension_polyfill__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! webextension-polyfill */ "../../../node_modules/webextension-polyfill/dist/browser-polyfill.js");
+/* harmony import */ var webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__WEBPACK_IMPORTED_MODULE_0__);
+// Copyright 2026 testMate
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//   http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+// Messages passed between the background, the content scripts and the UI.
+/**
+ * A message from a content script to the background. The recorder's messages
+ * are told apart by which flag is set, so every field is optional.
+ *//** A message from the background to a content script. *//** Options for starting a recording. *//** A request from the studio UI to the background. *//** The recording state reported by `status`. *//** The recording reported by `steps`. *//** A notification from the background to the studio UI. *//**
+ * Handles a runtime message. Returns true to answer later with
+ * sendResponse, a promise to answer with its value, or nothing.
+ *//**
+ * Adds a runtime message listener. The polyfill's types describe each way of
+ * answering as a separate listener type; ours may use any of them.
+ */function addMessageListener(handler){webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().runtime.onMessage.addListener(handler);}/** Reads a message as the given type when it is an object, otherwise null. */function asMessage(message){return message&&typeof message==='object'?message:null;}
+
+/***/ },
+
+/***/ "./common/ui-window.ts"
 /*!*****************************!*\
-  !*** ./common/ui-window.js ***!
+  !*** ./common/ui-window.ts ***!
   \*****************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -666,13 +699,12 @@ __webpack_require__.r(__webpack_exports__);
 // Size the background asks for when it opens the studio window for the
 // first time; afterwards it reuses the last size the page saved
 const UI_WINDOW_WIDTH=560;const UI_WINDOW_HEIGHT=640;// storage.local key for the last good window size, in windows-API units
-const UI_WINDOW_SIZE_KEY='tms:uiWindowSize';const MIN_SAVED_SIZE=200;const MAX_SAVED_SIZE=10000;/**
+const UI_WINDOW_SIZE_KEY='tms:uiWindowSize';const MIN_SAVED_SIZE=200;const MAX_SAVED_SIZE=10000;/** A width and height pair. *//**
  * Picks the size to open the studio window at: the saved size if it is
  * plausible, otherwise the default.
  *
  * @param saved the value stored under UI_WINDOW_SIZE_KEY, if any
- * @returns {{width: number, height: number}}
- */function windowSizeToOpen(saved){const isPlausible=value=>Number.isFinite(value)&&value>=MIN_SAVED_SIZE&&value<=MAX_SAVED_SIZE;if(saved&&isPlausible(saved.width)&&isPlausible(saved.height)){return{width:Math.round(saved.width),height:Math.round(saved.height)};}return{width:UI_WINDOW_WIDTH,height:UI_WINDOW_HEIGHT};}// Minimum visible page size (viewport) in CSS pixels, enforced by the page.
+ */function windowSizeToOpen(saved){const isPlausible=value=>typeof value==='number'&&Number.isFinite(value)&&value>=MIN_SAVED_SIZE&&value<=MAX_SAVED_SIZE;if(saved&&isPlausible(saved.width)&&isPlausible(saved.height)){return{width:Math.round(saved.width),height:Math.round(saved.height)};}return{width:UI_WINDOW_WIDTH,height:UI_WINDOW_HEIGHT};}// Minimum visible page size (viewport) in CSS pixels, enforced by the page.
 // The viewport is what matters: browsers reserve different, sometimes
 // large, amounts of the window for frames and (hidden) toolbars.
 const MIN_UI_VIEWPORT_WIDTH=540;const MIN_UI_VIEWPORT_HEIGHT=600;/**
@@ -681,15 +713,15 @@ const MIN_UI_VIEWPORT_WIDTH=540;const MIN_UI_VIEWPORT_HEIGHT=600;/**
  * missing amount, converted from CSS pixels to windows-API units using the
  * measured ratio (Chrome uses CSS pixels; Firefox can use device pixels).
  *
- * @param apiSize {{width: number, height: number}} size reported by
+ * @param apiSize size reported by
  * browser.windows for the window
- * @param outerSize {{width: number, height: number}} the window's outer size
+ * @param outerSize the window's outer size
  * in CSS pixels (window.outerWidth / outerHeight)
- * @param viewportSize {{width: number, height: number}} the page's viewport
+ * @param viewportSize the page's viewport
  * in CSS pixels (window.innerWidth / innerHeight)
- * @returns {{width: number, height: number}|null} the size to request, or
+ * @returns the size to request, or
  * null when the viewport is already big enough
- */function minimumWindowSize(apiSize,outerSize,viewportSize){const sizes=[apiSize,outerSize,viewportSize];if(sizes.some(size=>!size.width||!size.height))return null;const missingWidth=Math.max(0,MIN_UI_VIEWPORT_WIDTH-viewportSize.width);const missingHeight=Math.max(0,MIN_UI_VIEWPORT_HEIGHT-viewportSize.height);if(!missingWidth&&!missingHeight)return null;const scaleX=apiSize.width/outerSize.width;const scaleY=apiSize.height/outerSize.height;return{width:Math.ceil(apiSize.width+missingWidth*scaleX),height:Math.ceil(apiSize.height+missingHeight*scaleY)};}
+ */function minimumWindowSize(apiSize,outerSize,viewportSize){const sizes=[apiSize,outerSize,viewportSize];if(sizes.some(size=>!size.width||!size.height))return null;const apiWidth=apiSize.width;const apiHeight=apiSize.height;const missingWidth=Math.max(0,MIN_UI_VIEWPORT_WIDTH-viewportSize.width);const missingHeight=Math.max(0,MIN_UI_VIEWPORT_HEIGHT-viewportSize.height);if(!missingWidth&&!missingHeight)return null;const scaleX=apiWidth/outerSize.width;const scaleY=apiHeight/outerSize.height;return{width:Math.ceil(apiWidth+missingWidth*scaleX),height:Math.ceil(apiHeight+missingHeight*scaleY)};}
 
 /***/ },
 
@@ -6472,19 +6504,20 @@ var __webpack_exports__ = {};
 (() => {
 "use strict";
 /*!*****************************!*\
-  !*** ./background/index.js ***!
+  !*** ./background/index.ts ***!
   \*****************************/
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var engine_io_client__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! engine.io-client */ "../../../node_modules/engine.io-client/lib/index.js");
 /* harmony import */ var engine_io_client__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(engine_io_client__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var webextension_polyfill__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! webextension-polyfill */ "../../../node_modules/webextension-polyfill/dist/browser-polyfill.js");
 /* harmony import */ var webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(webextension_polyfill__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _recorder__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./recorder */ "./background/recorder.js");
-/* harmony import */ var _window_session__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./window-session */ "./background/window-session.js");
-/* harmony import */ var _select__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./select */ "./background/select.js");
-/* harmony import */ var _suggestion_engine__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./suggestion-engine */ "./background/suggestion-engine.js");
-/* harmony import */ var _common_function_model__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../common/function-model */ "./common/function-model.js");
-/* harmony import */ var _common_ui_window__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../common/ui-window */ "./common/ui-window.js");
+/* harmony import */ var _recorder__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./recorder */ "./background/recorder.ts");
+/* harmony import */ var _window_session__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./window-session */ "./background/window-session.ts");
+/* harmony import */ var _select__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./select */ "./background/select.ts");
+/* harmony import */ var _suggestion_engine__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./suggestion-engine */ "./background/suggestion-engine.ts");
+/* harmony import */ var _common_function_model__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../common/function-model */ "./common/function-model.ts");
+/* harmony import */ var _common_ui_window__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../common/ui-window */ "./common/ui-window.ts");
+/* harmony import */ var _common_messages__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../common/messages */ "./common/messages.ts");
 // Licensed to the Software Freedom Conservancy (SFC) under one
 // or more contributor license agreements.  See the NOTICE file
 // distributed with this work for additional information
@@ -6507,10 +6540,10 @@ __webpack_require__.r(__webpack_exports__);
 // The original code is copyright its Selenium IDE authors, as stated
 // above. Changes and new code are copyright 2026 testMate. Both are
 // licensed under the Apache License, Version 2.0.
-const STORAGE_KEY='tms:studioState';let socket=null;let socketListenersReady=false;const windowSession=new _window_session__WEBPACK_IMPORTED_MODULE_3__["default"]();const recordedSteps=[];// The recording's function library (definitions that recorded items call)
-const functionLibrary=[];const suggestions=new _suggestion_engine__WEBPACK_IMPORTED_MODULE_5__["default"]();let activeSessionId=null;let isRecording=false;let isPaused=false;let uiWindowId=null;function getSocket(){if(!socket){// WebSocket only: the default polling transport falls back to JSONP,
+/** The engine.io socket; readyState is missing from its type definitions. *//** A message from the socket server. *//** The studio's state as saved in storage. */const STORAGE_KEY='tms:studioState';let socket=null;let socketListenersReady=false;const windowSession=new _window_session__WEBPACK_IMPORTED_MODULE_3__["default"]();const recordedSteps=[];// The recording's function library (definitions that recorded items call)
+const functionLibrary=[];const suggestions=new _suggestion_engine__WEBPACK_IMPORTED_MODULE_5__["default"]();let activeSessionId=null;let isRecording=false;let isPaused=false;let uiWindowId=null;const errorMessage=error=>error&&error.message?error.message:String(error);function getSocket(){if(!socket){// WebSocket only: the default polling transport falls back to JSONP,
 // which needs `document` and breaks in Chrome's MV3 service worker.
-socket=engine_io_client__WEBPACK_IMPORTED_MODULE_0___default()(globalThis.socketUrl||'ws://localhost:4445',{transports:['websocket']});}if(!socketListenersReady){socketListenersReady=true;socket.on('open',()=>{socket.on('message',data=>{const{type,payload}=JSON.parse(data);if(type==='attach'){attach(payload);}else if(type==='detach'){detach();}else if(type==='select'){selectElement(payload.sessionId,payload.windowName).then(result=>{return socket.send(JSON.stringify({type:'select',payload:{result}}));}).catch(error=>{return socket.send(JSON.stringify({type:'select',payload:{error:true,message:error.message}}));});}else if(type==='cancelSelect'){(0,_select__WEBPACK_IMPORTED_MODULE_4__.cancelSelect)();}});});}return socket;}// === State Persistence ===
+socket=engine_io_client__WEBPACK_IMPORTED_MODULE_0___default()(globalThis.socketUrl||'ws://localhost:4445',{transports:['websocket']});}const current=socket;if(!socketListenersReady){socketListenersReady=true;current.on('open',()=>{current.on('message',data=>{const{type,payload}=JSON.parse(String(data));if(type==='attach'){attach(payload);}else if(type==='detach'){detach();}else if(type==='select'){selectElement(payload.sessionId,payload.windowName).then(result=>{return current.send(JSON.stringify({type:'select',payload:{result}}));}).catch(error=>{return current.send(JSON.stringify({type:'select',payload:{error:true,message:errorMessage(error)}}));});}else if(type==='cancelSelect'){(0,_select__WEBPACK_IMPORTED_MODULE_4__.cancelSelect)();}});});}return current;}// === State Persistence ===
 const snapshotState=()=>({recordedSteps:recordedSteps.slice(),functions:functionLibrary.slice(),suggestions:suggestions.serialize(),activeSessionId,isPaused,isRecording,uiWindowId,hasRecorded:!!globalThis.hasRecorded,// Which windows/tabs belong to the recording; only meaningful until the
 // browser restarts, so only restored from session storage
 recorder:globalThis.recorder?globalThis.recorder.serialize():undefined,windowSession:windowSession.serialize()});// Session storage survives the background being unloaded when idle (Chrome's
@@ -6521,7 +6554,7 @@ async function syncSessionState(){try{await webextension_polyfill__WEBPACK_IMPOR
 async function persistState(){try{await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().storage.local.set({[STORAGE_KEY]:snapshotState()});}catch(e){// best-effort
 }await syncSessionState();}async function clearSavedState(){try{await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().storage.local.remove(STORAGE_KEY);}catch(e){// best-effort
 }await syncSessionState();}/**
- * @returns {Promise<{saved: Object, fromSession: boolean}>} the saved state
+ * @returns the saved state (as stored, so possibly from an older version)
  * and whether it came from session storage (i.e. the browser has not
  * restarted since it was saved)
  */async function readSavedState(){try{const sessionResult=await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().storage.session.get(STORAGE_KEY);if(sessionResult[STORAGE_KEY]){return{saved:sessionResult[STORAGE_KEY],fromSession:true};}}catch(e){// fall through to local storage
@@ -6529,41 +6562,43 @@ async function persistState(){try{await webextension_polyfill__WEBPACK_IMPORTED_
 const migrated=(0,_common_function_model__WEBPACK_IMPORTED_MODULE_6__.migrateLegacyFunctions)(saved.recordedSteps,Array.isArray(saved.functions)?saved.functions:[]);recordedSteps.unshift(...migrated.items);functionLibrary.unshift(...migrated.functions);suggestions.restore(saved.suggestions);activeSessionId=saved.activeSessionId||null;isPaused=saved.isPaused||false;isRecording=saved.isRecording||false;uiWindowId=saved.uiWindowId||null;if(fromSession){// The background was unloaded mid-session: reattach to the recording
 globalThis.hasRecorded=!!saved.hasRecorded;windowSession.restore(saved.windowSession);globalThis.recorder.restore(saved.recorder);}await syncSessionState();notifyUiUpdate('restore');}catch(e){// best-effort
 }}// Restore any previously saved state on startup; message handlers wait on it
-const stateRestored=restoreState();const notifyUiUpdate=reason=>{webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().runtime.sendMessage({tmsStudioEvent:'updated',reason}).catch(()=>{});};const record=(command,target,value,insertBeforeLastCommand,context)=>{if(isPaused)return;globalThis.hasRecorded=true;const payload={type:'record',payload:{command,target,value,insertBeforeLastCommand}};// Field context is studio-only; the socket payload keeps its existing shape
-const sanitizedContext=sanitizeContext(context);recordedSteps.push(sanitizedContext?{...payload.payload,context:sanitizedContext}:payload.payload);suggestions.afterRecord(recordedSteps,functionLibrary);syncSessionState();notifyUiUpdate('record');if(getSocket()&&getSocket().readyState==='open'){return getSocket().send(JSON.stringify(payload));}};const recordOpensWindow=windowHandleName=>{const payload={type:'recordOpensWindow',payload:{windowHandleName}};if(getSocket()&&getSocket().readyState==='open'){return getSocket().send(JSON.stringify(payload));}};const hasRecorded=()=>globalThis.hasRecorded;globalThis.recorder=new _recorder__WEBPACK_IMPORTED_MODULE_2__["default"](windowSession,record,recordOpensWindow,hasRecorded);globalThis.recorder.waitUntilRestored(stateRestored);const attach=({sessionId,hasRecorded:hasRecordedFlag=false})=>{globalThis.hasRecorded=hasRecordedFlag;activeSessionId=sessionId;isRecording=true;isPaused=false;notifyUiUpdate('attach');return globalThis.recorder.attach(sessionId).finally(syncSessionState);};const detach=()=>{isRecording=false;isPaused=false;activeSessionId=null;notifyUiUpdate('detach');return globalThis.recorder.detach().finally(syncSessionState);};const normalizeUrl=rawUrl=>{if(!rawUrl||!rawUrl.trim())return'about:blank';const trimmed=rawUrl.trim();if(/^https?:\/\//i.test(trimmed)||/^about:/i.test(trimmed)){return trimmed;}return`https://${trimmed}`;};const clearSiteData=async rawUrl=>{if(!(webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().browsingData)||typeof (webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().browsingData).remove!=='function'){return{ok:false,error:'browsingData API is unavailable.'};}const normalizedUrl=normalizeUrl(rawUrl);let hostname;let origin;try{const parsed=new URL(normalizedUrl);origin=parsed.origin;hostname=parsed.hostname;}catch(error){return{ok:false,error:`Invalid URL for clearing site data: ${rawUrl}`};}try{const dataToRemove={cookies:true,indexedDB:true,localStorage:true};const hostnameCandidates=new Set();const addHostname=value=>{if(!value||value==='localhost')return;hostnameCandidates.add(value);};addHostname(hostname);if(hostname.startsWith('www.')){addHostname(hostname.slice(4));}else{addHostname(`www.${hostname}`);}const parts=hostname.split('.').filter(Boolean);if(parts.length>=2){addHostname(parts.slice(-2).join('.'));}const originCandidates=new Set([origin]);hostnameCandidates.forEach(host=>{originCandidates.add(`https://${host}`);originCandidates.add(`http://${host}`);});try{await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().browsingData.remove({since:0,hostnames:Array.from(hostnameCandidates)},dataToRemove);}catch(hostnamesError){await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().browsingData.remove({since:0,origins:Array.from(originCandidates)},dataToRemove);}if(typeof (webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().browsingData).removeCache==='function'){await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().browsingData.removeCache({since:0});}else{await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().browsingData.remove({since:0},{cache:true});}return{ok:true};}catch(error){return{ok:false,error:error&&error.message?error.message:String(error)};}};const waitForTabReady=tabId=>new Promise(resolve=>{let done=false;const timeout=setTimeout(()=>{if(done)return;done=true;webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().tabs.onUpdated.removeListener(listener);resolve();},5000);const listener=(updatedTabId,changeInfo)=>{if(updatedTabId!==tabId)return;if(changeInfo.status==='complete'){if(done)return;done=true;clearTimeout(timeout);webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().tabs.onUpdated.removeListener(listener);resolve();}};webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().tabs.onUpdated.addListener(listener);});const startRecording=async(url,sessionIdOverride,options={})=>{const sessionId=sessionIdOverride||`tms-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`;const startUrl=normalizeUrl(url);const startHostname=(()=>{try{return new URL(startUrl).hostname;}catch(e){return null;}})();if(options.clearSiteData===true){const preClearResult=await clearSiteData(startUrl);if(!preClearResult.ok){return preClearResult;}}const createOptions={url:startUrl,type:'normal',focused:true,state:'maximized'};const win=await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().windows.create(createOptions);const tabs=await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().tabs.query({windowId:win.id,active:true});const tab=tabs[0];if(!tab){return{ok:false,error:'No active tab found in new window.'};}await waitForTabReady(tab.id);if(options.clearSiteData===true){const liveTab=await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().tabs.get(tab.id);const finalUrl=liveTab&&liveTab.url?liveTab.url:startUrl;let finalHostname;try{finalHostname=new URL(finalUrl).hostname;}catch(e){finalHostname=null;}if(finalHostname&&finalHostname!==startHostname){const postClearResult=await clearSiteData(finalUrl);if(!postClearResult.ok){return postClearResult;}await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().tabs.reload(tab.id,{bypassCache:true});await waitForTabReady(tab.id);}}globalThis.hasRecorded=false;// Each recording starts fresh; functions are scoped to the current
+const stateRestored=restoreState();const notifyUiUpdate=reason=>{const event={tmsStudioEvent:'updated',reason};webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().runtime.sendMessage(event).catch(()=>{});};const record=(command,target,value,insertBeforeLastCommand,context)=>{if(isPaused)return;globalThis.hasRecorded=true;const payload={type:'record',payload:{command,target,value,insertBeforeLastCommand}};// Field context is studio-only; the socket payload keeps its existing shape
+const sanitizedContext=sanitizeContext(context);recordedSteps.push(sanitizedContext?{...payload.payload,context:sanitizedContext}:payload.payload);suggestions.afterRecord(recordedSteps,functionLibrary);syncSessionState();notifyUiUpdate('record');if(getSocket()&&getSocket().readyState==='open'){getSocket().send(JSON.stringify(payload));}};const recordOpensWindow=windowHandleName=>{const payload={type:'recordOpensWindow',payload:{windowHandleName}};if(getSocket()&&getSocket().readyState==='open'){getSocket().send(JSON.stringify(payload));}};const hasRecorded=()=>!!globalThis.hasRecorded;globalThis.recorder=new _recorder__WEBPACK_IMPORTED_MODULE_2__["default"](windowSession,record,recordOpensWindow,hasRecorded);globalThis.recorder.waitUntilRestored(stateRestored);const attach=({sessionId,hasRecorded:hasRecordedFlag=false})=>{globalThis.hasRecorded=hasRecordedFlag;activeSessionId=sessionId;isRecording=true;isPaused=false;notifyUiUpdate('attach');return globalThis.recorder.attach(sessionId).finally(syncSessionState);};const detach=()=>{isRecording=false;isPaused=false;activeSessionId=null;notifyUiUpdate('detach');return globalThis.recorder.detach().finally(syncSessionState);};const normalizeUrl=rawUrl=>{if(!rawUrl||!rawUrl.trim())return'about:blank';const trimmed=rawUrl.trim();if(/^https?:\/\//i.test(trimmed)||/^about:/i.test(trimmed)){return trimmed;}return`https://${trimmed}`;};const clearSiteData=async rawUrl=>{if(!(webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().browsingData)||typeof (webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().browsingData).remove!=='function'){return{ok:false,error:'browsingData API is unavailable.'};}const normalizedUrl=normalizeUrl(rawUrl);let hostname;let origin;try{const parsed=new URL(normalizedUrl);origin=parsed.origin;hostname=parsed.hostname;}catch(error){return{ok:false,error:`Invalid URL for clearing site data: ${rawUrl}`};}try{const dataToRemove={cookies:true,indexedDB:true,localStorage:true};const hostnameCandidates=new Set();const addHostname=value=>{if(!value||value==='localhost')return;hostnameCandidates.add(value);};addHostname(hostname);if(hostname.startsWith('www.')){addHostname(hostname.slice(4));}else{addHostname(`www.${hostname}`);}const parts=hostname.split('.').filter(Boolean);if(parts.length>=2){addHostname(parts.slice(-2).join('.'));}const originCandidates=new Set([origin]);hostnameCandidates.forEach(host=>{originCandidates.add(`https://${host}`);originCandidates.add(`http://${host}`);});try{await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().browsingData.remove({since:0,hostnames:Array.from(hostnameCandidates)},dataToRemove);}catch(hostnamesError){// Chromium takes origins instead of hostnames; the polyfill's types
+// only describe Firefox's options
+const byOrigin={since:0,origins:Array.from(originCandidates)};await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().browsingData.remove(byOrigin,dataToRemove);}if(typeof (webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().browsingData).removeCache==='function'){await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().browsingData.removeCache({since:0});}else{await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().browsingData.remove({since:0},{cache:true});}return{ok:true};}catch(error){return{ok:false,error:errorMessage(error)};}};const waitForTabReady=tabId=>new Promise(resolve=>{let done=false;const timeout=setTimeout(()=>{if(done)return;done=true;webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().tabs.onUpdated.removeListener(listener);resolve();},5000);const listener=(updatedTabId,changeInfo)=>{if(updatedTabId!==tabId)return;if(changeInfo.status==='complete'){if(done)return;done=true;clearTimeout(timeout);webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().tabs.onUpdated.removeListener(listener);resolve();}};webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().tabs.onUpdated.addListener(listener);});const startRecording=async(url,sessionIdOverride,options={})=>{const sessionId=sessionIdOverride||`tms-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`;const startUrl=normalizeUrl(url);const startHostname=(()=>{try{return new URL(startUrl).hostname;}catch(e){return null;}})();if(options.clearSiteData===true){const preClearResult=await clearSiteData(startUrl);if(!preClearResult.ok){return preClearResult;}}const win=await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().windows.create({url:startUrl,type:'normal',focused:true,state:'maximized'});const tabs=await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().tabs.query({windowId:win.id,active:true});const tab=tabs[0];if(!tab||tab.id===undefined){return{ok:false,error:'No active tab found in new window.'};}const tabId=tab.id;await waitForTabReady(tabId);if(options.clearSiteData===true){const liveTab=await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().tabs.get(tabId);const finalUrl=liveTab&&liveTab.url?liveTab.url:startUrl;let finalHostname;try{finalHostname=new URL(finalUrl).hostname;}catch(e){finalHostname=null;}if(finalHostname&&finalHostname!==startHostname){const postClearResult=await clearSiteData(finalUrl);if(!postClearResult.ok){return postClearResult;}await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().tabs.reload(tabId,{bypassCache:true});await waitForTabReady(tabId);}}globalThis.hasRecorded=false;// Each recording starts fresh; functions are scoped to the current
 // recording until the WebUI provides a project function library
 resetRecording();// attachWithTab is a no-op while still attached, which would leave the new
 // window unregistered and its lines ignored
-if(globalThis.recorder.attached)await globalThis.recorder.detach();activeSessionId=sessionId;isRecording=true;isPaused=false;await globalThis.recorder.attachWithTab(sessionId,tab);record('open',[[startUrl]],'');return{ok:true,sessionId};};const pauseRecording=()=>{if(!isRecording){return{ok:false,error:'Cannot pause when recording is not active.'};}isPaused=true;persistState();notifyUiUpdate('pause');return{ok:true,isPaused};};const resumeRecording=()=>{if(!isRecording){return{ok:false,error:'Cannot resume when recording is not active.'};}isPaused=false;clearSavedState();notifyUiUpdate('resume');return{ok:true,isPaused};};const status=()=>({ok:true,isRecording,isPaused,sessionId:activeSessionId,count:recordedSteps.length});const steps=()=>({ok:true,steps:recordedSteps.slice(),functions:functionLibrary.slice(),suggestion:suggestions.suggestion});const resetRecording=()=>{recordedSteps.length=0;functionLibrary.length=0;suggestions.reset();};const clear=()=>{resetRecording();clearSavedState();notifyUiUpdate('clear');return{ok:true};};const CONTEXT_STRING_FIELDS=['fieldName','fieldType','autocomplete','label','step','groupKey','groupLabel','groupKind'];/**
+if(globalThis.recorder.attached)await globalThis.recorder.detach();activeSessionId=sessionId;isRecording=true;isPaused=false;await globalThis.recorder.attachWithTab(sessionId,tab);record('open',[[startUrl]],'');return{ok:true,sessionId};};const pauseRecording=()=>{if(!isRecording){return{ok:false,error:'Cannot pause when recording is not active.'};}isPaused=true;persistState();notifyUiUpdate('pause');return{ok:true,isPaused};};const resumeRecording=()=>{if(!isRecording){return{ok:false,error:'Cannot resume when recording is not active.'};}isPaused=false;clearSavedState();notifyUiUpdate('resume');return{ok:true,isPaused};};const status=()=>({ok:true,isRecording,isPaused,sessionId:activeSessionId,count:recordedSteps.length});const steps=()=>({ok:true,steps:recordedSteps.slice(),functions:functionLibrary.slice(),suggestion:suggestions.suggestion});const resetRecording=()=>{recordedSteps.length=0;functionLibrary.length=0;suggestions.reset();};const clear=()=>{resetRecording();clearSavedState();notifyUiUpdate('clear');return{ok:true};};const CONTEXT_STRING_FIELDS=['fieldName','fieldType','autocomplete','label','step','groupKey','groupLabel','groupKind'];const CONTEXT_BOOLEAN_FIELDS=['isFillable','isButton','submitsForm'];/** Something received from another part of the extension, not yet checked. */const isObject=value=>!!value&&typeof value==='object';/**
  * Keeps only the known field-context properties recorded by the content
- * script (see content/form-context.js).
+ * script (see content/form-context.ts).
  *
  * @param context the context received with a recorded line
- * @returns {Object|undefined}
- */function sanitizeContext(context){if(!context||typeof context!=='object')return undefined;const sanitized={};CONTEXT_STRING_FIELDS.forEach(field=>{if(typeof context[field]==='string'&&context[field])sanitized[field]=context[field];});['isFillable','isButton','submitsForm'].forEach(field=>{if(typeof context[field]==='boolean')sanitized[field]=context[field];});return Object.keys(sanitized).length?sanitized:undefined;}const sanitizeStep=step=>{if(!step||typeof step.command!=='string')return null;const sanitized={command:step.command,target:step.target,value:step.value,insertBeforeLastCommand:step.insertBeforeLastCommand};const context=sanitizeContext(step.context);if(context)sanitized.context=context;return sanitized;};const sanitizeParameter=parameter=>{if(!parameter||typeof parameter.name!=='string')return null;const sanitized={name:parameter.name};if(typeof parameter.type==='string'&&parameter.type)sanitized.type=parameter.type;return sanitized;};const sanitizeArguments=args=>{const sanitized={};if(!args||typeof args!=='object')return sanitized;Object.keys(args).forEach(name=>{if(typeof args[name]==='string')sanitized[name]=args[name];});return sanitized;};/**
+ */function sanitizeContext(context){if(!isObject(context))return undefined;const sanitized={};CONTEXT_STRING_FIELDS.forEach(field=>{const value=context[field];if(typeof value==='string'&&value)sanitized[field]=value;});CONTEXT_BOOLEAN_FIELDS.forEach(field=>{const value=context[field];if(typeof value==='boolean')sanitized[field]=value;});return Object.keys(sanitized).length?sanitized:undefined;}const sanitizeStep=step=>{if(!isObject(step)||typeof step.command!=='string')return null;const sanitized={command:step.command,// Kept as received: the UI only sends back lines it got from here
+target:step.target,value:step.value,insertBeforeLastCommand:step.insertBeforeLastCommand};const context=sanitizeContext(step.context);if(context)sanitized.context=context;return sanitized;};const sanitizeParameter=parameter=>{if(!isObject(parameter)||typeof parameter.name!=='string')return null;const sanitized={name:parameter.name};if(typeof parameter.type==='string'&&parameter.type)sanitized.type=parameter.type;return sanitized;};const sanitizeArguments=args=>{const sanitized={};if(!isObject(args))return sanitized;Object.keys(args).forEach(name=>{const value=args[name];if(typeof value==='string')sanitized[name]=value;});return sanitized;};const isPresent=value=>value!==null;/**
  * Normalizes a recording item: either a recorded line or a call to a
  * function in the library, { type: 'function', id, functionId, collapsed,
  * arguments }.
  *
  * @param item the item received from the UI
- * @returns {Object|null} the sanitized item, or null if it is invalid
+ * @returns the sanitized item, or null if it is invalid
  */const sanitizeItem=item=>{if(!(0,_common_function_model__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item))return sanitizeStep(item);if(typeof item.id!=='string'||typeof item.functionId!=='string')return null;return{type:'function',id:item.id,functionId:item.functionId,collapsed:!!item.collapsed,arguments:sanitizeArguments(item.arguments)};};/**
  * Normalizes a function definition: { id, name, description, parameters,
  * steps }, whose steps may call other functions.
  *
  * @param fn the definition received from the UI
- * @returns {Object|null}
- */const sanitizeFunction=fn=>{if(!fn||typeof fn.id!=='string'||typeof fn.name!=='string')return null;return{id:fn.id,name:fn.name,description:typeof fn.description==='string'?fn.description:'',parameters:(Array.isArray(fn.parameters)?fn.parameters:[]).map(sanitizeParameter).filter(Boolean),steps:(Array.isArray(fn.steps)?fn.steps:[]).map(sanitizeItem).filter(Boolean)};};const replaceSteps=(nextSteps,nextFunctions)=>{if(!Array.isArray(nextSteps)){return{ok:false,error:'Steps payload must be an array.'};}// Older UIs send function groups that hold their own lines
-const migrated=(0,_common_function_model__WEBPACK_IMPORTED_MODULE_6__.migrateLegacyFunctions)(nextSteps,Array.isArray(nextFunctions)?nextFunctions:functionLibrary);const library=migrated.functions.map(sanitizeFunction).filter(Boolean);functionLibrary.length=0;functionLibrary.push(...library);recordedSteps.length=0;migrated.items.forEach(item=>{const sanitized=sanitizeItem(item);if(sanitized)recordedSteps.push(sanitized);});suggestions.afterReplace(recordedSteps,functionLibrary);persistState();notifyUiUpdate('replaceSteps');return{ok:true,...steps()};};const resolveSuggestion=(id,outcome)=>{if(suggestions.resolve(id,outcome)){syncSessionState();notifyUiUpdate('suggestion');}return{ok:true};};// === Form commits (TMD-11) ===
+ */const sanitizeFunction=fn=>{if(!isObject(fn)||typeof fn.id!=='string'||typeof fn.name!=='string')return null;return{id:fn.id,name:fn.name,description:typeof fn.description==='string'?fn.description:'',parameters:(Array.isArray(fn.parameters)?fn.parameters:[]).map(sanitizeParameter).filter(isPresent),steps:(Array.isArray(fn.steps)?fn.steps:[]).map(sanitizeItem).filter(isPresent)};};const replaceSteps=(nextSteps,nextFunctions)=>{if(!Array.isArray(nextSteps)){return{ok:false,error:'Steps payload must be an array.'};}// Older UIs send function groups that hold their own lines
+const migrated=(0,_common_function_model__WEBPACK_IMPORTED_MODULE_6__.migrateLegacyFunctions)(nextSteps,Array.isArray(nextFunctions)?nextFunctions:functionLibrary);const library=migrated.functions.map(sanitizeFunction).filter(isPresent);functionLibrary.length=0;functionLibrary.push(...library);recordedSteps.length=0;migrated.items.forEach(item=>{const sanitized=sanitizeItem(item);if(sanitized)recordedSteps.push(sanitized);});suggestions.afterReplace(recordedSteps,functionLibrary);persistState();notifyUiUpdate('replaceSteps');return steps();};const resolveSuggestion=(id,outcome)=>{if(suggestions.resolve(id,outcome)){syncSessionState();notifyUiUpdate('suggestion');}return{ok:true};};// === Form commits (TMD-11) ===
 // Lets the commit's own click/Enter line arrive before the run is examined
 const COMMIT_SETTLE_MS=300;const onFormCommit=(tabId,trigger,groupKey)=>{stateRestored.then(()=>{if(!isRecording||isPaused)return;if(!globalThis.recorder.doesTabBelongToRecording(tabId))return;setTimeout(()=>{if(!isRecording||isPaused)return;if(suggestions.afterCommit(recordedSteps,functionLibrary,{trigger,groupKey})){syncSessionState();notifyUiUpdate('suggestion');}},COMMIT_SETTLE_MS);});};// Registered synchronously so a navigation can wake the background
-webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().runtime.onMessage.addListener((message,sender)=>{if(!message||!message.formCommit||!sender||!sender.tab)return;onFormCommit(sender.tab.id,message.trigger,typeof message.groupKey==='string'?message.groupKey:undefined);});// The frame the latest field was filled in. A form inside a frame (e.g. an
+(0,_common_messages__WEBPACK_IMPORTED_MODULE_8__.addMessageListener)((rawMessage,sender)=>{const message=(0,_common_messages__WEBPACK_IMPORTED_MODULE_8__.asMessage)(rawMessage);if(!message||!message.formCommit||!sender||!sender.tab||sender.tab.id===undefined){return;}onFormCommit(sender.tab.id,message.trigger,typeof message.groupKey==='string'?message.groupKey:undefined);});// The frame the latest field was filled in. A form inside a frame (e.g. an
 // HTML preview) navigates only that frame when submitted. Other frames, such
 // as ads, are ignored.
-let lastFillFrame=null;webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().runtime.onMessage.addListener((message,sender)=>{if(!message||typeof message.command!=='string'||!sender||!sender.tab)return;if(message.context&&message.context.isFillable===true){lastFillFrame={tabId:sender.tab.id,frameId:sender.frameId};}});const onNavigation=details=>{if(details.transitionType==='reload')return;const isFillFrame=lastFillFrame&&lastFillFrame.tabId===details.tabId&&lastFillFrame.frameId===details.frameId;if(details.frameId!==0&&!isFillFrame)return;onFormCommit(details.tabId,'navigation');};if((webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().webNavigation)){webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().webNavigation.onCommitted.addListener(onNavigation);webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().webNavigation.onHistoryStateUpdated.addListener(onNavigation);}const openUiWindow=async()=>{if(uiWindowId){try{await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().windows.update(uiWindowId,{focused:true});return;}catch(e){uiWindowId=null;}}// Reuse the last size the studio page saved, so the window opens at a size
+let lastFillFrame=null;(0,_common_messages__WEBPACK_IMPORTED_MODULE_8__.addMessageListener)((rawMessage,sender)=>{const message=(0,_common_messages__WEBPACK_IMPORTED_MODULE_8__.asMessage)(rawMessage);if(!message||typeof message.command!=='string'||!sender||!sender.tab)return;if(message.context&&message.context.isFillable===true){lastFillFrame={tabId:sender.tab.id,frameId:sender.frameId};}});const onNavigation=details=>{if(details.transitionType==='reload')return;const isFillFrame=lastFillFrame&&lastFillFrame.tabId===details.tabId&&lastFillFrame.frameId===details.frameId;if(details.frameId!==0&&!isFillFrame)return;onFormCommit(details.tabId,'navigation');};if((webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().webNavigation)){webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().webNavigation.onCommitted.addListener(onNavigation);webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().webNavigation.onHistoryStateUpdated.addListener(onNavigation);}const openUiWindow=async()=>{if(uiWindowId){try{await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().windows.update(uiWindowId,{focused:true});return;}catch(e){uiWindowId=null;}}// Reuse the last size the studio page saved, so the window opens at a size
 // that already fits instead of visibly resizing after it loads
-let saved;try{saved=(await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().storage.local.get(_common_ui_window__WEBPACK_IMPORTED_MODULE_7__.UI_WINDOW_SIZE_KEY))[_common_ui_window__WEBPACK_IMPORTED_MODULE_7__.UI_WINDOW_SIZE_KEY];}catch(e){// fall back to the default size
-}const win=await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().windows.create({url:webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().runtime.getURL('ui.html'),type:'popup',...(0,_common_ui_window__WEBPACK_IMPORTED_MODULE_7__.windowSizeToOpen)(saved)});uiWindowId=win.id;syncSessionState();};if((webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().windows).onRemoved&&typeof (webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().windows).onRemoved.addListener==='function'){webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().windows.onRemoved.addListener(windowId=>{if(windowId===uiWindowId){uiWindowId=null;syncSessionState();}});}webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().action.onClicked.addListener(()=>{openUiWindow();});const selectElement=async(sessionId,windowName)=>{let tab;Object.keys(windowSession.openedTabIds[sessionId]).forEach(tabId=>{if(windowSession.openedTabIds[sessionId][tabId]===windowName){tab=tabId;}});if(!tab){throw new Error(`'${windowName}' does not exists in session '${sessionId}'`);}return await (0,_select__WEBPACK_IMPORTED_MODULE_4__.select)(parseInt(tab));};webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().runtime.onMessage.addListener(message=>{if(!message||!message.tmsStudio)return;return stateRestored.then(()=>handleStudioMessage(message));});const handleStudioMessage=message=>{if(message.tmsStudio==='start'){return startRecording(message.url,message.sessionId,{clearSiteData:message.clearSiteData===true}).catch(err=>({ok:false,error:err&&err.message?err.message:String(err)}));}if(message.tmsStudio==='stop'){return detach().then(()=>({ok:true})).catch(err=>({ok:false,error:err&&err.message?err.message:String(err)}));}if(message.tmsStudio==='pause'){return Promise.resolve(pauseRecording());}if(message.tmsStudio==='resume'){return Promise.resolve(resumeRecording());}if(message.tmsStudio==='status'){return Promise.resolve(status());}if(message.tmsStudio==='steps'){return Promise.resolve(steps());}if(message.tmsStudio==='clear'){return Promise.resolve(clear());}if(message.tmsStudio==='replaceSteps'){return Promise.resolve(replaceSteps(message.steps,message.functions));}if(message.tmsStudio==='resolveSuggestion'){return Promise.resolve(resolveSuggestion(message.id,message.outcome));}if(message.tmsStudio==='clearSiteData'){return clearSiteData(message.url);}};globalThis.tmsApi={start:startRecording,stop:()=>detach().then(()=>({ok:true})),pause:pauseRecording,resume:resumeRecording,status,steps,clear,clearSiteData,replaceSteps,resolveSuggestion};
+let saved;try{const stored=(await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().storage.local.get(_common_ui_window__WEBPACK_IMPORTED_MODULE_7__.UI_WINDOW_SIZE_KEY))[_common_ui_window__WEBPACK_IMPORTED_MODULE_7__.UI_WINDOW_SIZE_KEY];if(isObject(stored))saved=stored;}catch(e){// fall back to the default size
+}const win=await webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().windows.create({url:webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().runtime.getURL('ui.html'),type:'popup',...(0,_common_ui_window__WEBPACK_IMPORTED_MODULE_7__.windowSizeToOpen)(saved)});uiWindowId=win.id??null;syncSessionState();};if((webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().windows).onRemoved&&typeof (webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().windows).onRemoved.addListener==='function'){webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().windows.onRemoved.addListener(windowId=>{if(windowId===uiWindowId){uiWindowId=null;syncSessionState();}});}webextension_polyfill__WEBPACK_IMPORTED_MODULE_1___default().action.onClicked.addListener(()=>{openUiWindow();});const selectElement=async(sessionId,windowName)=>{let tab;const sessionTabs=windowSession.openedTabIds[sessionId]||{};Object.keys(sessionTabs).forEach(tabId=>{if(sessionTabs[Number(tabId)]===windowName){tab=tabId;}});if(!tab){throw new Error(`'${windowName}' does not exists in session '${sessionId}'`);}return await (0,_select__WEBPACK_IMPORTED_MODULE_4__.select)(parseInt(tab));};(0,_common_messages__WEBPACK_IMPORTED_MODULE_8__.addMessageListener)(rawMessage=>{const message=(0,_common_messages__WEBPACK_IMPORTED_MODULE_8__.asMessage)(rawMessage);if(!message||!message.tmsStudio)return;// The UI sends only the requests StudioRequest describes
+return stateRestored.then(()=>handleStudioMessage(message));});const handleStudioMessage=message=>{switch(message.tmsStudio){case'start':return startRecording(message.url,message.sessionId,{clearSiteData:message.clearSiteData===true}).catch(err=>({ok:false,error:errorMessage(err)}));case'stop':return detach().then(()=>({ok:true})).catch(err=>({ok:false,error:errorMessage(err)}));case'pause':return Promise.resolve(pauseRecording());case'resume':return Promise.resolve(resumeRecording());case'status':return Promise.resolve(status());case'steps':return Promise.resolve(steps());case'clear':return Promise.resolve(clear());case'replaceSteps':return Promise.resolve(replaceSteps(message.steps,message.functions));case'resolveSuggestion':return Promise.resolve(resolveSuggestion(message.id,message.outcome));case'clearSiteData':return clearSiteData(message.url);}};const api={start:startRecording,stop:()=>detach().then(()=>({ok:true})),pause:pauseRecording,resume:resumeRecording,status,steps,clear,clearSiteData,replaceSteps,resolveSuggestion};globalThis.tmsApi=api;
 })();
 
 /******/ 	return __webpack_exports__;

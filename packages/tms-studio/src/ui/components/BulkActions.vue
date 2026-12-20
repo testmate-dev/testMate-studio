@@ -75,8 +75,12 @@
   </div>
 </template>
 
-<script>
-export default {
+<script lang="ts">
+import { defineComponent } from 'vue'
+import type { PropType } from 'vue'
+import type { Icons } from '../types'
+
+export default defineComponent({
   emits: ['delete-selected', 'copy-selected', 'cut-selected', 'create-function', 'paste-click', 'hide'],
   props: {
     showBulkBar: { type: Boolean, required: true },
@@ -85,7 +89,7 @@ export default {
     createFunctionTitle: { type: String, required: true },
     copiedStepsCount: { type: Number, required: true },
     isPasteMode: { type: Boolean, required: true },
-    icons: { type: Object, required: true },
+    icons: { type: Object as PropType<Icons>, required: true },
   },
-}
+})
 </script>

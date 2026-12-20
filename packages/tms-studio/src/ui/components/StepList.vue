@@ -87,7 +87,7 @@
                 class="function-name"
                 title="Double-click to rename"
                 @dblclick="startRename(item)"
-                >{{ index + 1 }}. {{ definitionOf(item).name }}</span
+                >{{ index + 1 }}. {{ definitionOf(item)?.name }}</span
               >(<template v-for="(text, parameterIndex) in callParameters(item)" :key="parameterIndex"
                 ><template v-if="parameterIndex > 0">, </template
                 ><span
@@ -146,10 +146,10 @@
 
       <CallArguments
         v-if="isFunctionItem(item) && isEditingArguments(item)"
-        :key="argumentEditor.token"
-        :fn="definitionOf(item)"
+        :key="argumentEditor?.token"
+        :fn="definitionOf(item)!"
         :values="item.arguments || {}"
-        :focus-index="argumentEditor.focusIndex"
+        :focus-index="argumentEditor?.focusIndex"
         @save="$emit('save-arguments', item._uiId, $event)"
         @cancel="$emit('cancel-arguments')"
       />
@@ -203,8 +203,9 @@
   </div>
 </template>
 
-<script>
-import { computed, nextTick, ref } from 'vue'
+<script lang="ts">
+import { computed, defineComponent, nextTick, ref } from 'vue'
+import type { PropType } from 'vue'
 import {
   bindArguments,
   formatSignature,
@@ -214,83 +215,98 @@ import {
 } from '../utils/function-utils'
 import CallArguments from './CallArguments.vue'
 import InsertMenu from './InsertMenu.vue'
+import type {
+  CallArguments as ArgumentValues,
+  FunctionCall,
+  FunctionDefinition,
+  Suggestion,
+} from '../../common/types'
+import type { ArgumentEditorState, CallRow, Icons, StepTextFunction, UiCall, UiItem } from '../types'
+
+/** A call as shown in the list: top-level calls and nested rows have a UI ID. */
+type ListedCall = FunctionCall & { _uiId?: string }
 
 const MAX_NESTING = 20
 
-export default {
+export default defineComponent({
   components: { CallArguments, InsertMenu },
-  emits: [
-    'toggle-select',
-    'delete-step',
-    'drag-start',
-    'paste-insert',
-    'toggle-collapse',
-    'edit-function',
-    'rename-function',
-    'accept-suggestion',
-    'dismiss-suggestion',
-    'insert-function',
-    'edit-arguments',
-    'save-arguments',
-    'cancel-arguments',
-  ],
+  emits: {
+    'toggle-select': (_stepId: string, _extendRange: boolean) => true,
+    'delete-step': (_stepId: string) => true,
+    'drag-start': (_event: MouseEvent, _stepId: string) => true,
+    'paste-insert': (_stepId: string, _position: 'before' | 'after') => true,
+    'toggle-collapse': (_callId: string) => true,
+    'edit-function': (_callId: string) => true,
+    'rename-function': (_callId: string, _name: string) => true,
+    'accept-suggestion': (_action: 'create' | 'use') => true,
+    'dismiss-suggestion': () => true,
+    'insert-function': (_functionId: string) => true,
+    'edit-arguments': (_callId: string, _focusIndex?: number) => true,
+    'save-arguments': (_callId: string, _args: ArgumentValues) => true,
+    'cancel-arguments': () => true,
+  },
   props: {
-    steps: { type: Array, required: true },
-    selectedStepIds: { type: Object, required: true },
+    steps: { type: Array as PropType<UiItem[]>, required: true },
+    selectedStepIds: { type: Object as PropType<Set<string>>, required: true },
     hasSelectedSteps: { type: Boolean, required: true },
     isPasteMode: { type: Boolean, required: true },
-    draggingStepId: { type: String, default: null },
-    icons: { type: Object, required: true },
-    stepText: { type: Function, required: true },
+    draggingStepId: { type: String as PropType<string | null>, default: null },
+    icons: { type: Object as PropType<Icons>, required: true },
+    stepText: { type: Function as PropType<StepTextFunction>, required: true },
     // the recording's function library
-    functions: { type: Array, default: () => [] },
+    functions: { type: Array as PropType<FunctionDefinition[]>, default: () => [] },
     // the current "make this a function" suggestion, if any
-    suggestion: { type: Object, default: null },
+    suggestion: { type: Object as PropType<Suggestion | null>, default: null },
     // the call whose values are being entered: { callId, focusIndex, token }
-    argumentEditor: { type: Object, default: null },
+    argumentEditor: { type: Object as PropType<ArgumentEditorState | null>, default: null },
   },
   setup(props, { emit }) {
     const functionsById = computed(() => new Map(props.functions.map(fn => [fn.id, fn])))
 
-    const definitionOf = call => functionsById.value.get(call.functionId)
+    const definitionOf = (call: ListedCall) => functionsById.value.get(call.functionId)
 
-    const callSignature = call => {
+    const callSignature = (call: ListedCall) => {
       const fn = definitionOf(call)
       return fn ? formatSignature(fn, call.arguments || {}) : 'Missing function'
     }
 
-    const callParameters = call => signatureParameters(definitionOf(call), call.arguments || {})
+    const callParameters = (call: ListedCall) => {
+      const fn = definitionOf(call)
+      // Only shown for calls whose function exists
+      return fn ? signatureParameters(fn, call.arguments || {}) : []
+    }
 
-    const hasValue = (call, parameterIndex) => {
-      const parameter = definitionOf(call).parameters[parameterIndex]
+    const hasValue = (call: ListedCall, parameterIndex: number) => {
+      const parameter = definitionOf(call)?.parameters[parameterIndex]
+      if (!parameter) return false
       const value = (call.arguments || {})[parameter.name]
       return typeof value === 'string' && value !== ''
     }
 
-    const isEditingArguments = call =>
+    const isEditingArguments = (call: ListedCall) =>
       !!props.argumentEditor &&
       props.argumentEditor.callId === call._uiId &&
-      !!definitionOf(call) &&
-      definitionOf(call).parameters.length > 0
+      (definitionOf(call)?.parameters.length ?? 0) > 0
 
-    const onInsertFunction = functionId => emit('insert-function', functionId)
+    const onInsertFunction = (functionId: string) => emit('insert-function', functionId)
 
-    const lineCount = call => {
+    const lineCount = (call: ListedCall) => {
       const fn = definitionOf(call)
       return fn ? fn.steps.length : 0
     }
 
-    const functionName = functionId => {
+    const functionName = (functionId: string | undefined) => {
+      if (functionId === undefined) return 'function'
       const fn = functionsById.value.get(functionId)
       return fn ? fn.name : 'function'
     }
 
     // The lines under a call, including the lines of functions it calls,
     // numbered N.x, N.x.y, …, with `$name` replaced by the call's values
-    const callRows = (call, label, depth = 0) => {
+    const callRows = (call: ListedCall, label: string | number, depth = 0): CallRow[] => {
       const fn = definitionOf(call)
       if (!fn || depth >= MAX_NESTING) return []
-      const rows = []
+      const rows: CallRow[] = []
       fn.steps.forEach((definitionStep, index) => {
         const step = bindArguments(definitionStep, fn, call.arguments || {})
         const childLabel = `${label}.${index + 1}`
@@ -305,7 +321,7 @@ export default {
       return rows
     }
 
-    const isSuggested = index =>
+    const isSuggested = (index: number) =>
       !!props.suggestion && index >= props.suggestion.start && index <= props.suggestion.end
 
     const suggestionText = computed(() => {
@@ -319,18 +335,18 @@ export default {
         return `${range} repeat ${functionName(current.functionId)}. Use it here?`
       }
       if (current.kind === 'wrap') {
-        const names = current.functionIds.map(functionName).join(' → ')
+        const names = (current.functionIds || []).map(functionName).join(' → ')
         return `${names} appear together ${current.count} times. Wrap them in one function?`
       }
       return `${range} look like a form. Turn them into a function?`
     })
 
-    const renamingId = ref(null)
+    const renamingId = ref<string | null>(null)
     const renameValue = ref('')
     const renameInvalid = ref(false)
-    const renameInput = ref(null)
+    const renameInput = ref<HTMLInputElement | HTMLInputElement[] | null>(null)
 
-    const startRename = async item => {
+    const startRename = async (item: UiCall) => {
       const fn = definitionOf(item)
       if (!fn) return
       renamingId.value = item._uiId
@@ -368,7 +384,7 @@ export default {
     }
 
     // Shift-click would otherwise extend the page's text selection
-    const preventShiftTextSelection = event => {
+    const preventShiftTextSelection = (event: MouseEvent) => {
       if (event.shiftKey) event.preventDefault()
     }
 
@@ -396,5 +412,5 @@ export default {
       suggestionText,
     }
   },
-}
+})
 </script>

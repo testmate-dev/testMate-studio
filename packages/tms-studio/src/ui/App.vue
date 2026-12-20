@@ -88,15 +88,15 @@
     :initial-description="functionModal.description"
     :initial-parameters="functionModal.parameters"
     :note="functionModal.note"
-    :validate="functionModal.validate"
+    :validate="functionModal.validate ?? undefined"
     :icons="icons"
     @cancel="closeFunctionModal"
     @save="saveFunctionModal"
   />
 </template>
 
-<script>
-import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
+<script lang="ts">
+import { computed, defineComponent, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { icon } from '@fortawesome/fontawesome-svg-core'
 import { faTrashCan, faCopy } from '@fortawesome/free-regular-svg-icons'
 import {
@@ -120,6 +120,22 @@ import {
   suggestParameters,
 } from './utils/function-utils'
 import { findOccurrences, reachableFunctions } from '../common/function-model'
+import type { Bindings } from '../common/function-model'
+import type {
+  CallArguments,
+  FunctionDefinition,
+  RecordedLine,
+  RecordingItem,
+  Suggestion,
+} from '../common/types'
+import type {
+  ArgumentEditorState,
+  FunctionModalState,
+  FunctionModalValue,
+  ModalParameter,
+  UiCall,
+  UiItem,
+} from './types'
 import RecorderHeader from './components/RecorderHeader.vue'
 import RecorderControls from './components/RecorderControls.vue'
 import BulkActions from './components/BulkActions.vue'
@@ -127,7 +143,7 @@ import StepList from './components/StepList.vue'
 import StartModal from './components/StartModal.vue'
 import FunctionModal from './components/FunctionModal.vue'
 
-export default {
+export default defineComponent({
   components: {
     RecorderHeader,
     RecorderControls,
@@ -144,39 +160,37 @@ export default {
     const clearSiteData = ref(true)
     const confirmStartDisabled = ref(false)
     const status = reactive({ isRecording: false, isPaused: false })
-    const uiSteps = ref([])
+    const uiSteps = ref<UiItem[]>([])
     // The recording's function library; items call these definitions
-    const functions = ref([])
-    const suggestion = ref(null)
-    const selectedStepIds = reactive(new Set())
-    const copiedSteps = ref([])
-    const copiedSourceStepIds = reactive(new Set())
+    const functions = ref<FunctionDefinition[]>([])
+    const suggestion = ref<Suggestion | null>(null)
+    const selectedStepIds = reactive(new Set<string>())
+    const copiedSteps = ref<RecordingItem[]>([])
+    const copiedSourceStepIds = reactive(new Set<string>())
     const isPasteMode = ref(false)
     const isBulkActionsHidden = ref(false)
     const stepIdCounter = ref(1)
-    const draggingStepId = ref(null)
+    const draggingStepId = ref<string | null>(null)
     const dragStartOrder = ref('')
     const isDragging = ref(false)
-    const functionModal = reactive({
+    const functionModal = reactive<FunctionModalState>({
       show: false,
       mode: 'create',
-      // edit: the call being edited
       functionId: null,
       name: '',
       description: '',
       parameters: [],
       note: '',
       validate: null,
-      // create: the suggestion that opened the modal, if any
       source: null,
     })
     // The call whose parameter values are being entered (TMD-14)
-    const argumentEditor = ref(null)
+    const argumentEditor = ref<ArgumentEditorState | null>(null)
     let argumentEditorToken = 0
-    let selectionAnchorId = null
-    let pendingClientY = null
-    let moveRafId = null
-    let removeUpdateListener = null
+    let selectionAnchorId: string | null = null
+    let pendingClientY: number | null = null
+    let moveRafId: number | null = null
+    let removeUpdateListener: (() => void) | null = null
 
     const icons = {
       trash: icon(faTrashCan).html.join(''),
@@ -207,7 +221,7 @@ export default {
       isPasteMode.value = false
     }
 
-    const stepKey = step =>
+    const stepKey = (step: RecordedLine) =>
       JSON.stringify([
         step.command,
         step.target,
@@ -217,8 +231,8 @@ export default {
 
     const functionsById = computed(() => new Map(functions.value.map(fn => [fn.id, fn])))
 
-    const assignUiIds = items => {
-      const reusableIds = new Map()
+    const assignUiIds = (items: RecordingItem[]): UiItem[] => {
+      const reusableIds = new Map<string, string[]>()
       uiSteps.value.forEach(item => {
         if (isFunctionItem(item)) return
         const key = stepKey(item)
@@ -226,17 +240,17 @@ export default {
         existing.push(item._uiId)
         reusableIds.set(key, existing)
       })
-      return items.map(item => {
+      return items.map((item): UiItem => {
         if (isFunctionItem(item)) return { ...item, _uiId: item.id }
         const key = stepKey(item)
         const existing = reusableIds.get(key) || []
-        const uiId = existing.length > 0 ? existing.shift() : `step-${stepIdCounter.value++}`
+        const uiId = existing.shift() ?? `step-${stepIdCounter.value++}`
         reusableIds.set(key, existing)
         return { ...item, _uiId: uiId }
       })
     }
 
-    const stepText = (step, label) => {
+    const stepText = (step: RecordedLine, label: string) => {
       const target = Array.isArray(step.target)
         ? step.target.map(t => t[0]).join(' | ')
         : step.target
@@ -244,8 +258,8 @@ export default {
       return `${label}. ${step.command} ${target || ''}${value}`.trim()
     }
 
-    const serializeStep = step => {
-      const serialized = {
+    const serializeStep = (step: RecordedLine): RecordedLine => {
+      const serialized: RecordedLine = {
         command: step.command,
         target: step.target,
         value: step.value,
@@ -255,7 +269,7 @@ export default {
       return serialized
     }
 
-    const serializeItem = item => {
+    const serializeItem = (item: RecordingItem): RecordingItem => {
       if (!isFunctionItem(item)) return serializeStep(item)
       return {
         type: 'function',
@@ -266,7 +280,7 @@ export default {
       }
     }
 
-    const serializeFunction = fn => ({
+    const serializeFunction = (fn: FunctionDefinition): FunctionDefinition => ({
       id: fn.id,
       name: fn.name,
       description: fn.description || '',
@@ -275,15 +289,15 @@ export default {
     })
 
     // Gives a copied item fresh IDs so pasting it twice yields distinct items
-    const instantiateItem = item => {
+    const instantiateItem = (item: RecordingItem): UiItem => {
       if (!isFunctionItem(item)) return { ...item, _uiId: `step-${stepIdCounter.value++}` }
       const id = createCallId()
-      return { ...serializeItem(item), id, _uiId: id }
+      return { ...(serializeItem(item) as UiCall), id, _uiId: id }
     }
 
     const serializeSteps = () => uiSteps.value.map(serializeItem)
 
-    const indexByStepId = stepId => uiSteps.value.findIndex(step => step._uiId === stepId)
+    const indexByStepId = (stepId: string) => uiSteps.value.findIndex(step => step._uiId === stepId)
     const syncSelectionWithSteps = () => {
       const ids = new Set(uiSteps.value.map(s => s._uiId))
       Array.from(selectedStepIds).forEach(id => {
@@ -297,7 +311,7 @@ export default {
       if (!statusRes || statusRes.ok === false) return
       status.isRecording = !!statusRes.isRecording
       status.isPaused = !!statusRes.isPaused
-      if (stepsRes && stepsRes.ok !== false && !isDragging.value) {
+      if (stepsRes && stepsRes.ok && !isDragging.value) {
         uiSteps.value = assignUiIds(stepsRes.steps)
         functions.value = stepsRes.functions || []
         suggestion.value = stepsRes.suggestion || null
@@ -313,8 +327,8 @@ export default {
         ...copiedSteps.value,
       ]).map(serializeFunction)
       const result = await callBg('replaceSteps', serializeSteps(), library)
-      if (!result || result.ok === false) {
-        alert((result && result.error) || 'Failed to save steps.')
+      if (!result || !result.ok) {
+        alert((result && !result.ok && result.error) || 'Failed to save steps.')
         return false
       }
       await refresh()
@@ -341,7 +355,7 @@ export default {
       const result = await callBg('start', url, undefined, clearSiteData.value)
       confirmStartDisabled.value = false
       if (!result || result.ok !== true) {
-        alert((result && result.error) || 'Failed to start recording.')
+        alert((result && !result.ok && result.error) || 'Failed to start recording.')
         return
       }
       closeModal()
@@ -367,7 +381,7 @@ export default {
       await refresh()
     }
 
-    const removeStepById = async stepId => {
+    const removeStepById = async (stepId: string) => {
       const index = indexByStepId(stepId)
       if (index < 0 || isDragging.value) return
       const prev = uiSteps.value.slice()
@@ -382,7 +396,7 @@ export default {
      * every item between the previously clicked item and this one is set to
      * the clicked item's new state.
      */
-    const toggleStepSelection = (stepId, extendRange = false) => {
+    const toggleStepSelection = (stepId: string, extendRange = false) => {
       const targetIndex = indexByStepId(stepId)
       const anchorIndex =
         extendRange && selectionAnchorId ? indexByStepId(selectionAnchorId) : -1
@@ -443,7 +457,7 @@ export default {
       }
     }
 
-    const insertCopiedSteps = async (targetStepId, position) => {
+    const insertCopiedSteps = async (targetStepId: string, position: 'before' | 'after') => {
       const targetIndex = indexByStepId(targetStepId)
       if (targetIndex < 0 || copiedSteps.value.length === 0) return
       const prev = uiSteps.value.slice()
@@ -479,20 +493,26 @@ export default {
       return null
     })
 
-    const findCall = callId =>
-      uiSteps.value.find(item => isFunctionItem(item) && item._uiId === callId)
+    const findCall = (callId: string) =>
+      uiSteps.value.find(
+        (item): item is UiCall => isFunctionItem(item) && item._uiId === callId
+      )
 
-    const updateCall = async (callId, changes) => {
+    const updateCall = async (callId: string, changes: Partial<UiCall>) => {
       const prev = uiSteps.value
       uiSteps.value = uiSteps.value.map(item =>
-        item._uiId === callId ? { ...item, ...changes } : item
+        item._uiId === callId && isFunctionItem(item) ? { ...item, ...changes } : item
       )
       const ok = await persistSteps()
       if (!ok) uiSteps.value = prev
     }
 
     // Replaces items [start, end] with calls; ranges must not overlap
-    const replaceRangesWithCalls = (items, ranges, functionId) => {
+    const replaceRangesWithCalls = (
+      items: UiItem[],
+      ranges: Array<{ start: number; end: number; arguments?: Bindings }>,
+      functionId: string
+    ): UiItem[] => {
       const next = items.slice()
       ranges
         .slice()
@@ -511,7 +531,11 @@ export default {
       return next
     }
 
-    const createFunctionFromSelection = async ({ name, description, parameters }) => {
+    const createFunctionFromSelection = async ({
+      name,
+      description,
+      parameters,
+    }: FunctionModalValue) => {
       if (createFunctionBlocker.value) return
       const prevSteps = uiSteps.value
       const prevFunctions = functions.value
@@ -521,11 +545,11 @@ export default {
         uiSteps.value.slice(start, start + count).map(serializeItem),
         parameters
       )
-      const args = {}
+      const args: CallArguments = {}
       linked.parameters.forEach(parameter => {
         if (typeof parameter.value === 'string') args[parameter.name] = parameter.value
       })
-      const fn = {
+      const fn: FunctionDefinition = {
         id: createFunctionId(),
         name,
         description: description || '',
@@ -542,7 +566,8 @@ export default {
       if (functionModal.source && functionModal.source.kind === 'wrap') {
         next = replaceRangesWithCalls(next, findOccurrences(next, fn, nextFunctions), fn.id)
       }
-      const createdCall = next[start]
+      // replaceRangesWithCalls put the new call at the selection's start
+      const createdCall = next[start] as UiCall
       functions.value = nextFunctions
       uiSteps.value = next
       selectedStepIds.clear()
@@ -557,14 +582,16 @@ export default {
       openArgumentEditor(createdCall.id)
     }
 
-    const openCreateFunctionModal = (options = {}) => {
+    const openCreateFunctionModal = (
+      options: { name?: string; note?: string; source?: Suggestion } = {}
+    ) => {
       if (createFunctionBlocker.value) return
       const start = selectedIndices.value[0]
       const selectedSteps = selectedIndices.value.map(index => uiSteps.value[index])
       // The new function takes the first selected row's number, so its lines
       // will be numbered start.1, start.2, …
       const parameters = suggestParameters(selectedSteps, functionsById.value).map(
-        suggestion => ({
+        (suggestion): ModalParameter => ({
           name: suggestion.name,
           type: suggestion.type,
           link: {
@@ -591,7 +618,7 @@ export default {
       })
     }
 
-    const countUses = functionId =>
+    const countUses = (functionId: string) =>
       [...uiSteps.value, ...functions.value.flatMap(fn => fn.steps)].filter(
         item => isFunctionItem(item) && item.functionId === functionId
       ).length
@@ -602,7 +629,7 @@ export default {
       copied: copiedSteps.value,
     })
 
-    const openEditFunctionModal = callId => {
+    const openEditFunctionModal = (callId: string) => {
       const call = findCall(callId)
       const fn = call && functionsById.value.get(call.functionId)
       if (!fn) return
@@ -621,9 +648,9 @@ export default {
         })),
         note:
           uses > 1 ? `${fn.name} is used ${uses} times; changes apply to every use.` : '',
-        validate: value => {
+        validate: (value: FunctionModalValue) => {
           const result = editFunctionDefinition(definitionState(), fn.id, value)
-          return result.error ? [result.error] : []
+          return 'error' in result ? [result.error] : []
         },
         source: null,
       })
@@ -633,16 +660,17 @@ export default {
       functionModal.show = false
     }
 
-    const editFunction = async (callId, value) => {
-      const call = findCall(callId)
+    const editFunction = async (callId: string | null, value: FunctionModalValue) => {
+      const call = callId === null ? undefined : findCall(callId)
       if (!call) return
       const result = editFunctionDefinition(definitionState(), call.functionId, value)
-      if (result.error) {
+      if ('error' in result) {
         alert(result.error)
         return
       }
       const prev = { ...definitionState() }
-      uiSteps.value = result.items
+      // The edit keeps every item's UI ID
+      uiSteps.value = result.items as UiItem[]
       functions.value = result.functions
       copiedSteps.value = result.copied
       const ok = await persistSteps()
@@ -653,7 +681,7 @@ export default {
       }
     }
 
-    const saveFunctionModal = async value => {
+    const saveFunctionModal = async (value: FunctionModalValue) => {
       closeFunctionModal()
       if (functionModal.mode === 'create') {
         await createFunctionFromSelection(value)
@@ -662,13 +690,13 @@ export default {
       }
     }
 
-    const toggleFunctionCollapsed = async callId => {
+    const toggleFunctionCollapsed = async (callId: string) => {
       const call = findCall(callId)
       if (!call) return
       await updateCall(callId, { collapsed: !call.collapsed })
     }
 
-    const renameFunction = async (callId, name) => {
+    const renameFunction = async (callId: string, name: string) => {
       const call = findCall(callId)
       if (!call || !functionsById.value.has(call.functionId)) return
       const prev = functions.value
@@ -681,7 +709,7 @@ export default {
 
     // === Inserting functions and entering values (TMD-14) ===
 
-    const openArgumentEditor = (callId, focusIndex = 0) => {
+    const openArgumentEditor = (callId: string, focusIndex = 0) => {
       const call = findCall(callId)
       const fn = call && functionsById.value.get(call.functionId)
       if (!fn || fn.parameters.length === 0) {
@@ -699,12 +727,12 @@ export default {
       argumentEditor.value = null
     }
 
-    const sameArguments = (a, b) => {
+    const sameArguments = (a: CallArguments, b: CallArguments) => {
       const keys = Object.keys(a)
       return keys.length === Object.keys(b).length && keys.every(key => a[key] === b[key])
     }
 
-    const saveArguments = async (callId, args) => {
+    const saveArguments = async (callId: string, args: CallArguments) => {
       if (argumentEditor.value && argumentEditor.value.callId === callId) closeArgumentEditor()
       const call = findCall(callId)
       if (!call || sameArguments(call.arguments || {}, args)) return
@@ -712,7 +740,7 @@ export default {
     }
 
     // Adds a call to the end of the steps, then asks for its values
-    const insertFunction = async functionId => {
+    const insertFunction = async (functionId: string) => {
       if (!functionsById.value.has(functionId)) return
       const id = createCallId()
       const prev = uiSteps.value
@@ -730,15 +758,15 @@ export default {
 
     // === Suggestions (TMD-11 / TMD-12) ===
 
-    const selectRange = (start, end) => {
+    const selectRange = (start: number, end: number) => {
       selectedStepIds.clear()
       uiSteps.value.slice(start, end + 1).forEach(item => selectedStepIds.add(item._uiId))
       selectionAnchorId = null
       isBulkActionsHidden.value = false
     }
 
-    const wrapName = functionIds => {
-      const names = functionIds.map(id => (functionsById.value.get(id) || {}).name || '')
+    const wrapName = (functionIds: string[]) => {
+      const names = functionIds.map(id => functionsById.value.get(id)?.name || '')
       if (names.some(name => !name) || names.length > 3) return ''
       return names
         .map((name, index) =>
@@ -751,11 +779,11 @@ export default {
      * @param action 'create' (form / wrap, or a match added as a new
      * function) or 'use' (replace a match with the existing function)
      */
-    const acceptSuggestion = async action => {
+    const acceptSuggestion = async (action: 'create' | 'use') => {
       const current = suggestion.value
       if (!current) return
       if (current.end >= uiSteps.value.length) return
-      if (current.kind === 'match' && action === 'use') {
+      if (current.kind === 'match' && action === 'use' && current.functionId) {
         const prev = uiSteps.value
         uiSteps.value = replaceRangesWithCalls(uiSteps.value, [current], current.functionId)
         selectedStepIds.clear()
@@ -766,7 +794,7 @@ export default {
       selectRange(current.start, current.end)
       if (current.kind === 'wrap') {
         openCreateFunctionModal({
-          name: wrapName(current.functionIds),
+          name: wrapName(current.functionIds || []),
           note: `These calls appear ${current.count} times; every place will use the new function.`,
           source: current,
         })
@@ -783,7 +811,7 @@ export default {
       await refresh()
     }
 
-    const moveStep = (fromIndex, toIndex) => {
+    const moveStep = (fromIndex: number, toIndex: number) => {
       if (
         fromIndex < 0 ||
         toIndex < 0 ||
@@ -798,7 +826,7 @@ export default {
       return true
     }
 
-    const getDropIndex = clientY => {
+    const getDropIndex = (clientY: number) => {
       // Top-level items only; a function block moves as one unit
       const rows = Array.from(document.querySelectorAll('.steps > .step-item'))
       for (let i = 0; i < rows.length; i += 1) {
@@ -808,19 +836,19 @@ export default {
       return Math.max(rows.length - 1, 0)
     }
 
-    const processDragMove = clientY => {
+    const processDragMove = (clientY: number) => {
       if (!isDragging.value || !draggingStepId.value) return
       const from = indexByStepId(draggingStepId.value)
       const to = getDropIndex(clientY)
       moveStep(from, to)
     }
 
-    const onDragMove = event => {
+    const onDragMove = (event: MouseEvent) => {
       pendingClientY = event.clientY
       if (moveRafId) return
       moveRafId = requestAnimationFrame(() => {
         moveRafId = null
-        processDragMove(pendingClientY)
+        if (pendingClientY !== null) processDragMove(pendingClientY)
       })
     }
 
@@ -835,7 +863,7 @@ export default {
       if (changed) await persistSteps()
     }
 
-    const startDrag = (event, stepId) => {
+    const startDrag = (event: MouseEvent, stepId: string) => {
       if (event.button !== 0 || isPasteMode.value) return
       event.preventDefault()
       isDragging.value = true
@@ -911,5 +939,5 @@ export default {
       renameFunction,
     }
   },
-}
+})
 </script>

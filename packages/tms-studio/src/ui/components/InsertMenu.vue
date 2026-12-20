@@ -58,7 +58,7 @@
         spellcheck="false"
         role="combobox"
         aria-autocomplete="list"
-        :aria-activedescendant="matches.length ? optionId(activeIndex) : null"
+        :aria-activedescendant="matches.length ? optionId(activeIndex) : undefined"
         @keydown.down.prevent="move(1)"
         @keydown.up.prevent="move(-1)"
         @keydown.enter.prevent="choose(activeIndex)"
@@ -90,27 +90,32 @@
   </div>
 </template>
 
-<script>
-import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
+<script lang="ts">
+import { computed, defineComponent, nextTick, onUnmounted, ref, watch } from 'vue'
+import type { PropType } from 'vue'
 import { formatSignature } from '../utils/function-utils'
+import type { FunctionDefinition } from '../../common/types'
+import type { Icons } from '../types'
 
 /**
  * The green + under the steps (TMD-14): New line (not available yet) or
  * Function, which lists the recording's functions to insert one.
  */
-export default {
-  emits: ['insert-function'],
+export default defineComponent({
+  emits: {
+    'insert-function': (_functionId: string) => true,
+  },
   props: {
-    functions: { type: Array, default: () => [] },
-    icons: { type: Object, required: true },
+    functions: { type: Array as PropType<FunctionDefinition[]>, default: () => [] },
+    icons: { type: Object as PropType<Icons>, required: true },
   },
   setup(props, { emit }) {
-    const root = ref(null)
-    const searchInput = ref(null)
-    const functionOption = ref(null)
-    const list = ref(null)
+    const root = ref<HTMLElement | null>(null)
+    const searchInput = ref<HTMLInputElement | null>(null)
+    const functionOption = ref<HTMLElement | null>(null)
+    const list = ref<HTMLElement | null>(null)
     // null (closed), 'menu' or 'functions'
-    const view = ref(null)
+    const view = ref<'menu' | 'functions' | null>(null)
     const query = ref('')
     const activeIndex = ref(0)
 
@@ -131,19 +136,19 @@ export default {
       activeIndex.value = 0
     })
 
-    const signature = fn => formatSignature(fn, {})
-    const optionId = index => `insert-function-${index}`
+    const signature = (fn: FunctionDefinition) => formatSignature(fn, {})
+    const optionId = (index: number) => `insert-function-${index}`
 
     const scrollIntoView = async () => {
       await nextTick()
       if (root.value) root.value.scrollIntoView({ block: 'nearest' })
     }
 
-    const onOutsideMouseDown = event => {
-      if (root.value && !root.value.contains(event.target)) close()
+    const onOutsideMouseDown = (event: MouseEvent) => {
+      if (root.value && !root.value.contains(event.target as Node)) close()
     }
 
-    const open = async nextView => {
+    const open = async (nextView: 'menu' | 'functions') => {
       if (view.value === null) document.addEventListener('mousedown', onOutsideMouseDown)
       view.value = nextView
       await scrollIntoView()
@@ -171,7 +176,7 @@ export default {
       if (searchInput.value) searchInput.value.focus()
     }
 
-    const move = async delta => {
+    const move = async (delta: number) => {
       const count = matches.value.length
       if (!count) return
       activeIndex.value = (activeIndex.value + delta + count) % count
@@ -180,7 +185,7 @@ export default {
       if (option) option.scrollIntoView({ block: 'nearest' })
     }
 
-    const choose = index => {
+    const choose = (index: number) => {
       const fn = matches.value[index]
       if (!fn) return
       close()
@@ -207,5 +212,5 @@ export default {
       choose,
     }
   },
-}
+})
 </script>
