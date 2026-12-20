@@ -13667,9 +13667,9 @@ function normalizeCssVarValue(value) {
 
 /***/ },
 
-/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/App.vue?vue&type=script&lang=js"
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/App.vue?vue&type=script&lang=ts"
 /*!***********************************************************************************************************************************************************************************************!*\
-  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/App.vue?vue&type=script&lang=js ***!
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/App.vue?vue&type=script&lang=ts ***!
   \***********************************************************************************************************************************************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -13681,50 +13681,50 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fortawesome/fontawesome-svg-core */ "../../../node_modules/@fortawesome/fontawesome-svg-core/index.mjs");
 /* harmony import */ var _fortawesome_free_regular_svg_icons__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @fortawesome/free-regular-svg-icons */ "../../../node_modules/@fortawesome/free-regular-svg-icons/index.mjs");
 /* harmony import */ var _fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @fortawesome/free-solid-svg-icons */ "../../../node_modules/@fortawesome/free-solid-svg-icons/index.mjs");
-/* harmony import */ var _composables_useRecorderApi__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./composables/useRecorderApi */ "./ui/composables/useRecorderApi.js");
-/* harmony import */ var _composables_useMinWindowSize__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./composables/useMinWindowSize */ "./ui/composables/useMinWindowSize.js");
-/* harmony import */ var _utils_function_utils__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./utils/function-utils */ "./ui/utils/function-utils.js");
-/* harmony import */ var _common_function_model__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../common/function-model */ "./common/function-model.js");
+/* harmony import */ var _composables_useRecorderApi__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./composables/useRecorderApi */ "./ui/composables/useRecorderApi.ts");
+/* harmony import */ var _composables_useMinWindowSize__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./composables/useMinWindowSize */ "./ui/composables/useMinWindowSize.ts");
+/* harmony import */ var _utils_function_utils__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./utils/function-utils */ "./ui/utils/function-utils.ts");
+/* harmony import */ var _common_function_model__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../common/function-model */ "./common/function-model.ts");
 /* harmony import */ var _components_RecorderHeader_vue__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./components/RecorderHeader.vue */ "./ui/components/RecorderHeader.vue");
 /* harmony import */ var _components_RecorderControls_vue__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./components/RecorderControls.vue */ "./ui/components/RecorderControls.vue");
 /* harmony import */ var _components_BulkActions_vue__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./components/BulkActions.vue */ "./ui/components/BulkActions.vue");
 /* harmony import */ var _components_StepList_vue__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./components/StepList.vue */ "./ui/components/StepList.vue");
 /* harmony import */ var _components_StartModal_vue__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./components/StartModal.vue */ "./ui/components/StartModal.vue");
 /* harmony import */ var _components_FunctionModal_vue__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./components/FunctionModal.vue */ "./ui/components/FunctionModal.vue");
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({components:{RecorderHeader: _components_RecorderHeader_vue__WEBPACK_IMPORTED_MODULE_8__["default"],RecorderControls: _components_RecorderControls_vue__WEBPACK_IMPORTED_MODULE_9__["default"],BulkActions: _components_BulkActions_vue__WEBPACK_IMPORTED_MODULE_10__["default"],StepList: _components_StepList_vue__WEBPACK_IMPORTED_MODULE_11__["default"],StartModal: _components_StartModal_vue__WEBPACK_IMPORTED_MODULE_12__["default"],FunctionModal: _components_FunctionModal_vue__WEBPACK_IMPORTED_MODULE_13__["default"]},setup(){const{callBg,onUpdated}=(0,_composables_useRecorderApi__WEBPACK_IMPORTED_MODULE_4__.useRecorderApi)();(0,_composables_useMinWindowSize__WEBPACK_IMPORTED_MODULE_5__.useMinWindowSize)();const showModal=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const startUrl=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');const clearSiteData=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(true);const confirmStartDisabled=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const status=(0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)({isRecording:false,isPaused:false});const uiSteps=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)([]);// The recording's function library; items call these definitions
-const functions=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)([]);const suggestion=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const selectedStepIds=(0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)(new Set());const copiedSteps=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)([]);const copiedSourceStepIds=(0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)(new Set());const isPasteMode=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const isBulkActionsHidden=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const stepIdCounter=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(1);const draggingStepId=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const dragStartOrder=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');const isDragging=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const functionModal=(0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)({show:false,mode:'create',// edit: the call being edited
-functionId:null,name:'',description:'',parameters:[],note:'',validate:null,// create: the suggestion that opened the modal, if any
-source:null});// The call whose parameter values are being entered (TMD-14)
-const argumentEditor=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);let argumentEditorToken=0;let selectionAnchorId=null;let pendingClientY=null;let moveRafId=null;let removeUpdateListener=null;const icons={trash:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_regular_svg_icons__WEBPACK_IMPORTED_MODULE_2__.faTrashCan).html.join(''),copy:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_regular_svg_icons__WEBPACK_IMPORTED_MODULE_2__.faCopy).html.join(''),paste:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faPaste).html.join(''),plus:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faPlus).html.join(''),scissors:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faScissors).html.join(''),grip:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faGripLines).html.join(''),close:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faXmark).html.join(''),pen:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faPenToSquare).html.join(''),caretDown:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faCaretDown).html.join(''),caretRight:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faCaretRight).html.join('')};const statusText=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>{if(!status.isRecording)return'Idle';return status.isPaused?'Paused':'Recording';});const hasSelectedSteps=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>selectedStepIds.size>0);const showBulkBar=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>(hasSelectedSteps.value||copiedSteps.value.length>0)&&!isBulkActionsHidden.value);const hideBulkActions=()=>{isBulkActionsHidden.value=true;isPasteMode.value=false;};const stepKey=step=>JSON.stringify([step.command,step.target,step.value,step.insertBeforeLastCommand]);const functionsById=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>new Map(functions.value.map(fn=>[fn.id,fn])));const assignUiIds=items=>{const reusableIds=new Map();uiSteps.value.forEach(item=>{if((0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item))return;const key=stepKey(item);const existing=reusableIds.get(key)||[];existing.push(item._uiId);reusableIds.set(key,existing);});return items.map(item=>{if((0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item))return{...item,_uiId:item.id};const key=stepKey(item);const existing=reusableIds.get(key)||[];const uiId=existing.length>0?existing.shift():`step-${stepIdCounter.value++}`;reusableIds.set(key,existing);return{...item,_uiId:uiId};});};const stepText=(step,label)=>{const target=Array.isArray(step.target)?step.target.map(t=>t[0]).join(' | '):step.target;const value=step.value?` = ${step.value}`:'';return`${label}. ${step.command} ${target||''}${value}`.trim();};const serializeStep=step=>{const serialized={command:step.command,target:step.target,value:step.value,insertBeforeLastCommand:step.insertBeforeLastCommand};if(step.context)serialized.context={...step.context};return serialized;};const serializeItem=item=>{if(!(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item))return serializeStep(item);return{type:'function',id:item.id,functionId:item.functionId,collapsed:!!item.collapsed,arguments:{...(item.arguments||{})}};};const serializeFunction=fn=>({id:fn.id,name:fn.name,description:fn.description||'',parameters:fn.parameters.map(parameter=>({...parameter})),steps:fn.steps.map(serializeItem)});// Gives a copied item fresh IDs so pasting it twice yields distinct items
-const instantiateItem=item=>{if(!(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item))return{...item,_uiId:`step-${stepIdCounter.value++}`};const id=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.createCallId)();return{...serializeItem(item),id,_uiId:id};};const serializeSteps=()=>uiSteps.value.map(serializeItem);const indexByStepId=stepId=>uiSteps.value.findIndex(step=>step._uiId===stepId);const syncSelectionWithSteps=()=>{const ids=new Set(uiSteps.value.map(s=>s._uiId));Array.from(selectedStepIds).forEach(id=>{if(!ids.has(id))selectedStepIds.delete(id);});};const refresh=async()=>{const statusRes=await callBg('status');const stepsRes=await callBg('steps');if(!statusRes||statusRes.ok===false)return;status.isRecording=!!statusRes.isRecording;status.isPaused=!!statusRes.isPaused;if(stepsRes&&stepsRes.ok!==false&&!isDragging.value){uiSteps.value=assignUiIds(stepsRes.steps);functions.value=stepsRes.functions||[];suggestion.value=stepsRes.suggestion||null;syncSelectionWithSteps();}};// Saves the lines and the library; definitions nothing calls any more
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({components:{RecorderHeader: _components_RecorderHeader_vue__WEBPACK_IMPORTED_MODULE_8__["default"],RecorderControls: _components_RecorderControls_vue__WEBPACK_IMPORTED_MODULE_9__["default"],BulkActions: _components_BulkActions_vue__WEBPACK_IMPORTED_MODULE_10__["default"],StepList: _components_StepList_vue__WEBPACK_IMPORTED_MODULE_11__["default"],StartModal: _components_StartModal_vue__WEBPACK_IMPORTED_MODULE_12__["default"],FunctionModal: _components_FunctionModal_vue__WEBPACK_IMPORTED_MODULE_13__["default"]},setup(){const{callBg,onUpdated}=(0,_composables_useRecorderApi__WEBPACK_IMPORTED_MODULE_4__.useRecorderApi)();(0,_composables_useMinWindowSize__WEBPACK_IMPORTED_MODULE_5__.useMinWindowSize)();const showModal=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const startUrl=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');const clearSiteData=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(true);const confirmStartDisabled=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const status=(0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)({isRecording:false,isPaused:false});const uiSteps=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)([]);// The recording's function library; items call these definitions
+const functions=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)([]);const suggestion=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const selectedStepIds=(0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)(new Set());const copiedSteps=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)([]);const copiedSourceStepIds=(0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)(new Set());const isPasteMode=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const isBulkActionsHidden=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const stepIdCounter=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(1);const draggingStepId=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const dragStartOrder=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');const isDragging=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const functionModal=(0,vue__WEBPACK_IMPORTED_MODULE_0__.reactive)({show:false,mode:'create',functionId:null,name:'',description:'',parameters:[],note:'',validate:null,source:null});// The call whose parameter values are being entered (TMD-14)
+const argumentEditor=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);let argumentEditorToken=0;let selectionAnchorId=null;let pendingClientY=null;let moveRafId=null;let removeUpdateListener=null;const icons={trash:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_regular_svg_icons__WEBPACK_IMPORTED_MODULE_2__.faTrashCan).html.join(''),copy:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_regular_svg_icons__WEBPACK_IMPORTED_MODULE_2__.faCopy).html.join(''),paste:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faPaste).html.join(''),plus:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faPlus).html.join(''),scissors:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faScissors).html.join(''),grip:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faGripLines).html.join(''),close:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faXmark).html.join(''),pen:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faPenToSquare).html.join(''),caretDown:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faCaretDown).html.join(''),caretRight:(0,_fortawesome_fontawesome_svg_core__WEBPACK_IMPORTED_MODULE_1__.icon)(_fortawesome_free_solid_svg_icons__WEBPACK_IMPORTED_MODULE_3__.faCaretRight).html.join('')};const statusText=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>{if(!status.isRecording)return'Idle';return status.isPaused?'Paused':'Recording';});const hasSelectedSteps=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>selectedStepIds.size>0);const showBulkBar=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>(hasSelectedSteps.value||copiedSteps.value.length>0)&&!isBulkActionsHidden.value);const hideBulkActions=()=>{isBulkActionsHidden.value=true;isPasteMode.value=false;};const stepKey=step=>JSON.stringify([step.command,step.target,step.value,step.insertBeforeLastCommand]);const functionsById=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>new Map(functions.value.map(fn=>[fn.id,fn])));const assignUiIds=items=>{const reusableIds=new Map();uiSteps.value.forEach(item=>{if((0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item))return;const key=stepKey(item);const existing=reusableIds.get(key)||[];existing.push(item._uiId);reusableIds.set(key,existing);});return items.map(item=>{if((0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item))return{...item,_uiId:item.id};const key=stepKey(item);const existing=reusableIds.get(key)||[];const uiId=existing.shift()??`step-${stepIdCounter.value++}`;reusableIds.set(key,existing);return{...item,_uiId:uiId};});};const stepText=(step,label)=>{const target=Array.isArray(step.target)?step.target.map(t=>t[0]).join(' | '):step.target;const value=step.value?` = ${step.value}`:'';return`${label}. ${step.command} ${target||''}${value}`.trim();};const serializeStep=step=>{const serialized={command:step.command,target:step.target,value:step.value,insertBeforeLastCommand:step.insertBeforeLastCommand};if(step.context)serialized.context={...step.context};return serialized;};const serializeItem=item=>{if(!(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item))return serializeStep(item);return{type:'function',id:item.id,functionId:item.functionId,collapsed:!!item.collapsed,arguments:{...(item.arguments||{})}};};const serializeFunction=fn=>({id:fn.id,name:fn.name,description:fn.description||'',parameters:fn.parameters.map(parameter=>({...parameter})),steps:fn.steps.map(serializeItem)});// Gives a copied item fresh IDs so pasting it twice yields distinct items
+const instantiateItem=item=>{if(!(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item))return{...item,_uiId:`step-${stepIdCounter.value++}`};const id=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.createCallId)();return{...serializeItem(item),id,_uiId:id};};const serializeSteps=()=>uiSteps.value.map(serializeItem);const indexByStepId=stepId=>uiSteps.value.findIndex(step=>step._uiId===stepId);const syncSelectionWithSteps=()=>{const ids=new Set(uiSteps.value.map(s=>s._uiId));Array.from(selectedStepIds).forEach(id=>{if(!ids.has(id))selectedStepIds.delete(id);});};const refresh=async()=>{const statusRes=await callBg('status');const stepsRes=await callBg('steps');if(!statusRes||statusRes.ok===false)return;status.isRecording=!!statusRes.isRecording;status.isPaused=!!statusRes.isPaused;if(stepsRes&&stepsRes.ok&&!isDragging.value){uiSteps.value=assignUiIds(stepsRes.steps);functions.value=stepsRes.functions||[];suggestion.value=stepsRes.suggestion||null;syncSelectionWithSteps();}};// Saves the lines and the library; definitions nothing calls any more
 // (including from copied lines waiting to be pasted) are dropped
-const persistSteps=async()=>{const library=(0,_common_function_model__WEBPACK_IMPORTED_MODULE_7__.reachableFunctions)(functions.value,[...uiSteps.value,...copiedSteps.value]).map(serializeFunction);const result=await callBg('replaceSteps',serializeSteps(),library);if(!result||result.ok===false){alert(result&&result.error||'Failed to save steps.');return false;}await refresh();return true;};const openModal=()=>{showModal.value=true;};const closeModal=()=>{showModal.value=false;};const confirmStart=async()=>{const count=uiSteps.value.length;if(count>0&&!confirm(`Starting a new recording clears the current ${count} line${count===1?'':'s'}. Continue?`)){return;}const url=startUrl.value.trim();confirmStartDisabled.value=true;const result=await callBg('start',url,undefined,clearSiteData.value);confirmStartDisabled.value=false;if(!result||result.ok!==true){alert(result&&result.error||'Failed to start recording.');return;}closeModal();await refresh();};const togglePause=async()=>{if(!status.isRecording)return;await callBg(status.isPaused?'resume':'pause');await refresh();};const stopRecording=async()=>{await callBg('stop');await refresh();};const clearSteps=async()=>{await callBg('clear');selectedStepIds.clear();copiedSteps.value=[];copiedSourceStepIds.clear();isPasteMode.value=false;isBulkActionsHidden.value=true;await refresh();};const removeStepById=async stepId=>{const index=indexByStepId(stepId);if(index<0||isDragging.value)return;const prev=uiSteps.value.slice();uiSteps.value.splice(index,1);selectedStepIds.delete(stepId);const ok=await persistSteps();if(!ok)uiSteps.value=prev;};/**
+const persistSteps=async()=>{const library=(0,_common_function_model__WEBPACK_IMPORTED_MODULE_7__.reachableFunctions)(functions.value,[...uiSteps.value,...copiedSteps.value]).map(serializeFunction);const result=await callBg('replaceSteps',serializeSteps(),library);if(!result||!result.ok){alert(result&&!result.ok&&result.error||'Failed to save steps.');return false;}await refresh();return true;};const openModal=()=>{showModal.value=true;};const closeModal=()=>{showModal.value=false;};const confirmStart=async()=>{const count=uiSteps.value.length;if(count>0&&!confirm(`Starting a new recording clears the current ${count} line${count===1?'':'s'}. Continue?`)){return;}const url=startUrl.value.trim();confirmStartDisabled.value=true;const result=await callBg('start',url,undefined,clearSiteData.value);confirmStartDisabled.value=false;if(!result||result.ok!==true){alert(result&&!result.ok&&result.error||'Failed to start recording.');return;}closeModal();await refresh();};const togglePause=async()=>{if(!status.isRecording)return;await callBg(status.isPaused?'resume':'pause');await refresh();};const stopRecording=async()=>{await callBg('stop');await refresh();};const clearSteps=async()=>{await callBg('clear');selectedStepIds.clear();copiedSteps.value=[];copiedSourceStepIds.clear();isPasteMode.value=false;isBulkActionsHidden.value=true;await refresh();};const removeStepById=async stepId=>{const index=indexByStepId(stepId);if(index<0||isDragging.value)return;const prev=uiSteps.value.slice();uiSteps.value.splice(index,1);selectedStepIds.delete(stepId);const ok=await persistSteps();if(!ok)uiSteps.value=prev;};/**
      * Toggles a top-level item's selection. With extendRange (Shift-click),
      * every item between the previously clicked item and this one is set to
      * the clicked item's new state.
      */const toggleStepSelection=(stepId,extendRange=false)=>{const targetIndex=indexByStepId(stepId);const anchorIndex=extendRange&&selectionAnchorId?indexByStepId(selectionAnchorId):-1;if(targetIndex>=0&&anchorIndex>=0&&anchorIndex!==targetIndex){const select=!selectedStepIds.has(stepId);const from=Math.min(anchorIndex,targetIndex);const to=Math.max(anchorIndex,targetIndex);uiSteps.value.slice(from,to+1).forEach(item=>{if(select)selectedStepIds.add(item._uiId);else selectedStepIds.delete(item._uiId);});}else if(selectedStepIds.has(stepId)){selectedStepIds.delete(stepId);}else{selectedStepIds.add(stepId);}selectionAnchorId=stepId;if(selectedStepIds.size>0){isBulkActionsHidden.value=false;}};const deleteSelectedSteps=async()=>{if(!hasSelectedSteps.value)return;const selected=new Set(selectedStepIds);const prev=uiSteps.value.slice();uiSteps.value=uiSteps.value.filter(step=>!selected.has(step._uiId));selectedStepIds.clear();const ok=await persistSteps();if(!ok)uiSteps.value=prev;};const copySelectedSteps=()=>{copiedSourceStepIds.clear();copiedSteps.value=uiSteps.value.filter(step=>{const selected=selectedStepIds.has(step._uiId);if(selected)copiedSourceStepIds.add(step._uiId);return selected;}).map(serializeItem);selectedStepIds.clear();isPasteMode.value=false;isBulkActionsHidden.value=false;};const cutSelectedSteps=async()=>{if(!hasSelectedSteps.value)return;copySelectedSteps();const selected=new Set(copiedSourceStepIds);const prev=uiSteps.value.slice();uiSteps.value=uiSteps.value.filter(step=>!selected.has(step._uiId));const ok=await persistSteps();if(!ok){uiSteps.value=prev;copiedSteps.value=[];copiedSourceStepIds.clear();}};const insertCopiedSteps=async(targetStepId,position)=>{const targetIndex=indexByStepId(targetStepId);if(targetIndex<0||copiedSteps.value.length===0)return;const prev=uiSteps.value.slice();const insertAt=position==='before'?targetIndex:targetIndex+1;const newSteps=copiedSteps.value.map(instantiateItem);uiSteps.value.splice(insertAt,0,...newSteps);isPasteMode.value=false;copiedSourceStepIds.clear();const ok=await persistSteps();if(!ok)uiSteps.value=prev;};// The paste button toggles paste mode; pasting happens through the
 // insert markers on each line (its tooltip reads "Cancel paste mode").
 const onPasteClick=()=>{isPasteMode.value=!isPasteMode.value;if(isPasteMode.value)isBulkActionsHidden.value=false;};const selectedIndices=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>uiSteps.value.map((item,index)=>selectedStepIds.has(item._uiId)?index:-1).filter(index=>index>=0));// Reason the f(x) action is unavailable, or null when it can be used
-const createFunctionBlocker=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>{const indices=selectedIndices.value;if(indices.length<2)return'Select at least two steps to create a function';if(indices[indices.length-1]-indices[0]!==indices.length-1){return'Select adjacent steps to create a function';}return null;});const findCall=callId=>uiSteps.value.find(item=>(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item)&&item._uiId===callId);const updateCall=async(callId,changes)=>{const prev=uiSteps.value;uiSteps.value=uiSteps.value.map(item=>item._uiId===callId?{...item,...changes}:item);const ok=await persistSteps();if(!ok)uiSteps.value=prev;};// Replaces items [start, end] with calls; ranges must not overlap
+const createFunctionBlocker=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>{const indices=selectedIndices.value;if(indices.length<2)return'Select at least two steps to create a function';if(indices[indices.length-1]-indices[0]!==indices.length-1){return'Select adjacent steps to create a function';}return null;});const findCall=callId=>uiSteps.value.find(item=>(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item)&&item._uiId===callId);const updateCall=async(callId,changes)=>{const prev=uiSteps.value;uiSteps.value=uiSteps.value.map(item=>item._uiId===callId&&(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item)?{...item,...changes}:item);const ok=await persistSteps();if(!ok)uiSteps.value=prev;};// Replaces items [start, end] with calls; ranges must not overlap
 const replaceRangesWithCalls=(items,ranges,functionId)=>{const next=items.slice();ranges.slice().sort((a,b)=>b.start-a.start).forEach(({start,end,arguments:args})=>{const id=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.createCallId)();next.splice(start,end-start+1,{type:'function',id,functionId,collapsed:false,arguments:{...args},_uiId:id});});return next;};const createFunctionFromSelection=async({name,description,parameters})=>{if(createFunctionBlocker.value)return;const prevSteps=uiSteps.value;const prevFunctions=functions.value;const start=selectedIndices.value[0];const count=selectedIndices.value.length;const linked=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.linkParameters)(uiSteps.value.slice(start,start+count).map(serializeItem),parameters);const args={};linked.parameters.forEach(parameter=>{if(typeof parameter.value==='string')args[parameter.name]=parameter.value;});const fn={id:(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.createFunctionId)(),name,description:description||'',parameters:linked.parameters.map(({value,...parameter})=>parameter),steps:linked.steps};const nextFunctions=[...functions.value,fn];let next=replaceRangesWithCalls(uiSteps.value,[{start,end:start+count-1,arguments:args}],fn.id);// Wrapping repeated calls wraps every place they appear
-if(functionModal.source&&functionModal.source.kind==='wrap'){next=replaceRangesWithCalls(next,(0,_common_function_model__WEBPACK_IMPORTED_MODULE_7__.findOccurrences)(next,fn,nextFunctions),fn.id);}const createdCall=next[start];functions.value=nextFunctions;uiSteps.value=next;selectedStepIds.clear();const ok=await persistSteps();if(!ok){uiSteps.value=prevSteps;functions.value=prevFunctions;return;}// Same value entry as inserting a function: the cursor goes to the
+if(functionModal.source&&functionModal.source.kind==='wrap'){next=replaceRangesWithCalls(next,(0,_common_function_model__WEBPACK_IMPORTED_MODULE_7__.findOccurrences)(next,fn,nextFunctions),fn.id);}// replaceRangesWithCalls put the new call at the selection's start
+const createdCall=next[start];functions.value=nextFunctions;uiSteps.value=next;selectedStepIds.clear();const ok=await persistSteps();if(!ok){uiSteps.value=prevSteps;functions.value=prevFunctions;return;}// Same value entry as inserting a function: the cursor goes to the
 // first parameter, starting from the recorded values
 openArgumentEditor(createdCall.id);};const openCreateFunctionModal=(options={})=>{if(createFunctionBlocker.value)return;const start=selectedIndices.value[0];const selectedSteps=selectedIndices.value.map(index=>uiSteps.value[index]);// The new function takes the first selected row's number, so its lines
 // will be numbered start.1, start.2, …
-const parameters=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.suggestParameters)(selectedSteps,functionsById.value).map(suggestion=>({name:suggestion.name,type:suggestion.type,link:{stepIndex:suggestion.stepIndex,prefix:suggestion.prefix,value:suggestion.value,argument:suggestion.argument,lineLabel:`${start+1}.${suggestion.stepIndex+1}${suggestion.argument?` (${suggestion.argument})`:''}`}}));Object.assign(functionModal,{show:true,mode:'create',functionId:null,name:options.name||'',description:'',parameters,note:options.note||'',validate:null,source:options.source||null});};const countUses=functionId=>[...uiSteps.value,...functions.value.flatMap(fn=>fn.steps)].filter(item=>(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item)&&item.functionId===functionId).length;const definitionState=()=>({items:uiSteps.value,functions:functions.value,copied:copiedSteps.value});const openEditFunctionModal=callId=>{const call=findCall(callId);const fn=call&&functionsById.value.get(call.functionId);if(!fn)return;const uses=countUses(fn.id);const args=call.arguments||{};Object.assign(functionModal,{show:true,mode:'edit',functionId:callId,name:fn.name,description:fn.description||'',parameters:fn.parameters.map(parameter=>({...parameter,value:args[parameter.name]||'',originalName:parameter.name})),note:uses>1?`${fn.name} is used ${uses} times; changes apply to every use.`:'',validate:value=>{const result=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.editFunctionDefinition)(definitionState(),fn.id,value);return result.error?[result.error]:[];},source:null});};const closeFunctionModal=()=>{functionModal.show=false;};const editFunction=async(callId,value)=>{const call=findCall(callId);if(!call)return;const result=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.editFunctionDefinition)(definitionState(),call.functionId,value);if(result.error){alert(result.error);return;}const prev={...definitionState()};uiSteps.value=result.items;functions.value=result.functions;copiedSteps.value=result.copied;const ok=await persistSteps();if(!ok){uiSteps.value=prev.items;functions.value=prev.functions;copiedSteps.value=prev.copied;}};const saveFunctionModal=async value=>{closeFunctionModal();if(functionModal.mode==='create'){await createFunctionFromSelection(value);}else{await editFunction(functionModal.functionId,value);}};const toggleFunctionCollapsed=async callId=>{const call=findCall(callId);if(!call)return;await updateCall(callId,{collapsed:!call.collapsed});};const renameFunction=async(callId,name)=>{const call=findCall(callId);if(!call||!functionsById.value.has(call.functionId))return;const prev=functions.value;functions.value=functions.value.map(fn=>fn.id===call.functionId?{...fn,name}:fn);const ok=await persistSteps();if(!ok)functions.value=prev;};// === Inserting functions and entering values (TMD-14) ===
+const parameters=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.suggestParameters)(selectedSteps,functionsById.value).map(suggestion=>({name:suggestion.name,type:suggestion.type,link:{stepIndex:suggestion.stepIndex,prefix:suggestion.prefix,value:suggestion.value,argument:suggestion.argument,lineLabel:`${start+1}.${suggestion.stepIndex+1}${suggestion.argument?` (${suggestion.argument})`:''}`}}));Object.assign(functionModal,{show:true,mode:'create',functionId:null,name:options.name||'',description:'',parameters,note:options.note||'',validate:null,source:options.source||null});};const countUses=functionId=>[...uiSteps.value,...functions.value.flatMap(fn=>fn.steps)].filter(item=>(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.isFunctionItem)(item)&&item.functionId===functionId).length;const definitionState=()=>({items:uiSteps.value,functions:functions.value,copied:copiedSteps.value});const openEditFunctionModal=callId=>{const call=findCall(callId);const fn=call&&functionsById.value.get(call.functionId);if(!fn)return;const uses=countUses(fn.id);const args=call.arguments||{};Object.assign(functionModal,{show:true,mode:'edit',functionId:callId,name:fn.name,description:fn.description||'',parameters:fn.parameters.map(parameter=>({...parameter,value:args[parameter.name]||'',originalName:parameter.name})),note:uses>1?`${fn.name} is used ${uses} times; changes apply to every use.`:'',validate:value=>{const result=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.editFunctionDefinition)(definitionState(),fn.id,value);return'error'in result?[result.error]:[];},source:null});};const closeFunctionModal=()=>{functionModal.show=false;};const editFunction=async(callId,value)=>{const call=callId===null?undefined:findCall(callId);if(!call)return;const result=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.editFunctionDefinition)(definitionState(),call.functionId,value);if('error'in result){alert(result.error);return;}const prev={...definitionState()};// The edit keeps every item's UI ID
+uiSteps.value=result.items;functions.value=result.functions;copiedSteps.value=result.copied;const ok=await persistSteps();if(!ok){uiSteps.value=prev.items;functions.value=prev.functions;copiedSteps.value=prev.copied;}};const saveFunctionModal=async value=>{closeFunctionModal();if(functionModal.mode==='create'){await createFunctionFromSelection(value);}else{await editFunction(functionModal.functionId,value);}};const toggleFunctionCollapsed=async callId=>{const call=findCall(callId);if(!call)return;await updateCall(callId,{collapsed:!call.collapsed});};const renameFunction=async(callId,name)=>{const call=findCall(callId);if(!call||!functionsById.value.has(call.functionId))return;const prev=functions.value;functions.value=functions.value.map(fn=>fn.id===call.functionId?{...fn,name}:fn);const ok=await persistSteps();if(!ok)functions.value=prev;};// === Inserting functions and entering values (TMD-14) ===
 const openArgumentEditor=(callId,focusIndex=0)=>{const call=findCall(callId);const fn=call&&functionsById.value.get(call.functionId);if(!fn||fn.parameters.length===0){argumentEditor.value=null;return;}argumentEditor.value={callId,focusIndex:Math.min(Math.max(focusIndex,0),fn.parameters.length-1),token:argumentEditorToken++};};const closeArgumentEditor=()=>{argumentEditor.value=null;};const sameArguments=(a,b)=>{const keys=Object.keys(a);return keys.length===Object.keys(b).length&&keys.every(key=>a[key]===b[key]);};const saveArguments=async(callId,args)=>{if(argumentEditor.value&&argumentEditor.value.callId===callId)closeArgumentEditor();const call=findCall(callId);if(!call||sameArguments(call.arguments||{},args))return;await updateCall(callId,{arguments:{...args}});};// Adds a call to the end of the steps, then asks for its values
 const insertFunction=async functionId=>{if(!functionsById.value.has(functionId))return;const id=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_6__.createCallId)();const prev=uiSteps.value;uiSteps.value=[...uiSteps.value,{type:'function',id,functionId,collapsed:false,arguments:{},_uiId:id}];openArgumentEditor(id);const ok=await persistSteps();if(!ok){uiSteps.value=prev;closeArgumentEditor();}};// === Suggestions (TMD-11 / TMD-12) ===
-const selectRange=(start,end)=>{selectedStepIds.clear();uiSteps.value.slice(start,end+1).forEach(item=>selectedStepIds.add(item._uiId));selectionAnchorId=null;isBulkActionsHidden.value=false;};const wrapName=functionIds=>{const names=functionIds.map(id=>(functionsById.value.get(id)||{}).name||'');if(names.some(name=>!name)||names.length>3)return'';return names.map((name,index)=>index===0?name:`And${name.charAt(0).toUpperCase()}${name.slice(1)}`).join('');};/**
+const selectRange=(start,end)=>{selectedStepIds.clear();uiSteps.value.slice(start,end+1).forEach(item=>selectedStepIds.add(item._uiId));selectionAnchorId=null;isBulkActionsHidden.value=false;};const wrapName=functionIds=>{const names=functionIds.map(id=>functionsById.value.get(id)?.name||'');if(names.some(name=>!name)||names.length>3)return'';return names.map((name,index)=>index===0?name:`And${name.charAt(0).toUpperCase()}${name.slice(1)}`).join('');};/**
      * @param action 'create' (form / wrap, or a match added as a new
      * function) or 'use' (replace a match with the existing function)
-     */const acceptSuggestion=async action=>{const current=suggestion.value;if(!current)return;if(current.end>=uiSteps.value.length)return;if(current.kind==='match'&&action==='use'){const prev=uiSteps.value;uiSteps.value=replaceRangesWithCalls(uiSteps.value,[current],current.functionId);selectedStepIds.clear();const ok=await persistSteps();if(!ok)uiSteps.value=prev;return;}selectRange(current.start,current.end);if(current.kind==='wrap'){openCreateFunctionModal({name:wrapName(current.functionIds),note:`These calls appear ${current.count} times; every place will use the new function.`,source:current});}else{openCreateFunctionModal({name:current.name||'',source:current});}};const dismissSuggestion=async()=>{if(!suggestion.value)return;const{id}=suggestion.value;suggestion.value=null;await callBg('resolveSuggestion',id,'dismissed');await refresh();};const moveStep=(fromIndex,toIndex)=>{if(fromIndex<0||toIndex<0||fromIndex>=uiSteps.value.length||toIndex>=uiSteps.value.length||fromIndex===toIndex){return false;}const[moved]=uiSteps.value.splice(fromIndex,1);uiSteps.value.splice(toIndex,0,moved);return true;};const getDropIndex=clientY=>{// Top-level items only; a function block moves as one unit
-const rows=Array.from(document.querySelectorAll('.steps > .step-item'));for(let i=0;i<rows.length;i+=1){const rect=rows[i].getBoundingClientRect();if(clientY<rect.top+rect.height/2)return i;}return Math.max(rows.length-1,0);};const processDragMove=clientY=>{if(!isDragging.value||!draggingStepId.value)return;const from=indexByStepId(draggingStepId.value);const to=getDropIndex(clientY);moveStep(from,to);};const onDragMove=event=>{pendingClientY=event.clientY;if(moveRafId)return;moveRafId=requestAnimationFrame(()=>{moveRafId=null;processDragMove(pendingClientY);});};const finishDrag=async()=>{if(!isDragging.value)return;const changed=uiSteps.value.map(s=>s._uiId).join('|')!==dragStartOrder.value;isDragging.value=false;draggingStepId.value=null;document.body.classList.remove('dragging');document.removeEventListener('mousemove',onDragMove);document.removeEventListener('mouseup',finishDrag);if(changed)await persistSteps();};const startDrag=(event,stepId)=>{if(event.button!==0||isPasteMode.value)return;event.preventDefault();isDragging.value=true;draggingStepId.value=stepId;dragStartOrder.value=uiSteps.value.map(step=>step._uiId).join('|');document.body.classList.add('dragging');document.addEventListener('mousemove',onDragMove);document.addEventListener('mouseup',finishDrag);};(0,vue__WEBPACK_IMPORTED_MODULE_0__.onMounted)(async()=>{removeUpdateListener=onUpdated(()=>refresh());window.addEventListener('blur',finishDrag);await refresh();});(0,vue__WEBPACK_IMPORTED_MODULE_0__.onUnmounted)(()=>{if(removeUpdateListener)removeUpdateListener();window.removeEventListener('blur',finishDrag);document.removeEventListener('mousemove',onDragMove);document.removeEventListener('mouseup',finishDrag);});return{icons,uiSteps,functions,suggestion,argumentEditor,insertFunction,openArgumentEditor,saveArguments,closeArgumentEditor,acceptSuggestion,dismissSuggestion,selectedStepIds,copiedSourceStepIds,copiedSteps,isPasteMode,statusText,isRecording:(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>status.isRecording),isPaused:(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>status.isPaused),hasSelectedSteps,showBulkBar,showModal,startUrl,clearSiteData,confirmStartDisabled,openModal,hideBulkActions,closeModal,confirmStart,togglePause,stopRecording,clearSteps,stepText,removeStepById,toggleStepSelection,deleteSelectedSteps,copySelectedSteps,cutSelectedSteps,onPasteClick,insertCopiedSteps,startDrag,draggingStepId,functionModal,createFunctionBlocker,openCreateFunctionModal,openEditFunctionModal,closeFunctionModal,saveFunctionModal,toggleFunctionCollapsed,renameFunction};}});
+     */const acceptSuggestion=async action=>{const current=suggestion.value;if(!current)return;if(current.end>=uiSteps.value.length)return;if(current.kind==='match'&&action==='use'&&current.functionId){const prev=uiSteps.value;uiSteps.value=replaceRangesWithCalls(uiSteps.value,[current],current.functionId);selectedStepIds.clear();const ok=await persistSteps();if(!ok)uiSteps.value=prev;return;}selectRange(current.start,current.end);if(current.kind==='wrap'){openCreateFunctionModal({name:wrapName(current.functionIds||[]),note:`These calls appear ${current.count} times; every place will use the new function.`,source:current});}else{openCreateFunctionModal({name:current.name||'',source:current});}};const dismissSuggestion=async()=>{if(!suggestion.value)return;const{id}=suggestion.value;suggestion.value=null;await callBg('resolveSuggestion',id,'dismissed');await refresh();};const moveStep=(fromIndex,toIndex)=>{if(fromIndex<0||toIndex<0||fromIndex>=uiSteps.value.length||toIndex>=uiSteps.value.length||fromIndex===toIndex){return false;}const[moved]=uiSteps.value.splice(fromIndex,1);uiSteps.value.splice(toIndex,0,moved);return true;};const getDropIndex=clientY=>{// Top-level items only; a function block moves as one unit
+const rows=Array.from(document.querySelectorAll('.steps > .step-item'));for(let i=0;i<rows.length;i+=1){const rect=rows[i].getBoundingClientRect();if(clientY<rect.top+rect.height/2)return i;}return Math.max(rows.length-1,0);};const processDragMove=clientY=>{if(!isDragging.value||!draggingStepId.value)return;const from=indexByStepId(draggingStepId.value);const to=getDropIndex(clientY);moveStep(from,to);};const onDragMove=event=>{pendingClientY=event.clientY;if(moveRafId)return;moveRafId=requestAnimationFrame(()=>{moveRafId=null;if(pendingClientY!==null)processDragMove(pendingClientY);});};const finishDrag=async()=>{if(!isDragging.value)return;const changed=uiSteps.value.map(s=>s._uiId).join('|')!==dragStartOrder.value;isDragging.value=false;draggingStepId.value=null;document.body.classList.remove('dragging');document.removeEventListener('mousemove',onDragMove);document.removeEventListener('mouseup',finishDrag);if(changed)await persistSteps();};const startDrag=(event,stepId)=>{if(event.button!==0||isPasteMode.value)return;event.preventDefault();isDragging.value=true;draggingStepId.value=stepId;dragStartOrder.value=uiSteps.value.map(step=>step._uiId).join('|');document.body.classList.add('dragging');document.addEventListener('mousemove',onDragMove);document.addEventListener('mouseup',finishDrag);};(0,vue__WEBPACK_IMPORTED_MODULE_0__.onMounted)(async()=>{removeUpdateListener=onUpdated(()=>refresh());window.addEventListener('blur',finishDrag);await refresh();});(0,vue__WEBPACK_IMPORTED_MODULE_0__.onUnmounted)(()=>{if(removeUpdateListener)removeUpdateListener();window.removeEventListener('blur',finishDrag);document.removeEventListener('mousemove',onDragMove);document.removeEventListener('mouseup',finishDrag);});return{icons,uiSteps,functions,suggestion,argumentEditor,insertFunction,openArgumentEditor,saveArguments,closeArgumentEditor,acceptSuggestion,dismissSuggestion,selectedStepIds,copiedSourceStepIds,copiedSteps,isPasteMode,statusText,isRecording:(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>status.isRecording),isPaused:(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>status.isPaused),hasSelectedSteps,showBulkBar,showModal,startUrl,clearSiteData,confirmStartDisabled,openModal,hideBulkActions,closeModal,confirmStart,togglePause,stopRecording,clearSteps,stepText,removeStepById,toggleStepSelection,deleteSelectedSteps,copySelectedSteps,cutSelectedSteps,onPasteClick,insertCopiedSteps,startDrag,draggingStepId,functionModal,createFunctionBlocker,openCreateFunctionModal,openEditFunctionModal,closeFunctionModal,saveFunctionModal,toggleFunctionCollapsed,renameFunction};}}));
 
 /***/ },
 
-/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/BulkActions.vue?vue&type=script&lang=js"
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/BulkActions.vue?vue&type=script&lang=ts"
 /*!******************************************************************************************************************************************************************************************************************!*\
-  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/BulkActions.vue?vue&type=script&lang=js ***!
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/BulkActions.vue?vue&type=script&lang=ts ***!
   \******************************************************************************************************************************************************************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -13732,13 +13732,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({emits:['delete-selected','copy-selected','cut-selected','create-function','paste-click','hide'],props:{showBulkBar:{type:Boolean,required:true},hasSelectedSteps:{type:Boolean,required:true},canCreateFunction:{type:Boolean,required:true},createFunctionTitle:{type:String,required:true},copiedStepsCount:{type:Number,required:true},isPasteMode:{type:Boolean,required:true},icons:{type:Object,required:true}}});
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({emits:['delete-selected','copy-selected','cut-selected','create-function','paste-click','hide'],props:{showBulkBar:{type:Boolean,required:true},hasSelectedSteps:{type:Boolean,required:true},canCreateFunction:{type:Boolean,required:true},createFunctionTitle:{type:String,required:true},copiedStepsCount:{type:Number,required:true},isPasteMode:{type:Boolean,required:true},icons:{type:Object,required:true}}}));
 
 /***/ },
 
-/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/CallArguments.vue?vue&type=script&lang=js"
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/CallArguments.vue?vue&type=script&lang=ts"
 /*!********************************************************************************************************************************************************************************************************************!*\
-  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/CallArguments.vue?vue&type=script&lang=js ***!
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/CallArguments.vue?vue&type=script&lang=ts ***!
   \********************************************************************************************************************************************************************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -13747,27 +13748,27 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
-/* harmony import */ var _utils_parameter_values__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/parameter-values */ "./ui/utils/parameter-values.js");
+/* harmony import */ var _utils_parameter_values__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/parameter-values */ "./ui/utils/parameter-values.ts");
 let instanceCount=0;/**
  * Inline inputs for a function call's parameter values (TMD-14). Tab or Enter
  * moves to the next parameter until every one has a value; leaving the
  * inputs saves, Escape cancels.
- *//* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({emits:['save','cancel'],props:{// the called definition
+ *//* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({emits:{save:_args=>true,cancel:()=>true},props:{// the called definition
 fn:{type:Object,required:true},// the call's current values, by parameter name
 values:{type:Object,default:()=>({})},// the parameter that gets the cursor
 focusIndex:{type:Number,default:0}},setup(props,{emit}){const root=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);// by parameter index; template refs in v-for don't keep their order
-const inputs=[];const setInput=(index,el)=>{inputs[index]=el;};const instance=instanceCount++;const valueOf=parameter=>typeof props.values[parameter.name]==='string'?props.values[parameter.name]:'';const draft=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(props.fn.parameters.map(valueOf));const errors=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(props.fn.parameters.map(()=>''));let finished=false;const inputId=index=>`call-argument-${instance}-${index}`;const inputFor=parameter=>(0,_utils_parameter_values__WEBPACK_IMPORTED_MODULE_1__.parameterInput)(parameter.type);const focus=async index=>{await (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)();const input=inputs[index];if(!input)return;input.focus();if(typeof input.select==='function'&&input.type==='text')input.select();};const setValue=(index,value)=>{draft.value[index]=value;errors.value[index]='';};// Rejects keystrokes and pastes the type can't accept, keeping the caret
-const onInput=(index,event)=>{const input=event.target;const type=props.fn.parameters[index].type;if((0,_utils_parameter_values__WEBPACK_IMPORTED_MODULE_1__.isPartialParameterValue)(type,input.value)){setValue(index,input.value);return;}const caret=input.selectionStart-(input.value.length-draft.value[index].length);input.value=draft.value[index];if(input.type==='text')input.setSelectionRange(Math.max(caret,0),Math.max(caret,0));};// Date pickers report an incomplete date as ''; read what they show
+const inputs=[];const setInput=(index,el)=>{inputs[index]=el;};const instance=instanceCount++;const valueOf=parameter=>typeof props.values[parameter.name]==='string'?props.values[parameter.name]:'';const draft=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(props.fn.parameters.map(valueOf));const errors=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(props.fn.parameters.map(()=>''));let finished=false;const inputId=index=>`call-argument-${instance}-${index}`;const inputFor=parameter=>(0,_utils_parameter_values__WEBPACK_IMPORTED_MODULE_1__.parameterInput)(parameter.type);const focus=async index=>{await (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)();const input=inputs[index];if(!input)return;input.focus();if(input instanceof HTMLInputElement&&input.type==='text')input.select();};const setValue=(index,value)=>{draft.value[index]=value;errors.value[index]='';};// Rejects keystrokes and pastes the type can't accept, keeping the caret
+const onInput=(index,event)=>{const input=event.target;const type=props.fn.parameters[index].type;if((0,_utils_parameter_values__WEBPACK_IMPORTED_MODULE_1__.isPartialParameterValue)(type,input.value)){setValue(index,input.value);return;}const caret=(input.selectionStart??0)-(input.value.length-draft.value[index].length);input.value=draft.value[index];if(input.type==='text')input.setSelectionRange(Math.max(caret,0),Math.max(caret,0));};// Date pickers report an incomplete date as ''; read what they show
 const currentValue=index=>{const input=inputs[index];return input?input.value:draft.value[index];};const checkValue=index=>{const value=currentValue(index);draft.value[index]=value;const error=(0,_utils_parameter_values__WEBPACK_IMPORTED_MODULE_1__.parameterValueError)(props.fn.parameters[index].type,value);errors.value[index]=error;return!error;};// Values that fit their type; anything else keeps the call's old value
 const result=()=>{const args={};props.fn.parameters.forEach((parameter,index)=>{const value=(0,_utils_parameter_values__WEBPACK_IMPORTED_MODULE_1__.parameterValueError)(parameter.type,draft.value[index])?valueOf(parameter):draft.value[index];if(value!=='')args[parameter.name]=value;});return args;};const finish=()=>{if(finished)return;finished=true;emit('save',result());};const cancel=()=>{if(finished)return;finished=true;emit('cancel');};const onKeydown=(index,event)=>{if(event.isComposing)return;if(event.key==='Escape'){event.preventDefault();event.stopPropagation();cancel();return;}if(event.key==='Tab'&&event.shiftKey){event.preventDefault();if(index>0)focus(index-1);return;}// Enter covers the main and numpad keys
 if(event.key!=='Tab'&&event.key!=='Enter')return;event.preventDefault();if(!checkValue(index))return;const next=(0,_utils_parameter_values__WEBPACK_IMPORTED_MODULE_1__.nextParameterIndex)(draft.value,index);if(next===-1)finish();else focus(next);};// Clicking the panel's labels and padding must not count as leaving it
-const keepFocusInside=event=>{if(event.target.closest('input, select'))return;event.preventDefault();const label=event.target.closest('label');if(label){const index=inputs.findIndex(input=>input&&input.id===label.htmlFor);if(index>=0)focus(index);}};const onFocusOut=event=>{if(event.relatedTarget&&root.value&&root.value.contains(event.relatedTarget))return;props.fn.parameters.forEach((parameter,index)=>checkValue(index));finish();};(0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(()=>props.focusIndex,index=>focus(index));(0,vue__WEBPACK_IMPORTED_MODULE_0__.onMounted)(()=>focus(props.focusIndex));return{root,draft,errors,inputId,inputFor,setInput,setValue,onInput,onKeydown,keepFocusInside,onFocusOut};}});
+const keepFocusInside=event=>{const target=event.target;if(target.closest('input, select'))return;event.preventDefault();const label=target.closest('label');if(label){const index=inputs.findIndex(input=>input&&input.id===label.htmlFor);if(index>=0)focus(index);}};const onFocusOut=event=>{const next=event.relatedTarget;if(next&&root.value&&root.value.contains(next))return;props.fn.parameters.forEach((parameter,index)=>checkValue(index));finish();};(0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(()=>props.focusIndex,index=>focus(index));(0,vue__WEBPACK_IMPORTED_MODULE_0__.onMounted)(()=>focus(props.focusIndex));return{root,draft,errors,inputId,inputFor,setInput,setValue,onInput,onKeydown,keepFocusInside,onFocusOut};}}));
 
 /***/ },
 
-/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/FunctionModal.vue?vue&type=script&lang=js"
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/FunctionModal.vue?vue&type=script&lang=ts"
 /*!********************************************************************************************************************************************************************************************************************!*\
-  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/FunctionModal.vue?vue&type=script&lang=js ***!
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/FunctionModal.vue?vue&type=script&lang=ts ***!
   \********************************************************************************************************************************************************************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -13776,19 +13777,19 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
-/* harmony import */ var _utils_function_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/function-utils */ "./ui/utils/function-utils.js");
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({emits:['cancel','save'],props:{show:{type:Boolean,required:true},mode:{type:String,default:'create'},initialName:{type:String,default:''},initialDescription:{type:String,default:''},initialParameters:{type:Array,default:()=>[]},// shown above the buttons, e.g. that an edit applies to every use
+/* harmony import */ var _utils_function_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/function-utils */ "./ui/utils/function-utils.ts");
+/** A parameter row being edited in the modal. *//* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({emits:{cancel:()=>true,save:_value=>true},props:{show:{type:Boolean,required:true},mode:{type:String,default:'create'},initialName:{type:String,default:''},initialDescription:{type:String,default:''},initialParameters:{type:Array,default:()=>[]},// shown above the buttons, e.g. that an edit applies to every use
 note:{type:String,default:''},// optional extra check of a valid draft; returns error messages
 validate:{type:Function,default:null},icons:{type:Object,required:true}},setup(props,{emit}){const nameInput=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const name=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');const description=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');const parameters=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)([]);const errors=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)([]);let parameterKey=0;// link: suggested from a line (create); originalName/value: existing
 // parameter (edit), so renames and removals can update the lines
 const toDraftParameter=parameter=>({key:parameterKey++,name:parameter.name||'',type:parameter.type||'',link:parameter.link||null,originalName:parameter.originalName||'',value:parameter.value||''});const hasLinkedParameters=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>parameters.value.some(p=>p.link));// Keeps a type saved before it was in the list selectable when editing
-const typeOptions=parameter=>parameter.type&&!_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.PARAMETER_TYPES.includes(parameter.type)?[..._utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.PARAMETER_TYPES,parameter.type]:_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.PARAMETER_TYPES;const addParameter=()=>{parameters.value.push(toDraftParameter({}));};const removeParameter=index=>{parameters.value.splice(index,1);};const save=()=>{const result=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.validateFunctionDraft)({name:name.value,description:description.value,parameters:parameters.value});errors.value=result.errors.length===0&&props.validate?props.validate(result.value):result.errors;if(errors.value.length===0)emit('save',result.value);};(0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(()=>props.show,async nextValue=>{if(!nextValue)return;name.value=props.initialName;description.value=props.initialDescription;parameters.value=props.initialParameters.map(toDraftParameter);errors.value=[];await (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)();if(nameInput.value){nameInput.value.focus();nameInput.value.select();}});return{nameInput,name,description,parameters,errors,typeOptions,hasLinkedParameters,addParameter,removeParameter,save};}});
+const typeOptions=parameter=>parameter.type&&!_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.PARAMETER_TYPES.includes(parameter.type)?[..._utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.PARAMETER_TYPES,parameter.type]:_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.PARAMETER_TYPES;const addParameter=()=>{parameters.value.push(toDraftParameter({}));};const removeParameter=index=>{parameters.value.splice(index,1);};const save=()=>{const result=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.validateFunctionDraft)({name:name.value,description:description.value,parameters:parameters.value});errors.value=result.errors.length===0&&props.validate?props.validate(result.value):result.errors;if(errors.value.length===0)emit('save',result.value);};(0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(()=>props.show,async nextValue=>{if(!nextValue)return;name.value=props.initialName;description.value=props.initialDescription;parameters.value=props.initialParameters.map(toDraftParameter);errors.value=[];await (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)();if(nameInput.value){nameInput.value.focus();nameInput.value.select();}});return{nameInput,name,description,parameters,errors,typeOptions,hasLinkedParameters,addParameter,removeParameter,save};}}));
 
 /***/ },
 
-/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/InsertMenu.vue?vue&type=script&lang=js"
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/InsertMenu.vue?vue&type=script&lang=ts"
 /*!*****************************************************************************************************************************************************************************************************************!*\
-  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/InsertMenu.vue?vue&type=script&lang=js ***!
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/InsertMenu.vue?vue&type=script&lang=ts ***!
   \*****************************************************************************************************************************************************************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -13797,19 +13798,19 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
-/* harmony import */ var _utils_function_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/function-utils */ "./ui/utils/function-utils.js");
+/* harmony import */ var _utils_function_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/function-utils */ "./ui/utils/function-utils.ts");
 /**
  * The green + under the steps (TMD-14): New line (not available yet) or
  * Function, which lists the recording's functions to insert one.
- *//* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({emits:['insert-function'],props:{functions:{type:Array,default:()=>[]},icons:{type:Object,required:true}},setup(props,{emit}){const root=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const searchInput=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const functionOption=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const list=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);// null (closed), 'menu' or 'functions'
+ *//* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({emits:{'insert-function':_functionId=>true},props:{functions:{type:Array,default:()=>[]},icons:{type:Object,required:true}},setup(props,{emit}){const root=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const searchInput=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const functionOption=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const list=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);// null (closed), 'menu' or 'functions'
 const view=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const query=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');const activeIndex=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(0);const matches=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>{const text=query.value.trim().toLowerCase();const sorted=props.functions.slice().sort((a,b)=>a.name.localeCompare(b.name));if(!text)return sorted;// Names that start with the text first, then names that contain it
-return[...sorted.filter(fn=>fn.name.toLowerCase().startsWith(text)),...sorted.filter(fn=>!fn.name.toLowerCase().startsWith(text)&&fn.name.toLowerCase().includes(text))];});(0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(matches,()=>{activeIndex.value=0;});const signature=fn=>(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.formatSignature)(fn,{});const optionId=index=>`insert-function-${index}`;const scrollIntoView=async()=>{await (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)();if(root.value)root.value.scrollIntoView({block:'nearest'});};const onOutsideMouseDown=event=>{if(root.value&&!root.value.contains(event.target))close();};const open=async nextView=>{if(view.value===null)document.addEventListener('mousedown',onOutsideMouseDown);view.value=nextView;await scrollIntoView();};const close=()=>{view.value=null;query.value='';document.removeEventListener('mousedown',onOutsideMouseDown);};const toggle=async()=>{if(view.value!==null){close();return;}await open('menu');if(functionOption.value)functionOption.value.focus();};const showFunctions=async()=>{query.value='';activeIndex.value=0;await open('functions');if(searchInput.value)searchInput.value.focus();};const move=async delta=>{const count=matches.value.length;if(!count)return;activeIndex.value=(activeIndex.value+delta+count)%count;await (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)();const option=list.value&&list.value.children[activeIndex.value];if(option)option.scrollIntoView({block:'nearest'});};const choose=index=>{const fn=matches.value[index];if(!fn)return;close();emit('insert-function',fn.id);};(0,vue__WEBPACK_IMPORTED_MODULE_0__.onUnmounted)(()=>document.removeEventListener('mousedown',onOutsideMouseDown));return{root,searchInput,functionOption,list,view,query,activeIndex,matches,signature,optionId,toggle,close,showFunctions,move,choose};}});
+return[...sorted.filter(fn=>fn.name.toLowerCase().startsWith(text)),...sorted.filter(fn=>!fn.name.toLowerCase().startsWith(text)&&fn.name.toLowerCase().includes(text))];});(0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(matches,()=>{activeIndex.value=0;});const signature=fn=>(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.formatSignature)(fn,{});const optionId=index=>`insert-function-${index}`;const scrollIntoView=async()=>{await (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)();if(root.value)root.value.scrollIntoView({block:'nearest'});};const onOutsideMouseDown=event=>{if(root.value&&!root.value.contains(event.target))close();};const open=async nextView=>{if(view.value===null)document.addEventListener('mousedown',onOutsideMouseDown);view.value=nextView;await scrollIntoView();};const close=()=>{view.value=null;query.value='';document.removeEventListener('mousedown',onOutsideMouseDown);};const toggle=async()=>{if(view.value!==null){close();return;}await open('menu');if(functionOption.value)functionOption.value.focus();};const showFunctions=async()=>{query.value='';activeIndex.value=0;await open('functions');if(searchInput.value)searchInput.value.focus();};const move=async delta=>{const count=matches.value.length;if(!count)return;activeIndex.value=(activeIndex.value+delta+count)%count;await (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)();const option=list.value&&list.value.children[activeIndex.value];if(option)option.scrollIntoView({block:'nearest'});};const choose=index=>{const fn=matches.value[index];if(!fn)return;close();emit('insert-function',fn.id);};(0,vue__WEBPACK_IMPORTED_MODULE_0__.onUnmounted)(()=>document.removeEventListener('mousedown',onOutsideMouseDown));return{root,searchInput,functionOption,list,view,query,activeIndex,matches,signature,optionId,toggle,close,showFunctions,move,choose};}}));
 
 /***/ },
 
-/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/RecorderControls.vue?vue&type=script&lang=js"
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/RecorderControls.vue?vue&type=script&lang=ts"
 /*!***********************************************************************************************************************************************************************************************************************!*\
-  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/RecorderControls.vue?vue&type=script&lang=js ***!
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/RecorderControls.vue?vue&type=script&lang=ts ***!
   \***********************************************************************************************************************************************************************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -13817,13 +13818,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({emits:['record','pause-toggle','stop','clear'],props:{isRecording:{type:Boolean,required:true},isPaused:{type:Boolean,required:true}}});
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({emits:['record','pause-toggle','stop','clear'],props:{isRecording:{type:Boolean,required:true},isPaused:{type:Boolean,required:true}}}));
 
 /***/ },
 
-/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/RecorderHeader.vue?vue&type=script&lang=js"
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/RecorderHeader.vue?vue&type=script&lang=ts"
 /*!*********************************************************************************************************************************************************************************************************************!*\
-  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/RecorderHeader.vue?vue&type=script&lang=js ***!
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/RecorderHeader.vue?vue&type=script&lang=ts ***!
   \*********************************************************************************************************************************************************************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -13831,13 +13833,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({props:{statusText:{type:String,required:true}}});
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({props:{statusText:{type:String,required:true}}}));
 
 /***/ },
 
-/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/StartModal.vue?vue&type=script&lang=js"
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/StartModal.vue?vue&type=script&lang=ts"
 /*!*****************************************************************************************************************************************************************************************************************!*\
-  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/StartModal.vue?vue&type=script&lang=js ***!
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/StartModal.vue?vue&type=script&lang=ts ***!
   \*****************************************************************************************************************************************************************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -13846,13 +13849,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({emits:['cancel','confirm','update:start-url','update:clear-site-data'],props:{show:{type:Boolean,required:true},startUrl:{type:String,required:true},clearSiteData:{type:Boolean,required:true},confirmDisabled:{type:Boolean,required:true}},setup(props){const startInput=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);(0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(()=>props.show,async nextValue=>{if(!nextValue)return;await (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)();if(startInput.value){startInput.value.focus();}});return{startInput};}});
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({emits:['cancel','confirm','update:start-url','update:clear-site-data'],props:{show:{type:Boolean,required:true},startUrl:{type:String,required:true},clearSiteData:{type:Boolean,required:true},confirmDisabled:{type:Boolean,required:true}},setup(props){const startInput=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);(0,vue__WEBPACK_IMPORTED_MODULE_0__.watch)(()=>props.show,async nextValue=>{if(!nextValue)return;await (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)();if(startInput.value){startInput.value.focus();}});return{startInput};}}));
 
 /***/ },
 
-/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/StepList.vue?vue&type=script&lang=js"
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/StepList.vue?vue&type=script&lang=ts"
 /*!***************************************************************************************************************************************************************************************************************!*\
-  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/StepList.vue?vue&type=script&lang=js ***!
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/StepList.vue?vue&type=script&lang=ts ***!
   \***************************************************************************************************************************************************************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -13861,24 +13864,173 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
-/* harmony import */ var _utils_function_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/function-utils */ "./ui/utils/function-utils.js");
+/* harmony import */ var _utils_function_utils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/function-utils */ "./ui/utils/function-utils.ts");
 /* harmony import */ var _CallArguments_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./CallArguments.vue */ "./ui/components/CallArguments.vue");
 /* harmony import */ var _InsertMenu_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./InsertMenu.vue */ "./ui/components/InsertMenu.vue");
-const MAX_NESTING=20;/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({components:{CallArguments: _CallArguments_vue__WEBPACK_IMPORTED_MODULE_2__["default"],InsertMenu: _InsertMenu_vue__WEBPACK_IMPORTED_MODULE_3__["default"]},emits:['toggle-select','delete-step','drag-start','paste-insert','toggle-collapse','edit-function','rename-function','accept-suggestion','dismiss-suggestion','insert-function','edit-arguments','save-arguments','cancel-arguments'],props:{steps:{type:Array,required:true},selectedStepIds:{type:Object,required:true},hasSelectedSteps:{type:Boolean,required:true},isPasteMode:{type:Boolean,required:true},draggingStepId:{type:String,default:null},icons:{type:Object,required:true},stepText:{type:Function,required:true},// the recording's function library
+/** A call as shown in the list: top-level calls and nested rows have a UI ID. */const MAX_NESTING=20;/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({components:{CallArguments: _CallArguments_vue__WEBPACK_IMPORTED_MODULE_2__["default"],InsertMenu: _InsertMenu_vue__WEBPACK_IMPORTED_MODULE_3__["default"]},emits:{'toggle-select':(_stepId,_extendRange)=>true,'delete-step':_stepId=>true,'drag-start':(_event,_stepId)=>true,'paste-insert':(_stepId,_position)=>true,'toggle-collapse':_callId=>true,'edit-function':_callId=>true,'rename-function':(_callId,_name)=>true,'accept-suggestion':_action=>true,'dismiss-suggestion':()=>true,'insert-function':_functionId=>true,'edit-arguments':(_callId,_focusIndex)=>true,'save-arguments':(_callId,_args)=>true,'cancel-arguments':()=>true},props:{steps:{type:Array,required:true},selectedStepIds:{type:Object,required:true},hasSelectedSteps:{type:Boolean,required:true},isPasteMode:{type:Boolean,required:true},draggingStepId:{type:String,default:null},icons:{type:Object,required:true},stepText:{type:Function,required:true},// the recording's function library
 functions:{type:Array,default:()=>[]},// the current "make this a function" suggestion, if any
 suggestion:{type:Object,default:null},// the call whose values are being entered: { callId, focusIndex, token }
-argumentEditor:{type:Object,default:null}},setup(props,{emit}){const functionsById=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>new Map(props.functions.map(fn=>[fn.id,fn])));const definitionOf=call=>functionsById.value.get(call.functionId);const callSignature=call=>{const fn=definitionOf(call);return fn?(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.formatSignature)(fn,call.arguments||{}):'Missing function';};const callParameters=call=>(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.signatureParameters)(definitionOf(call),call.arguments||{});const hasValue=(call,parameterIndex)=>{const parameter=definitionOf(call).parameters[parameterIndex];const value=(call.arguments||{})[parameter.name];return typeof value==='string'&&value!=='';};const isEditingArguments=call=>!!props.argumentEditor&&props.argumentEditor.callId===call._uiId&&!!definitionOf(call)&&definitionOf(call).parameters.length>0;const onInsertFunction=functionId=>emit('insert-function',functionId);const lineCount=call=>{const fn=definitionOf(call);return fn?fn.steps.length:0;};const functionName=functionId=>{const fn=functionsById.value.get(functionId);return fn?fn.name:'function';};// The lines under a call, including the lines of functions it calls,
+argumentEditor:{type:Object,default:null}},setup(props,{emit}){const functionsById=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>new Map(props.functions.map(fn=>[fn.id,fn])));const definitionOf=call=>functionsById.value.get(call.functionId);const callSignature=call=>{const fn=definitionOf(call);return fn?(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.formatSignature)(fn,call.arguments||{}):'Missing function';};const callParameters=call=>{const fn=definitionOf(call);// Only shown for calls whose function exists
+return fn?(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.signatureParameters)(fn,call.arguments||{}):[];};const hasValue=(call,parameterIndex)=>{const parameter=definitionOf(call)?.parameters[parameterIndex];if(!parameter)return false;const value=(call.arguments||{})[parameter.name];return typeof value==='string'&&value!=='';};const isEditingArguments=call=>!!props.argumentEditor&&props.argumentEditor.callId===call._uiId&&(definitionOf(call)?.parameters.length??0)>0;const onInsertFunction=functionId=>emit('insert-function',functionId);const lineCount=call=>{const fn=definitionOf(call);return fn?fn.steps.length:0;};const functionName=functionId=>{if(functionId===undefined)return'function';const fn=functionsById.value.get(functionId);return fn?fn.name:'function';};// The lines under a call, including the lines of functions it calls,
 // numbered N.x, N.x.y, …, with `$name` replaced by the call's values
-const callRows=(call,label,depth=0)=>{const fn=definitionOf(call);if(!fn||depth>=MAX_NESTING)return[];const rows=[];fn.steps.forEach((definitionStep,index)=>{const step=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.bindArguments)(definitionStep,fn,call.arguments||{});const childLabel=`${label}.${index+1}`;const key=`${call._uiId||call.id}:${childLabel}`;if(!(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.isFunctionItem)(step)){rows.push({key,depth,text:props.stepText(step,childLabel)});return;}rows.push({key,depth,isCall:true,text:`${childLabel}. ${callSignature(step)}`});rows.push(...callRows({...step,_uiId:key},childLabel,depth+1));});return rows;};const isSuggested=index=>!!props.suggestion&&index>=props.suggestion.start&&index<=props.suggestion.end;const suggestionText=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>{const current=props.suggestion;if(!current)return'';const range=current.start===current.end?`Line ${current.start+1}`:`Lines ${current.start+1}–${current.end+1}`;if(current.kind==='match'){return`${range} repeat ${functionName(current.functionId)}. Use it here?`;}if(current.kind==='wrap'){const names=current.functionIds.map(functionName).join(' → ');return`${names} appear together ${current.count} times. Wrap them in one function?`;}return`${range} look like a form. Turn them into a function?`;});const renamingId=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const renameValue=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');const renameInvalid=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const renameInput=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const startRename=async item=>{const fn=definitionOf(item);if(!fn)return;renamingId.value=item._uiId;renameValue.value=fn.name;renameInvalid.value=false;await (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)();// ref inside v-for resolves to an array
+const callRows=(call,label,depth=0)=>{const fn=definitionOf(call);if(!fn||depth>=MAX_NESTING)return[];const rows=[];fn.steps.forEach((definitionStep,index)=>{const step=(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.bindArguments)(definitionStep,fn,call.arguments||{});const childLabel=`${label}.${index+1}`;const key=`${call._uiId||call.id}:${childLabel}`;if(!(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.isFunctionItem)(step)){rows.push({key,depth,text:props.stepText(step,childLabel)});return;}rows.push({key,depth,isCall:true,text:`${childLabel}. ${callSignature(step)}`});rows.push(...callRows({...step,_uiId:key},childLabel,depth+1));});return rows;};const isSuggested=index=>!!props.suggestion&&index>=props.suggestion.start&&index<=props.suggestion.end;const suggestionText=(0,vue__WEBPACK_IMPORTED_MODULE_0__.computed)(()=>{const current=props.suggestion;if(!current)return'';const range=current.start===current.end?`Line ${current.start+1}`:`Lines ${current.start+1}–${current.end+1}`;if(current.kind==='match'){return`${range} repeat ${functionName(current.functionId)}. Use it here?`;}if(current.kind==='wrap'){const names=(current.functionIds||[]).map(functionName).join(' → ');return`${names} appear together ${current.count} times. Wrap them in one function?`;}return`${range} look like a form. Turn them into a function?`;});const renamingId=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const renameValue=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)('');const renameInvalid=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(false);const renameInput=(0,vue__WEBPACK_IMPORTED_MODULE_0__.ref)(null);const startRename=async item=>{const fn=definitionOf(item);if(!fn)return;renamingId.value=item._uiId;renameValue.value=fn.name;renameInvalid.value=false;await (0,vue__WEBPACK_IMPORTED_MODULE_0__.nextTick)();// ref inside v-for resolves to an array
 const input=Array.isArray(renameInput.value)?renameInput.value[0]:renameInput.value;if(input){input.focus();input.select();}};const cancelRename=()=>{renamingId.value=null;};const commitRename=()=>{if(!renamingId.value)return;const name=renameValue.value.trim();if(!(0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.isValidIdentifier)(name)){renameInvalid.value=true;return;}emit('rename-function',renamingId.value,name);renamingId.value=null;};// Blur commits a valid name and discards an invalid one
 const onRenameBlur=()=>{if(!renamingId.value)return;if((0,_utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.isValidIdentifier)(renameValue.value.trim()))commitRename();else cancelRename();};// Shift-click would otherwise extend the page's text selection
-const preventShiftTextSelection=event=>{if(event.shiftKey)event.preventDefault();};return{preventShiftTextSelection,renamingId,renameValue,renameInvalid,renameInput,startRename,cancelRename,commitRename,onRenameBlur,isFunctionItem: _utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.isFunctionItem,definitionOf,callParameters,hasValue,isEditingArguments,onInsertFunction,callSignature,lineCount,functionName,callRows,isSuggested,suggestionText};}});
+const preventShiftTextSelection=event=>{if(event.shiftKey)event.preventDefault();};return{preventShiftTextSelection,renamingId,renameValue,renameInvalid,renameInput,startRename,cancelRename,commitRename,onRenameBlur,isFunctionItem: _utils_function_utils__WEBPACK_IMPORTED_MODULE_1__.isFunctionItem,definitionOf,callParameters,hasValue,isEditingArguments,onInsertFunction,callSignature,lineCount,functionName,callRows,isSuggested,suggestionText};}}));
 
 /***/ },
 
-/***/ "./common/function-model.js"
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/App.vue?vue&type=template&id=3e7257d8&ts=true"
+/*!******************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/App.vue?vue&type=template&id=3e7257d8&ts=true ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
+function render(_ctx,_cache,$props,$setup,$data,$options){const _component_RecorderHeader=(0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("RecorderHeader");const _component_RecorderControls=(0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("RecorderControls");const _component_BulkActions=(0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("BulkActions");const _component_StepList=(0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("StepList");const _component_StartModal=(0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("StartModal");const _component_FunctionModal=(0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("FunctionModal");return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment,null,[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_RecorderHeader,{"status-text":_ctx.statusText},null,8/* PROPS */,["status-text"]),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_RecorderControls,{"is-recording":_ctx.isRecording,"is-paused":_ctx.isPaused,onRecord:_ctx.openModal,onPauseToggle:_ctx.togglePause,onStop:_ctx.stopRecording,onClear:_ctx.clearSteps},null,8/* PROPS */,["is-recording","is-paused","onRecord","onPauseToggle","onStop","onClear"]),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_BulkActions,{"show-bulk-bar":_ctx.showBulkBar,"has-selected-steps":_ctx.hasSelectedSteps,"can-create-function":!_ctx.createFunctionBlocker,"create-function-title":_ctx.createFunctionBlocker||'Create function from selected',"copied-steps-count":_ctx.copiedSteps.length,"is-paste-mode":_ctx.isPasteMode,icons:_ctx.icons,onDeleteSelected:_ctx.deleteSelectedSteps,onCopySelected:_ctx.copySelectedSteps,onCutSelected:_ctx.cutSelectedSteps,onCreateFunction:_ctx.openCreateFunctionModal,onPasteClick:_ctx.onPasteClick,onHide:_ctx.hideBulkActions},null,8/* PROPS */,["show-bulk-bar","has-selected-steps","can-create-function","create-function-title","copied-steps-count","is-paste-mode","icons","onDeleteSelected","onCopySelected","onCutSelected","onCreateFunction","onPasteClick","onHide"]),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_StepList,{steps:_ctx.uiSteps,functions:_ctx.functions,suggestion:_ctx.suggestion,"argument-editor":_ctx.argumentEditor,"selected-step-ids":_ctx.selectedStepIds,"has-selected-steps":_ctx.hasSelectedSteps,"is-paste-mode":_ctx.isPasteMode,"dragging-step-id":_ctx.draggingStepId,icons:_ctx.icons,"step-text":_ctx.stepText,onToggleSelect:_ctx.toggleStepSelection,onDeleteStep:_ctx.removeStepById,onDragStart:_ctx.startDrag,onPasteInsert:_ctx.insertCopiedSteps,onToggleCollapse:_ctx.toggleFunctionCollapsed,onEditFunction:_ctx.openEditFunctionModal,onRenameFunction:_ctx.renameFunction,onAcceptSuggestion:_ctx.acceptSuggestion,onDismissSuggestion:_ctx.dismissSuggestion,onInsertFunction:_ctx.insertFunction,onEditArguments:_ctx.openArgumentEditor,onSaveArguments:_ctx.saveArguments,onCancelArguments:_ctx.closeArgumentEditor},null,8/* PROPS */,["steps","functions","suggestion","argument-editor","selected-step-ids","has-selected-steps","is-paste-mode","dragging-step-id","icons","step-text","onToggleSelect","onDeleteStep","onDragStart","onPasteInsert","onToggleCollapse","onEditFunction","onRenameFunction","onAcceptSuggestion","onDismissSuggestion","onInsertFunction","onEditArguments","onSaveArguments","onCancelArguments"]),_cache[2]||(_cache[2]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",{class:"hint"},"Recording opens in a new browser window.",-1/* CACHED */)),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_StartModal,{show:_ctx.showModal,"start-url":_ctx.startUrl,"clear-site-data":_ctx.clearSiteData,"confirm-disabled":_ctx.confirmStartDisabled,onCancel:_ctx.closeModal,onConfirm:_ctx.confirmStart,"onUpdate:startUrl":_cache[0]||(_cache[0]=$event=>_ctx.startUrl=$event),"onUpdate:clearSiteData":_cache[1]||(_cache[1]=$event=>_ctx.clearSiteData=$event)},null,8/* PROPS */,["show","start-url","clear-site-data","confirm-disabled","onCancel","onConfirm"]),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_FunctionModal,{show:_ctx.functionModal.show,mode:_ctx.functionModal.mode,"initial-name":_ctx.functionModal.name,"initial-description":_ctx.functionModal.description,"initial-parameters":_ctx.functionModal.parameters,note:_ctx.functionModal.note,validate:_ctx.functionModal.validate??undefined,icons:_ctx.icons,onCancel:_ctx.closeFunctionModal,onSave:_ctx.saveFunctionModal},null,8/* PROPS */,["show","mode","initial-name","initial-description","initial-parameters","note","validate","icons","onCancel","onSave"])],64/* STABLE_FRAGMENT */);}
+
+/***/ },
+
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/BulkActions.vue?vue&type=template&id=02e65faf&ts=true"
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/BulkActions.vue?vue&type=template&id=02e65faf&ts=true ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
+const _hoisted_1=["aria-hidden"];const _hoisted_2=["disabled","hidden","innerHTML"];const _hoisted_3=["disabled","hidden","innerHTML"];const _hoisted_4=["disabled","hidden","innerHTML"];const _hoisted_5=["hidden","title"];const _hoisted_6=["disabled"];const _hoisted_7=["disabled","hidden","title","innerHTML"];const _hoisted_8=["innerHTML"];function render(_ctx,_cache,$props,$setup,$data,$options){return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",{class:(0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["bulk-actions",{'is-visible':_ctx.showBulkBar}]),"aria-hidden":!_ctx.showBulkBar},[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"bulk-icon-btn bulk-delete",type:"button",disabled:!_ctx.hasSelectedSteps,hidden:!_ctx.hasSelectedSteps,title:"Delete selected",onClick:_cache[0]||(_cache[0]=$event=>_ctx.$emit('delete-selected')),innerHTML:_ctx.icons.trash},null,8/* PROPS */,_hoisted_2),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"bulk-icon-btn bulk-copy",type:"button",disabled:!_ctx.hasSelectedSteps,hidden:!_ctx.hasSelectedSteps,title:"Copy selected",onClick:_cache[1]||(_cache[1]=$event=>_ctx.$emit('copy-selected')),innerHTML:_ctx.icons.copy},null,8/* PROPS */,_hoisted_3),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"bulk-icon-btn bulk-cut",type:"button",disabled:!_ctx.hasSelectedSteps,hidden:!_ctx.hasSelectedSteps,title:"Cut selected",onClick:_cache[2]||(_cache[2]=$event=>_ctx.$emit('cut-selected')),innerHTML:_ctx.icons.scissors},null,8/* PROPS */,_hoisted_4),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Tooltip lives on the wrapper so it shows while the button is disabled "),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span",{class:"bulk-function-wrap",hidden:!_ctx.hasSelectedSteps,title:_ctx.createFunctionTitle},[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"bulk-icon-btn bulk-function",type:"button",disabled:!_ctx.canCreateFunction,"aria-label":"Create function from selected",onClick:_cache[3]||(_cache[3]=$event=>_ctx.$emit('create-function'))},[...(_cache[6]||(_cache[6]=[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span",{class:"fx-label"},"f(x)",-1/* CACHED */)]))],8/* PROPS */,_hoisted_6)],8/* PROPS */,_hoisted_5),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:(0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["bulk-icon-btn bulk-paste",{active:_ctx.isPasteMode}]),type:"button",disabled:_ctx.copiedStepsCount===0,hidden:_ctx.copiedStepsCount===0,title:_ctx.isPasteMode?'Cancel paste mode':'Paste copied',onClick:_cache[4]||(_cache[4]=$event=>_ctx.$emit('paste-click')),innerHTML:_ctx.icons.paste},null,10/* CLASS, PROPS */,_hoisted_7),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"bulk-icon-btn bulk-close",type:"button",title:"Hide bulk actions",onClick:_cache[5]||(_cache[5]=$event=>_ctx.$emit('hide')),innerHTML:_ctx.icons.close},null,8/* PROPS */,_hoisted_8)],10/* CLASS, PROPS */,_hoisted_1);}
+
+/***/ },
+
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/CallArguments.vue?vue&type=template&id=6c62cf3c&ts=true"
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/CallArguments.vue?vue&type=template&id=6c62cf3c&ts=true ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
+const _hoisted_1=["aria-label"];const _hoisted_2=["for"];const _hoisted_3={class:"call-argument-name"};const _hoisted_4={class:"call-argument-type"};const _hoisted_5=["id","value","onChange","onKeydown"];const _hoisted_6=["id","type","inputmode","placeholder","value","onInput","onKeydown"];const _hoisted_7={key:2,class:"call-argument-error",role:"alert"};function render(_ctx,_cache,$props,$setup,$data,$options){return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",{ref:"root",class:"call-arguments",role:"group","aria-label":`Values for ${_ctx.fn.name}`,onMousedown:_cache[0]||(_cache[0]=//@ts-ignore
+(...args)=>_ctx.keepFocusInside&&_ctx.keepFocusInside(...args)),onFocusout:_cache[1]||(_cache[1]=//@ts-ignore
+(...args)=>_ctx.onFocusOut&&_ctx.onFocusOut(...args))},[((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment,null,(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.fn.parameters,(parameter,index)=>{return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",{key:parameter.name,class:(0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["call-argument",{invalid:!!_ctx.errors[index],missing:!_ctx.draft[index]}])},[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label",{class:"call-argument-label",for:_ctx.inputId(index)},[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span",_hoisted_3,(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(parameter.name),1/* TEXT */),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span",_hoisted_4,(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(parameter.type||'any'),1/* TEXT */)],8/* PROPS */,_hoisted_2),_ctx.inputFor(parameter).kind==='boolean'?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("select",{key:0,id:_ctx.inputId(index),ref_for:true,ref:el=>_ctx.setInput(index,el),class:"modal-input call-argument-input",value:_ctx.draft[index],onChange:$event=>_ctx.setValue(index,$event.target.value),onKeydown:$event=>_ctx.onKeydown(index,$event)},[...(_cache[2]||(_cache[2]=[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("option",{value:""},null,-1/* CACHED */),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("option",{value:"true"},"true",-1/* CACHED */),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("option",{value:"false"},"false",-1/* CACHED */)]))],40/* PROPS, NEED_HYDRATION */,_hoisted_5)):((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("input",{key:1,id:_ctx.inputId(index),ref_for:true,ref:el=>_ctx.setInput(index,el),class:"modal-input call-argument-input",type:_ctx.inputFor(parameter).inputType,inputmode:_ctx.inputFor(parameter).inputMode||undefined,placeholder:_ctx.inputFor(parameter).placeholder,value:_ctx.draft[index],autocomplete:"off",spellcheck:"false",onInput:$event=>_ctx.onInput(index,$event),onKeydown:$event=>_ctx.onKeydown(index,$event)},null,40/* PROPS, NEED_HYDRATION */,_hoisted_6)),_ctx.errors[index]?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",_hoisted_7,(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.errors[index]),1/* TEXT */)):(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if",true)],2/* CLASS */);}),128/* KEYED_FRAGMENT */)),_cache[3]||(_cache[3]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",{class:"call-arguments-hint"}," Tab or Enter: next value · Shift+Tab: back · Esc: cancel ",-1/* CACHED */))],40/* PROPS, NEED_HYDRATION */,_hoisted_1);}
+
+/***/ },
+
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/FunctionModal.vue?vue&type=template&id=4d204dd9&ts=true"
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/FunctionModal.vue?vue&type=template&id=4d204dd9&ts=true ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
+const _hoisted_1={id:"function-modal-title",class:"modal-title"};const _hoisted_2={class:"function-params-header"};const _hoisted_3={key:0,class:"function-params-empty"};const _hoisted_4={key:1,class:"function-param function-param-columns","aria-hidden":"true"};const _hoisted_5=["onUpdate:modelValue","aria-label"];const _hoisted_6=["onUpdate:modelValue","aria-label"];const _hoisted_7=["value"];const _hoisted_8=["title","onClick","innerHTML"];const _hoisted_9={key:0,class:"function-param-hint"};const _hoisted_10={key:1,class:"function-param-hint"};const _hoisted_11={key:2,class:"function-params-note"};const _hoisted_12={key:3,class:"function-params-note"};const _hoisted_13={key:4,class:"function-errors"};const _hoisted_14={class:"modal-actions"};function render(_ctx,_cache,$props,$setup,$data,$options){return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",{class:(0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["modal",{show:_ctx.show}]),"aria-hidden":"false"},[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",{class:"modal-backdrop",onClick:_cache[0]||(_cache[0]=$event=>_ctx.$emit('cancel'))}),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",{class:"modal-card function-modal",role:"dialog","aria-labelledby":"function-modal-title",onKeydown:_cache[8]||(_cache[8]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($event=>_ctx.$emit('cancel'),["prevent"]),["esc"]))},[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",_hoisted_1,(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.mode==='edit'?'Edit Function':'Create Function'),1/* TEXT */),_cache[13]||(_cache[13]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label",{class:"modal-label",for:"function-name"},"Name",-1/* CACHED */)),(0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input",{id:"function-name",ref:"nameInput","onUpdate:modelValue":_cache[1]||(_cache[1]=$event=>_ctx.name=$event),class:"modal-input",placeholder:"login",autocomplete:"off",onKeydown:_cache[2]||(_cache[2]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(//@ts-ignore
+(...args)=>_ctx.save&&_ctx.save(...args),["prevent"]),["enter"]))},null,544/* NEED_HYDRATION, NEED_PATCH */),[[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText,_ctx.name]]),_cache[14]||(_cache[14]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label",{class:"modal-label function-description-label",for:"function-description"},"Description",-1/* CACHED */)),(0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("textarea",{id:"function-description","onUpdate:modelValue":_cache[3]||(_cache[3]=$event=>_ctx.description=$event),class:"modal-input function-description",rows:"2",placeholder:"What this function does (optional)"},null,512/* NEED_PATCH */),[[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText,_ctx.description]]),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",_hoisted_2,[_cache[9]||(_cache[9]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span",{class:"modal-label"},"Parameters",-1/* CACHED */)),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"function-param-add",type:"button",onClick:_cache[4]||(_cache[4]=//@ts-ignore
+(...args)=>_ctx.addParameter&&_ctx.addParameter(...args))}," + Add parameter ")]),_ctx.parameters.length===0?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",_hoisted_3,"No parameters.")):((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",_hoisted_4,[...(_cache[10]||(_cache[10]=[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span",null,"Name",-1/* CACHED */),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span",null,"Type",-1/* CACHED */)]))])),((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment,null,(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.parameters,(parameter,index)=>{return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",{key:parameter.key,class:"function-param"},[(0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input",{"onUpdate:modelValue":$event=>parameter.name=$event,class:"modal-input",autocomplete:"off","aria-label":`Parameter ${index+1} name`,onKeydown:_cache[5]||(_cache[5]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(//@ts-ignore
+(...args)=>_ctx.save&&_ctx.save(...args),["prevent"]),["enter"]))},null,40/* PROPS, NEED_HYDRATION */,_hoisted_5),[[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText,parameter.name]]),(0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("select",{"onUpdate:modelValue":$event=>parameter.type=$event,class:"modal-input","aria-label":`Parameter ${index+1} type`},[_cache[11]||(_cache[11]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("option",{value:""},"any",-1/* CACHED */)),((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment,null,(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.typeOptions(parameter),type=>{return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("option",{key:type,value:type},(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(type),9/* TEXT, PROPS */,_hoisted_7);}),128/* KEYED_FRAGMENT */))],8/* PROPS */,_hoisted_6),[[vue__WEBPACK_IMPORTED_MODULE_0__.vModelSelect,parameter.type]]),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"function-param-remove",type:"button",title:`Remove parameter ${index+1}`,onClick:$event=>_ctx.removeParameter(index),innerHTML:_ctx.icons.close},null,8/* PROPS */,_hoisted_8),parameter.link?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",_hoisted_9," From line "+(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(parameter.link.lineLabel)+": "+(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(parameter.link.value),1/* TEXT */)):parameter.value?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",_hoisted_10," Value: "+(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(parameter.value),1/* TEXT */)):(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if",true)]);}),128/* KEYED_FRAGMENT */)),_ctx.hasLinkedParameters?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",_hoisted_11,[...(_cache[12]||(_cache[12]=[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Linked lines will use ",-1/* CACHED */),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("code",null,"$name",-1/* CACHED */),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" in place of the recorded value. Remove a parameter to keep that line's value fixed. ",-1/* CACHED */)]))])):(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if",true),_ctx.note?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",_hoisted_12,(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.note),1/* TEXT */)):(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if",true),_ctx.errors.length?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("ul",_hoisted_13,[((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment,null,(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.errors,error=>{return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("li",{key:error},(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(error),1/* TEXT */);}),128/* KEYED_FRAGMENT */))])):(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if",true),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",_hoisted_14,[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{type:"button",onClick:_cache[6]||(_cache[6]=$event=>_ctx.$emit('cancel'))},"Cancel"),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"primary",type:"button",onClick:_cache[7]||(_cache[7]=//@ts-ignore
+(...args)=>_ctx.save&&_ctx.save(...args))},(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.mode==='edit'?'Save':'Create'),1/* TEXT */)])],32/* NEED_HYDRATION */)],2/* CLASS */);}
+
+/***/ },
+
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/InsertMenu.vue?vue&type=template&id=20c8f9c4&ts=true"
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/InsertMenu.vue?vue&type=template&id=20c8f9c4&ts=true ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
+const _hoisted_1=["aria-expanded","innerHTML"];const _hoisted_2={key:0,class:"insert-dropdown",role:"menu"};const _hoisted_3={key:1,class:"insert-dropdown insert-functions"};const _hoisted_4=["aria-activedescendant"];const _hoisted_5={key:0,class:"insert-empty"};const _hoisted_6={key:1,class:"insert-empty"};const _hoisted_7={key:2,ref:"list",class:"insert-function-list",role:"listbox"};const _hoisted_8=["id","aria-selected","onMouseenter","onClick"];const _hoisted_9={class:"insert-function-signature"};const _hoisted_10={key:0,class:"insert-function-description"};function render(_ctx,_cache,$props,$setup,$data,$options){return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",{ref:"root",class:"insert-menu",onKeydown:_cache[7]||(_cache[7]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(//@ts-ignore
+(...args)=>_ctx.close&&_ctx.close(...args),["prevent","stop"]),["esc"]))},[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"insert-button",type:"button",title:"Insert a line or function","aria-haspopup":"menu","aria-expanded":_ctx.view!==null,onClick:_cache[0]||(_cache[0]=//@ts-ignore
+(...args)=>_ctx.toggle&&_ctx.toggle(...args)),innerHTML:_ctx.icons.plus},null,8/* PROPS */,_hoisted_1),_ctx.view==='menu'?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",_hoisted_2,[_cache[8]||(_cache[8]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"insert-option",type:"button",role:"menuitem",disabled:"",title:"Coming once recorded lines can be edited (TMD-13)"},[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" New line "),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span",{class:"insert-option-note"},"coming soon")],-1/* CACHED */)),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{ref:"functionOption",class:"insert-option",type:"button",role:"menuitem",onClick:_cache[1]||(_cache[1]=//@ts-ignore
+(...args)=>_ctx.showFunctions&&_ctx.showFunctions(...args))}," Function ",512/* NEED_PATCH */)])):_ctx.view==='functions'?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",_hoisted_3,[(0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input",{ref:"searchInput","onUpdate:modelValue":_cache[2]||(_cache[2]=$event=>_ctx.query=$event),class:"modal-input insert-search",placeholder:"Search functions","aria-label":"Search functions",autocomplete:"off",spellcheck:"false",role:"combobox","aria-autocomplete":"list","aria-activedescendant":_ctx.matches.length?_ctx.optionId(_ctx.activeIndex):undefined,onKeydown:[_cache[3]||(_cache[3]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($event=>_ctx.move(1),["prevent"]),["down"])),_cache[4]||(_cache[4]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($event=>_ctx.move(-1),["prevent"]),["up"])),_cache[5]||(_cache[5]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($event=>_ctx.choose(_ctx.activeIndex),["prevent"]),["enter"]))]},null,40/* PROPS, NEED_HYDRATION */,_hoisted_4),[[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText,_ctx.query]]),_ctx.functions.length===0?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",_hoisted_5," No functions in this recording yet. Select lines and use f(x) to create one. ")):_ctx.matches.length===0?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",_hoisted_6,"No functions match.")):((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("ul",_hoisted_7,[((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment,null,(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.matches,(fn,index)=>{return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("li",{id:_ctx.optionId(index),key:fn.id,class:(0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["insert-function",{active:index===_ctx.activeIndex}]),role:"option","aria-selected":index===_ctx.activeIndex,onMousedown:_cache[6]||(_cache[6]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(()=>{},["prevent"])),onMouseenter:$event=>_ctx.activeIndex=index,onClick:$event=>_ctx.choose(index)},[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",_hoisted_9,(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.signature(fn)),1/* TEXT */),fn.description?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",_hoisted_10,(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(fn.description),1/* TEXT */)):(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if",true)],42/* CLASS, PROPS, NEED_HYDRATION */,_hoisted_8);}),128/* KEYED_FRAGMENT */))],512/* NEED_PATCH */))])):(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if",true)],544/* NEED_HYDRATION, NEED_PATCH */);}
+
+/***/ },
+
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/RecorderControls.vue?vue&type=template&id=0754b2a0&ts=true"
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/RecorderControls.vue?vue&type=template&id=0754b2a0&ts=true ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
+const _hoisted_1={class:"actions"};const _hoisted_2=["disabled"];const _hoisted_3=["disabled"];const _hoisted_4=["disabled"];function render(_ctx,_cache,$props,$setup,$data,$options){return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",_hoisted_1,[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"primary",disabled:_ctx.isRecording,onClick:_cache[0]||(_cache[0]=$event=>_ctx.$emit('record'))},"Record",8/* PROPS */,_hoisted_2),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"pause",disabled:!_ctx.isRecording,onClick:_cache[1]||(_cache[1]=$event=>_ctx.$emit('pause-toggle'))},(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.isPaused?'Resume':'Pause'),9/* TEXT, PROPS */,_hoisted_3),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"stop",disabled:!_ctx.isRecording,onClick:_cache[2]||(_cache[2]=$event=>_ctx.$emit('stop'))},"Stop",8/* PROPS */,_hoisted_4),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{onClick:_cache[3]||(_cache[3]=$event=>_ctx.$emit('clear'))},"Clear")]);}
+
+/***/ },
+
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/RecorderHeader.vue?vue&type=template&id=711d7777&ts=true"
+/*!****************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/RecorderHeader.vue?vue&type=template&id=711d7777&ts=true ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
+const _hoisted_1={class:"status"};function render(_ctx,_cache,$props,$setup,$data,$options){return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("header",null,[_cache[0]||(_cache[0]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("h1",null,"Testmate Studio",-1/* CACHED */)),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",_hoisted_1,(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.statusText),1/* TEXT */)]);}
+
+/***/ },
+
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/StartModal.vue?vue&type=template&id=621e53f7&ts=true"
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/StartModal.vue?vue&type=template&id=621e53f7&ts=true ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
+const _hoisted_1={class:"modal-card"};const _hoisted_2=["value"];const _hoisted_3={class:"modal-check",for:"clear-site-data"};const _hoisted_4=["checked"];const _hoisted_5={class:"modal-actions"};const _hoisted_6=["disabled"];function render(_ctx,_cache,$props,$setup,$data,$options){return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",{class:(0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["modal",{show:_ctx.show}]),"aria-hidden":"false"},[_cache[8]||(_cache[8]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",{class:"modal-backdrop"},null,-1/* CACHED */)),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",_hoisted_1,[_cache[6]||(_cache[6]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",{class:"modal-title"},"Start Recording",-1/* CACHED */)),_cache[7]||(_cache[7]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label",{class:"modal-label",for:"start-url"},"Start URL",-1/* CACHED */)),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input",{id:"start-url",ref:"startInput",value:_ctx.startUrl,class:"modal-input",placeholder:"https://example.com",onInput:_cache[0]||(_cache[0]=$event=>_ctx.$emit('update:start-url',$event.target.value)),onKeydown:_cache[1]||(_cache[1]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($event=>_ctx.$emit('confirm'),["prevent"]),["enter"]))},null,40/* PROPS, NEED_HYDRATION */,_hoisted_2),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label",_hoisted_3,[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input",{id:"clear-site-data",type:"checkbox",checked:_ctx.clearSiteData,onChange:_cache[2]||(_cache[2]=$event=>_ctx.$emit('update:clear-site-data',$event.target.checked))},null,40/* PROPS, NEED_HYDRATION */,_hoisted_4),_cache[5]||(_cache[5]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Clear site data before recording ",-1/* CACHED */))]),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",_hoisted_5,[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{onClick:_cache[3]||(_cache[3]=$event=>_ctx.$emit('cancel'))},"Cancel"),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"primary",disabled:_ctx.confirmDisabled,onClick:_cache[4]||(_cache[4]=$event=>_ctx.$emit('confirm'))},"Start",8/* PROPS */,_hoisted_6)])])],2/* CLASS */);}
+
+/***/ },
+
+/***/ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/StepList.vue?vue&type=template&id=3baea8d4&ts=true"
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/StepList.vue?vue&type=template&id=3baea8d4&ts=true ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
+const _hoisted_1={key:0,class:"empty"};const _hoisted_2=["title","onClick","innerHTML"];const _hoisted_3=["title","onClick","innerHTML"];const _hoisted_4={class:"step-select"};const _hoisted_5=["checked","onClick"];const _hoisted_6=["title","aria-expanded","onClick","innerHTML"];const _hoisted_7={class:"step-text function-title"};const _hoisted_8={key:1,class:"function-signature"};const _hoisted_9={key:2,class:"function-signature"};const _hoisted_10=["onDblclick"];const _hoisted_11=["onClick"];const _hoisted_12={class:"function-count"};const _hoisted_13={class:"step-controls"};const _hoisted_14=["onClick","innerHTML"];const _hoisted_15=["onClick","innerHTML"];const _hoisted_16=["onMousedown","innerHTML"];const _hoisted_17={class:"step-text"};const _hoisted_18={class:"step-controls"};const _hoisted_19=["onClick","innerHTML"];const _hoisted_20=["onMousedown","innerHTML"];const _hoisted_21={class:"step-text"};const _hoisted_22={key:4,class:"suggestion-tip",role:"status"};const _hoisted_23={class:"suggestion-text"};const _hoisted_24={key:0,class:"suggestion-detail"};const _hoisted_25={class:"suggestion-actions"};function render(_ctx,_cache,$props,$setup,$data,$options){const _component_CallArguments=(0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("CallArguments");const _component_InsertMenu=(0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("InsertMenu");return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",{class:(0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["steps",{'show-checkboxes':_ctx.hasSelectedSteps}])},[_ctx.steps.length===0?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",_hoisted_1,"No recorded steps yet.")):(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if",true),((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment,null,(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.steps,(item,index)=>{return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",{key:item._uiId,class:(0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["step-item",{'function-block':_ctx.isFunctionItem(item),collapsed:_ctx.isFunctionItem(item)&&item.collapsed,selected:_ctx.selectedStepIds.has(item._uiId),suggested:_ctx.isSuggested(index),dragging:_ctx.draggingStepId===item._uiId,'paste-target':_ctx.isPasteMode}])},[_ctx.isPasteMode?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("button",{key:0,class:"paste-insert paste-insert-before",title:`Paste before this ${_ctx.isFunctionItem(item)?'function':'step'}`,onClick:$event=>_ctx.$emit('paste-insert',item._uiId,'before'),innerHTML:_ctx.icons.plus},null,8/* PROPS */,_hoisted_2)):(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if",true),_ctx.isPasteMode?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("button",{key:1,class:"paste-insert paste-insert-after",title:`Paste after this ${_ctx.isFunctionItem(item)?'function':'step'}`,onClick:$event=>_ctx.$emit('paste-insert',item._uiId,'after'),innerHTML:_ctx.icons.plus},null,8/* PROPS */,_hoisted_3)):(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if",true),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",{class:(0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["step",{'function-header':_ctx.isFunctionItem(item)}])},[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label",_hoisted_4,[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input",{class:"step-checkbox",type:"checkbox",checked:_ctx.selectedStepIds.has(item._uiId),onMousedown:_cache[0]||(_cache[0]=//@ts-ignore
+(...args)=>_ctx.preventShiftTextSelection&&_ctx.preventShiftTextSelection(...args)),onClick:$event=>_ctx.$emit('toggle-select',item._uiId,$event.shiftKey)},null,40/* PROPS, NEED_HYDRATION */,_hoisted_5)]),_ctx.isFunctionItem(item)?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment,{key:0},[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"function-toggle",type:"button",title:item.collapsed?'Expand function':'Collapse function',"aria-expanded":!item.collapsed,onClick:$event=>_ctx.$emit('toggle-collapse',item._uiId),innerHTML:item.collapsed?_ctx.icons.caretRight:_ctx.icons.caretDown},null,8/* PROPS */,_hoisted_6),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",_hoisted_7,[_ctx.renamingId===item._uiId?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment,{key:0},[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span",null,(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(index+1)+". ",1/* TEXT */),(0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input",{ref_for:true,ref:"renameInput","onUpdate:modelValue":_cache[1]||(_cache[1]=$event=>_ctx.renameValue=$event),class:(0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["function-rename-input",{invalid:_ctx.renameInvalid}]),"aria-label":"Function name",onKeydown:[_cache[2]||(_cache[2]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(//@ts-ignore
+(...args)=>_ctx.commitRename&&_ctx.commitRename(...args),["prevent"]),["enter"])),_cache[3]||(_cache[3]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(//@ts-ignore
+(...args)=>_ctx.cancelRename&&_ctx.cancelRename(...args),["prevent"]),["esc"]))],onBlur:_cache[4]||(_cache[4]=//@ts-ignore
+(...args)=>_ctx.onRenameBlur&&_ctx.onRenameBlur(...args))},null,34/* CLASS, NEED_HYDRATION */),[[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText,_ctx.renameValue]])],64/* STABLE_FRAGMENT */)):!_ctx.definitionOf(item)?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span",_hoisted_8,(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(index+1)+". Missing function",1/* TEXT */)):((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span",_hoisted_9,[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span",{class:"function-name",title:"Double-click to rename",onDblclick:$event=>_ctx.startRename(item)},(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(index+1)+". "+(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.definitionOf(item)?.name),41/* TEXT, PROPS, NEED_HYDRATION */,_hoisted_10),_cache[10]||(_cache[10]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)("(",-1/* CACHED */)),((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment,null,(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.callParameters(item),(text,parameterIndex)=>{return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment,{key:parameterIndex},[parameterIndex>0?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment,{key:0},[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(", ")],64/* STABLE_FRAGMENT */)):(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if",true),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span",{class:(0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["function-argument",{missing:!_ctx.hasValue(item,parameterIndex)}]),title:"Click to enter a value",onClick:$event=>_ctx.$emit('edit-arguments',item._uiId,parameterIndex)},(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(text),11/* TEXT, CLASS, PROPS */,_hoisted_11)],64/* STABLE_FRAGMENT */);}),128/* KEYED_FRAGMENT */)),_cache[11]||(_cache[11]=(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(")",-1/* CACHED */))])),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span",_hoisted_12,(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.lineCount(item))+" line"+(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.lineCount(item)===1?'':'s'),1/* TEXT */)]),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",_hoisted_13,[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"step-edit",title:"Edit function",onClick:$event=>_ctx.$emit('edit-function',item._uiId),innerHTML:_ctx.icons.pen},null,8/* PROPS */,_hoisted_14),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"step-delete",title:"Delete function",onClick:$event=>_ctx.$emit('delete-step',item._uiId),innerHTML:_ctx.icons.trash},null,8/* PROPS */,_hoisted_15),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"step-handle",title:"Drag to reorder",onMousedown:$event=>_ctx.$emit('drag-start',$event,item._uiId),innerHTML:_ctx.icons.grip},null,40/* PROPS, NEED_HYDRATION */,_hoisted_16)])],64/* STABLE_FRAGMENT */)):((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment,{key:1},[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",_hoisted_17,(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.stepText(item,`${index+1}`)),1/* TEXT */),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",_hoisted_18,[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"step-delete",title:"Delete step",onClick:$event=>_ctx.$emit('delete-step',item._uiId),innerHTML:_ctx.icons.trash},null,8/* PROPS */,_hoisted_19),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"step-handle",title:"Drag to reorder",onMousedown:$event=>_ctx.$emit('drag-start',$event,item._uiId),innerHTML:_ctx.icons.grip},null,40/* PROPS, NEED_HYDRATION */,_hoisted_20)])],64/* STABLE_FRAGMENT */))],2/* CLASS */),_ctx.isFunctionItem(item)&&_ctx.isEditingArguments(item)?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_CallArguments,{key:_ctx.argumentEditor?.token,fn:_ctx.definitionOf(item),values:item.arguments||{},"focus-index":_ctx.argumentEditor?.focusIndex,onSave:$event=>_ctx.$emit('save-arguments',item._uiId,$event),onCancel:_cache[5]||(_cache[5]=$event=>_ctx.$emit('cancel-arguments'))},null,8/* PROPS */,["fn","values","focus-index","onSave"])):(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if",true),_ctx.isFunctionItem(item)&&!item.collapsed?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment,{key:3},(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.callRows(item,`${index+1}`),row=>{return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",{key:row.key,class:(0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["step function-child",{'function-child-call':row.isCall}]),style:(0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeStyle)({paddingLeft:`${64+row.depth*16}px`})},[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",_hoisted_21,(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(row.text),1/* TEXT */)],6/* CLASS, STYLE */);}),128/* KEYED_FRAGMENT */)):(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if",true),_ctx.suggestion&&_ctx.suggestion.end===index?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",_hoisted_22,[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",_hoisted_23,(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.suggestionText),1/* TEXT */),_ctx.suggestion.kind==='form'&&_ctx.suggestion.groupLabel?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div",_hoisted_24,(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.suggestion.groupLabel),1/* TEXT */)):(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if",true),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div",_hoisted_25,[_ctx.suggestion.kind==='match'?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment,{key:0},[(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{class:"primary",type:"button",onClick:_cache[6]||(_cache[6]=$event=>_ctx.$emit('accept-suggestion','use'))}," Use "+(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.functionName(_ctx.suggestion.functionId)),1/* TEXT */),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{type:"button",onClick:_cache[7]||(_cache[7]=$event=>_ctx.$emit('accept-suggestion','create'))},"Add as new")],64/* STABLE_FRAGMENT */)):((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("button",{key:1,class:"primary",type:"button",onClick:_cache[8]||(_cache[8]=$event=>_ctx.$emit('accept-suggestion','create'))},(0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.suggestion.kind==='wrap'?'Wrap in function':'Create function'),1/* TEXT */)),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button",{type:"button",onClick:_cache[9]||(_cache[9]=$event=>_ctx.$emit('dismiss-suggestion'))},"Dismiss")])])):(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if",true)],2/* CLASS */);}),128/* KEYED_FRAGMENT */)),_ctx.steps.length>0?((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(),(0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_InsertMenu,{key:1,functions:_ctx.functions,icons:_ctx.icons,onInsertFunction:_ctx.onInsertFunction},null,8/* PROPS */,["functions","icons","onInsertFunction"])):(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if",true)],2/* CLASS */);}
+
+/***/ },
+
+/***/ "./common/function-model.ts"
 /*!**********************************!*\
-  !*** ./common/function-model.js ***!
+  !*** ./common/function-model.ts ***!
   \**********************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -13932,20 +14084,19 @@ __webpack_require__.r(__webpack_exports__);
 //   { id, name, description, parameters: [{name, type?}], steps: [item, ...] }
 // A definition's steps may themselves call other functions, whose arguments
 // may reference the outer function's parameters as `$name`.
-const MAX_DEPTH=20;/**
+const MAX_DEPTH=20;/** Function definitions by ID. *//** A segment of text: a parameter reference, or literal text. *//** Parameter values implied by matching items against a function. *//** Where a function's steps were found among the recording's items. *//** A sequence of calls that keeps appearing in the same order. *//**
  * @param item a recording item
- * @returns {boolean} whether the item is a function call
+ * @returns whether the item is a function call
  */function isFunctionItem(item){return!!item&&item.type==='function';}/**
  * Creates a unique ID, e.g. `fn-…` for definitions and `call-…` for calls.
  *
  * @param prefix the ID prefix
- * @returns {string}
  */function createId(prefix='fn'){return`${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}`;}/**
  * @param functions function definitions
- * @returns {Map<string, Object>} definitions by ID
+ * @returns definitions by ID
  */function indexFunctions(functions){return new Map((functions||[]).map(fn=>[fn.id,fn]));}/**
  * @param fn a function definition
- * @returns {string[]} its parameter names
+ * @returns its parameter names
  */function parameterNames(fn){return(fn&&fn.parameters||[]).map(p=>p.name);}/**
  * Splits text into literal text and PHP-style parameter references (`$name`).
  * Only declared names are references, the longest declared name wins
@@ -13954,31 +14105,30 @@ const MAX_DEPTH=20;/**
  *
  * @param text the text to parse
  * @param names declared parameter names
- * @returns {Array<{ref: string}|{literal: string, raw: string}>} segments;
- * literal segments carry the unescaped text and the text as written
+ * @returns segments; literal segments carry the unescaped text and the text
+ * as written
  */function parseParameterReferences(text,names){const source=typeof text==='string'?text:'';const longestFirst=[...names].sort((a,b)=>b.length-a.length);const segments=[];let literal='';let raw='';const flush=()=>{if(raw)segments.push({literal,raw});literal='';raw='';};for(let i=0;i<source.length;i++){if(source[i]==='\\'&&source[i+1]==='$'){literal+='$';raw+='\\$';i++;continue;}if(source[i]==='$'){const name=longestFirst.find(candidate=>source.startsWith(candidate,i+1));if(name){flush();segments.push({ref:name});i+=name.length;continue;}}literal+=source[i];raw+=source[i];}flush();return segments;}/**
  * Replaces parameter references (`$name`) in text. `\$` is left as written.
+ * Values that aren't text are returned unchanged.
  *
  * @param text the text
  * @param names declared parameter names
  * @param replacer called with each referenced name; returns the replacement,
  * or null/undefined to keep the reference as is
- * @returns {string}
- */function replaceParameterReferences(text,names,replacer){if(typeof text!=='string'||!names.length)return text;return parseParameterReferences(text,names).map(segment=>{if(!segment.ref)return segment.raw;const replacement=replacer(segment.ref);return replacement==null?`$${segment.ref}`:replacement;}).join('');}/**
+ */function replaceParameterReferences(text,names,replacer){if(typeof text!=='string'||!names.length)return text;return parseParameterReferences(text,names).map(segment=>{if(segment.ref===undefined)return segment.raw;const replacement=replacer(segment.ref);return replacement==null?`$${segment.ref}`:replacement;}).join('');}/**
  * Escapes references to the given parameters so literal text such as a
  * typed "$email" is not later read as the `email` parameter.
  *
  * @param text the text
  * @param names declared parameter names
- * @returns {string}
  */function escapeParameterReferences(text,names){return replaceParameterReferences(text,names,name=>`\\$${name}`);}/**
  * Applies a mapping to every value an item holds: a line's value, or each of
  * a call's arguments.
  *
  * @param item a recording item
  * @param mapper function from a value to its new value
- * @returns {Object} a new item
- */function mapItemValues(item,mapper){if(isFunctionItem(item)){const args={};Object.keys(item.arguments||{}).forEach(name=>{args[name]=mapper(item.arguments[name]);});return{...item,arguments:args};}return{...item,value:mapper(item.value)};}/**
+ * @returns a new item
+ */function mapItemValues(item,mapper){if(isFunctionItem(item)){const args={};const source=item.arguments||{};Object.keys(source).forEach(name=>{args[name]=mapper(source[name]);});return{...item,arguments:args};}return{...item,value:mapper(item.value)};}/**
  * Fills a definition's item with a call's values: each `$name` the call has
  * a value for is replaced by it; references without a value stay as they
  * are.
@@ -13986,44 +14136,43 @@ const MAX_DEPTH=20;/**
  * @param item one of the definition's items (a line or a nested call)
  * @param fn the called definition
  * @param args the call's arguments, by parameter name
- * @returns {Object} a new item
+ * @returns a new item
  */function bindArguments(item,fn,args={}){const names=parameterNames(fn);return mapItemValues(item,value=>replaceParameterReferences(value,names,name=>typeof args[name]==='string'&&args[name]!==''?args[name]:null));}/**
  * Expands items into the recorded lines they stand for, replacing each
  * call's parameter references with its arguments.
  *
  * @param items recording items
  * @param functionsById definitions by ID
- * @returns {Object[]} recorded lines
+ * @returns recorded lines
  */function expandItems(items,functionsById,depth=0){const lines=[];(items||[]).forEach(item=>{if(!isFunctionItem(item)){lines.push(item);return;}const fn=functionsById.get(item.functionId);if(!fn||depth>=MAX_DEPTH)return;const names=parameterNames(fn);const args=item.arguments||{};expandItems(fn.steps,functionsById,depth+1).forEach(line=>{lines.push({...line,value:replaceParameterReferences(line.value,names,name=>typeof args[name]==='string'?args[name]:null)});});});return lines;}/**
  * @param functions function definitions
  * @param roots items whose calls are in use
- * @returns {Object[]} the definitions reachable from the roots, directly or
- * through other definitions, in library order
+ * @returns the definitions reachable from the roots, directly or through
+ * other definitions, in library order
  */function reachableFunctions(functions,roots){const byId=indexFunctions(functions);const used=new Set();const visit=items=>(items||[]).forEach(item=>{if(!isFunctionItem(item)||used.has(item.functionId))return;const fn=byId.get(item.functionId);if(!fn)return;used.add(fn.id);visit(fn.steps);});visit(roots);return(functions||[]).filter(fn=>used.has(fn.id));}/**
  * @param fn a function definition
  * @param targetId a definition ID
  * @param functionsById definitions by ID
- * @returns {boolean} whether fn calls targetId, directly or indirectly
- */function callsFunction(fn,targetId,functionsById,depth=0){if(!fn||depth>=MAX_DEPTH)return false;return(fn.steps||[]).some(item=>isFunctionItem(item)&&(item.functionId===targetId||callsFunction(functionsById.get(item.functionId),targetId,functionsById,depth+1)));}/**
+ * @returns whether fn calls targetId, directly or indirectly
+ */function callsFunction(fn,targetId,functionsById,depth=0){if(!fn||depth>=MAX_DEPTH)return false;return(fn.steps||[]).some(item=>isFunctionItem(item)&&(item.functionId===targetId||callsFunction(functionsById.get(item.functionId),targetId,functionsById,depth+1)));}/** A function item saved before the library existed. */const isLegacyFunctionItem=item=>isFunctionItem(item)&&!item.functionId&&Array.isArray(item.steps);/**
  * Converts function items saved before the library existed (each holding its
  * own copy of its lines and parameter values) into a definition plus a call.
  *
  * @param items recording items
  * @param functions function definitions
- * @returns {{items: Object[], functions: Object[]}}
- */function migrateLegacyFunctions(items,functions){const library=(functions||[]).slice();const migrated=(items||[]).map(item=>{if(!isFunctionItem(item)||item.functionId||!Array.isArray(item.steps))return item;const args={};const parameters=(item.parameters||[]).map(({value,...parameter})=>{if(typeof value==='string')args[parameter.name]=value;return parameter;});library.push({id:item.id,name:item.name,description:item.description||'',parameters,steps:item.steps});return{type:'function',id:createId('call'),functionId:item.id,collapsed:!!item.collapsed,arguments:args};});return{items:migrated,functions:library};}// === Matching ===
+ */function migrateLegacyFunctions(items,functions){const library=(functions||[]).slice();const migrated=(items||[]).map(item=>{if(!isLegacyFunctionItem(item))return item;const args={};const parameters=(item.parameters||[]).map(({value,...parameter})=>{if(typeof value==='string')args[parameter.name]=value;return parameter;});library.push({id:item.id,name:item.name,description:item.description||'',parameters,steps:item.steps});return{type:'function',id:createId('call'),functionId:item.id,collapsed:!!item.collapsed,arguments:args};});return{items:migrated,functions:library};}// === Matching ===
 const escapeRegExp=text=>text.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');/**
  * Matches text against a template that may reference parameters.
  *
  * @param template the template, e.g. `label=$city`
  * @param text the text to match, e.g. `label=Paris`
  * @param names declared parameter names
- * @returns {Object|null} the referenced parameters' values, e.g.
- * `{city: 'Paris'}`, or null if the text does not fit the template
- */function matchTemplate(template,text,names){const source=typeof text==='string'?text:'';const segments=parseParameterReferences(template,names);const refs=segments.filter(s=>s.ref).map(s=>s.ref);const pattern=segments.map(s=>s.ref?'([\\s\\S]*?)':escapeRegExp(s.literal)).join('');const match=new RegExp(`^${pattern}$`).exec(source);if(!match)return null;const bindings={};for(let i=0;i<refs.length;i++){const value=match[i+1];if(refs[i]in bindings&&bindings[refs[i]]!==value)return null;bindings[refs[i]]=value;}return bindings;}const locatorsOf=target=>{if(Array.isArray(target)){return target.map(entry=>Array.isArray(entry)?entry[0]:entry).filter(locator=>typeof locator==='string'&&locator);}return typeof target==='string'&&target?[target]:[];};// Positions and generated IDs change between runs of the same form
+ * @returns the referenced parameters' values, e.g. `{city: 'Paris'}`, or
+ * null if the text does not fit the template
+ */function matchTemplate(template,text,names){const source=typeof text==='string'?text:'';const segments=parseParameterReferences(template,names);const refs=segments.flatMap(s=>s.ref===undefined?[]:[s.ref]);const pattern=segments.map(s=>s.ref!==undefined?'([\\s\\S]*?)':escapeRegExp(s.literal)).join('');const match=new RegExp(`^${pattern}$`).exec(source);if(!match)return null;const bindings={};for(let i=0;i<refs.length;i++){const value=match[i+1];if(refs[i]in bindings&&bindings[refs[i]]!==value)return null;bindings[refs[i]]=value;}return bindings;}const locatorsOf=target=>{if(Array.isArray(target)){return target.map(entry=>Array.isArray(entry)?entry[0]:entry).filter(locator=>typeof locator==='string'&&!!locator);}return typeof target==='string'&&target?[target]:[];};// Positions and generated IDs change between runs of the same form
 const normalizeLocator=locator=>locator.replace(/\d+/g,'#');/**
- * @returns {boolean} whether two recorded targets point at the same element:
- * they share a locator, or one that only differs in its numbers
+ * @returns whether two recorded targets point at the same element: they
+ * share a locator, or one that only differs in its numbers
  */function targetsSimilar(a,b){const first=locatorsOf(a);const second=locatorsOf(b);if(!first.length||!second.length)return first.length===second.length;if(first.some(locator=>second.includes(locator)))return true;const normalized=new Set(first.map(normalizeLocator));return second.some(locator=>normalized.has(normalizeLocator(locator)));}const mergeBindings=(into,from)=>{if(!from)return false;return Object.keys(from).every(name=>{if(name in into&&into[name]!==from[name])return false;into[name]=from[name];return true;});};/**
  * Matches recording items against a function's steps. Lines match when they
  * use the same command on a similar target and their value fits the step's
@@ -14033,31 +14182,27 @@ const normalizeLocator=locator=>locator.replace(/\d+/g,'#');/**
  * @param items recording items
  * @param templates the function's steps (or their expanded lines)
  * @param names the function's parameter names
- * @returns {Object|null} the parameter values the items imply, or null
- */function matchSequence(items,templates,names){if(!items.length||items.length!==templates.length)return null;const bindings={};for(let i=0;i<items.length;i++){const item=items[i];const template=templates[i];if(isFunctionItem(item)!==isFunctionItem(template))return null;if(isFunctionItem(item)){if(item.functionId!==template.functionId)return null;const args=item.arguments||{};const templateArgs=template.arguments||{};const ok=Object.keys(templateArgs).every(name=>mergeBindings(bindings,matchTemplate(templateArgs[name],args[name],names)));if(!ok)return null;}else{if(item.command!==template.command)return null;if(!targetsSimilar(item.target,template.target))return null;if(!mergeBindings(bindings,matchTemplate(template.value,item.value,names))){return null;}}}return bindings;}/**
+ * @returns the parameter values the items imply, or null
+ */function matchSequence(items,templates,names){if(!items.length||items.length!==templates.length)return null;const bindings={};for(let i=0;i<items.length;i++){const item=items[i];const template=templates[i];if(isFunctionItem(item)){if(!isFunctionItem(template))return null;if(item.functionId!==template.functionId)return null;const args=item.arguments||{};const templateArgs=template.arguments||{};const ok=Object.keys(templateArgs).every(name=>mergeBindings(bindings,matchTemplate(templateArgs[name],args[name],names)));if(!ok)return null;}else{if(isFunctionItem(template))return null;if(item.command!==template.command)return null;if(!targetsSimilar(item.target,template.target))return null;if(!mergeBindings(bindings,matchTemplate(template.value,item.value,names))){return null;}}}return bindings;}/**
  * Matches items against a function, either step for step or against the
  * lines its nested calls expand to.
  *
- * @returns {Object|null} the call's arguments, or null
+ * @returns the call's arguments, or null
  */function matchFunction(items,fn,functionsById){const names=parameterNames(fn);const direct=matchSequence(items,fn.steps||[],names);if(direct)return direct;if(!(fn.steps||[]).some(isFunctionItem))return null;return matchSequence(items,expandItems(fn.steps,functionsById),names);}const lengthsToTry=(fn,functionsById)=>{const lengths=new Set([(fn.steps||[]).length]);if((fn.steps||[]).some(isFunctionItem)){lengths.add(expandItems(fn.steps,functionsById).length);}return Array.from(lengths).filter(length=>length>=2);};/**
  * Finds the function the last recorded items are an instance of, preferring
  * the match covering the most items.
  *
  * @param items recording items
  * @param functions function definitions
- * @returns {{functionId: string, start: number, end: number, arguments: Object}|null}
- */function findTrailingMatch(items,functions){const byId=indexFunctions(functions);let best=null;(functions||[]).forEach(fn=>{lengthsToTry(fn,byId).forEach(length=>{if(length>items.length||best&&best.end-best.start+1>=length)return;const start=items.length-length;const args=matchFunction(items.slice(start),fn,byId);if(args)best={functionId:fn.id,start,end:items.length-1,arguments:args};});});return best;}/**
+ */function findTrailingMatch(items,functions){const byId=indexFunctions(functions);let best=null;(functions||[]).forEach(fn=>{lengthsToTry(fn,byId).forEach(length=>{const current=best;if(length>items.length||current&&current.end-current.start+1>=length)return;const start=items.length-length;const args=matchFunction(items.slice(start),fn,byId);if(args)best={functionId:fn.id,start,end:items.length-1,arguments:args};});});return best;}/**
  * Finds a function that the items in [start, end] are an instance of.
- *
- * @returns {{functionId: string, start: number, end: number, arguments: Object}|null}
  */function findRangeMatch(items,start,end,functions){const byId=indexFunctions(functions);const range=items.slice(start,end+1);for(const fn of functions||[]){const args=matchFunction(range,fn,byId);if(args)return{functionId:fn.id,start,end,arguments:args};}return null;}/**
  * Finds other places where a function's steps appear as top-level items.
  *
  * @param items recording items
  * @param fn the function definition
  * @param functions all function definitions
- * @returns {Array<{start: number, end: number, arguments: Object}>} in order,
- * not overlapping
+ * @returns matches in order, not overlapping
  */function findOccurrences(items,fn,functions){const byId=indexFunctions(functions);const found=[];const lengths=lengthsToTry(fn,byId);for(let start=0;start<items.length;start++){for(const length of lengths){if(start+length>items.length)continue;const args=matchFunction(items.slice(start,start+length),fn,byId);if(args){found.push({start,end:start+length-1,arguments:args});start+=length-1;break;}}}return found;}/**
  * Finds a sequence of function calls that keeps appearing in the same order
  * and is not already a function of its own, so it can be offered for
@@ -14066,19 +14211,18 @@ const normalizeLocator=locator=>locator.replace(/\d+/g,'#');/**
  * @param items recording items
  * @param functions function definitions
  * @param isDismissed called with a sequence's signature
- * @returns {{functionIds: string[], signature: string, count: number, start: number, end: number}|null}
- * the longest such sequence (then the most frequent); start/end are its last
- * occurrence
- */function findRepeatedCalls(items,functions,isDismissed=()=>false){const wrapped=new Set((functions||[]).filter(fn=>fn.steps.length>0&&fn.steps.every(isFunctionItem)).map(fn=>fn.steps.map(step=>step.functionId).join('>')));const starts=new Map();let runStart=-1;for(let i=0;i<=items.length;i++){if(i<items.length&&isFunctionItem(items[i])){if(runStart<0)runStart=i;continue;}if(runStart>=0){for(let length=2;length<=i-runStart;length++){for(let s=runStart;s+length<=i;s++){const key=items.slice(s,s+length).map(item=>item.functionId).join('>');if(!starts.has(key))starts.set(key,[]);starts.get(key).push(s);}}}runStart=-1;}let best=null;starts.forEach((positions,key)=>{const length=key.split('>').length;const separate=[];positions.forEach(position=>{if(!separate.length||position>=separate[separate.length-1]+length){separate.push(position);}});const signature=`wrap:${key}`;if(separate.length<2||wrapped.has(key)||isDismissed(signature))return;const last=separate[separate.length-1];const better=!best||length>best.functionIds.length||length===best.functionIds.length&&separate.length>best.count||length===best.functionIds.length&&separate.length===best.count&&last>best.start;if(better){best={functionIds:key.split('>'),signature,count:separate.length,start:last,end:last+length-1};}});return best;}/**
- * @returns {string} an identity for the items in [start, end], used to tell
- * whether they have changed since a suggestion was made
+ * @returns the longest such sequence (then the most frequent); start/end are
+ * its last occurrence
+ */function findRepeatedCalls(items,functions,isDismissed=()=>false){const wrapped=new Set((functions||[]).filter(fn=>fn.steps.length>0&&fn.steps.every(isFunctionItem)).map(fn=>fn.steps.map(step=>step.functionId).join('>')));const starts=new Map();let runStart=-1;for(let i=0;i<=items.length;i++){if(i<items.length&&isFunctionItem(items[i])){if(runStart<0)runStart=i;continue;}if(runStart>=0){for(let length=2;length<=i-runStart;length++){for(let s=runStart;s+length<=i;s++){const key=items.slice(s,s+length).map(item=>item.functionId).join('>');const positions=starts.get(key)||[];positions.push(s);starts.set(key,positions);}}}runStart=-1;}let best=null;starts.forEach((positions,key)=>{const length=key.split('>').length;const separate=[];positions.forEach(position=>{if(!separate.length||position>=separate[separate.length-1]+length){separate.push(position);}});const signature=`wrap:${key}`;if(separate.length<2||wrapped.has(key)||isDismissed(signature))return;const last=separate[separate.length-1];const current=best;const better=!current||length>current.functionIds.length||length===current.functionIds.length&&separate.length>current.count||length===current.functionIds.length&&separate.length===current.count&&last>current.start;if(better){best={functionIds:key.split('>'),signature,count:separate.length,start:last,end:last+length-1};}});return best;}/**
+ * @returns an identity for the items in [start, end], used to tell whether
+ * they have changed since a suggestion was made
  */function fingerprintRange(items,start,end){return JSON.stringify(items.slice(start,end+1).map(item=>isFunctionItem(item)?['f',item.functionId,item.arguments||{}]:[item.command,item.target,item.value]));}
 
 /***/ },
 
-/***/ "./common/ui-window.js"
+/***/ "./common/ui-window.ts"
 /*!*****************************!*\
-  !*** ./common/ui-window.js ***!
+  !*** ./common/ui-window.ts ***!
   \*****************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -14111,13 +14255,12 @@ __webpack_require__.r(__webpack_exports__);
 // Size the background asks for when it opens the studio window for the
 // first time; afterwards it reuses the last size the page saved
 const UI_WINDOW_WIDTH=560;const UI_WINDOW_HEIGHT=640;// storage.local key for the last good window size, in windows-API units
-const UI_WINDOW_SIZE_KEY='tms:uiWindowSize';const MIN_SAVED_SIZE=200;const MAX_SAVED_SIZE=10000;/**
+const UI_WINDOW_SIZE_KEY='tms:uiWindowSize';const MIN_SAVED_SIZE=200;const MAX_SAVED_SIZE=10000;/** A width and height pair. *//**
  * Picks the size to open the studio window at: the saved size if it is
  * plausible, otherwise the default.
  *
  * @param saved the value stored under UI_WINDOW_SIZE_KEY, if any
- * @returns {{width: number, height: number}}
- */function windowSizeToOpen(saved){const isPlausible=value=>Number.isFinite(value)&&value>=MIN_SAVED_SIZE&&value<=MAX_SAVED_SIZE;if(saved&&isPlausible(saved.width)&&isPlausible(saved.height)){return{width:Math.round(saved.width),height:Math.round(saved.height)};}return{width:UI_WINDOW_WIDTH,height:UI_WINDOW_HEIGHT};}// Minimum visible page size (viewport) in CSS pixels, enforced by the page.
+ */function windowSizeToOpen(saved){const isPlausible=value=>typeof value==='number'&&Number.isFinite(value)&&value>=MIN_SAVED_SIZE&&value<=MAX_SAVED_SIZE;if(saved&&isPlausible(saved.width)&&isPlausible(saved.height)){return{width:Math.round(saved.width),height:Math.round(saved.height)};}return{width:UI_WINDOW_WIDTH,height:UI_WINDOW_HEIGHT};}// Minimum visible page size (viewport) in CSS pixels, enforced by the page.
 // The viewport is what matters: browsers reserve different, sometimes
 // large, amounts of the window for frames and (hidden) toolbars.
 const MIN_UI_VIEWPORT_WIDTH=540;const MIN_UI_VIEWPORT_HEIGHT=600;/**
@@ -14126,21 +14269,21 @@ const MIN_UI_VIEWPORT_WIDTH=540;const MIN_UI_VIEWPORT_HEIGHT=600;/**
  * missing amount, converted from CSS pixels to windows-API units using the
  * measured ratio (Chrome uses CSS pixels; Firefox can use device pixels).
  *
- * @param apiSize {{width: number, height: number}} size reported by
+ * @param apiSize size reported by
  * browser.windows for the window
- * @param outerSize {{width: number, height: number}} the window's outer size
+ * @param outerSize the window's outer size
  * in CSS pixels (window.outerWidth / outerHeight)
- * @param viewportSize {{width: number, height: number}} the page's viewport
+ * @param viewportSize the page's viewport
  * in CSS pixels (window.innerWidth / innerHeight)
- * @returns {{width: number, height: number}|null} the size to request, or
+ * @returns the size to request, or
  * null when the viewport is already big enough
- */function minimumWindowSize(apiSize,outerSize,viewportSize){const sizes=[apiSize,outerSize,viewportSize];if(sizes.some(size=>!size.width||!size.height))return null;const missingWidth=Math.max(0,MIN_UI_VIEWPORT_WIDTH-viewportSize.width);const missingHeight=Math.max(0,MIN_UI_VIEWPORT_HEIGHT-viewportSize.height);if(!missingWidth&&!missingHeight)return null;const scaleX=apiSize.width/outerSize.width;const scaleY=apiSize.height/outerSize.height;return{width:Math.ceil(apiSize.width+missingWidth*scaleX),height:Math.ceil(apiSize.height+missingHeight*scaleY)};}
+ */function minimumWindowSize(apiSize,outerSize,viewportSize){const sizes=[apiSize,outerSize,viewportSize];if(sizes.some(size=>!size.width||!size.height))return null;const apiWidth=apiSize.width;const apiHeight=apiSize.height;const missingWidth=Math.max(0,MIN_UI_VIEWPORT_WIDTH-viewportSize.width);const missingHeight=Math.max(0,MIN_UI_VIEWPORT_HEIGHT-viewportSize.height);if(!missingWidth&&!missingHeight)return null;const scaleX=apiWidth/outerSize.width;const scaleY=apiHeight/outerSize.height;return{width:Math.ceil(apiWidth+missingWidth*scaleX),height:Math.ceil(apiHeight+missingHeight*scaleY)};}
 
 /***/ },
 
-/***/ "./ui/composables/useMinWindowSize.js"
+/***/ "./ui/composables/useMinWindowSize.ts"
 /*!********************************************!*\
-  !*** ./ui/composables/useMinWindowSize.js ***!
+  !*** ./ui/composables/useMinWindowSize.ts ***!
   \********************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -14149,7 +14292,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   useMinWindowSize: () => (/* binding */ useMinWindowSize)
 /* harmony export */ });
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
-/* harmony import */ var _common_ui_window__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../common/ui-window */ "./common/ui-window.js");
+/* harmony import */ var _common_ui_window__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../common/ui-window */ "./common/ui-window.ts");
+/* harmony import */ var _useRecorderApi__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./useRecorderApi */ "./ui/composables/useRecorderApi.ts");
 // Copyright 2026 testMate
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -14163,7 +14307,7 @@ __webpack_require__.r(__webpack_exports__);
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-const api=typeof browser!=='undefined'?browser:chrome;const RESIZE_SETTLE_MS=150;/**
+const RESIZE_SETTLE_MS=150;/**
  * Keeps the studio page's viewport at least its minimum size in every
  * browser, and saves the resulting window size so the background can open
  * the next window at that size without a visible resize. Runs from the page
@@ -14171,21 +14315,22 @@ const api=typeof browser!=='undefined'?browser:chrome;const RESIZE_SETTLE_MS=150
  * windows.onBoundsChanged for the background to listen to. Firefox can also
  * reserve a large part of a popup for hidden toolbars, so the window's own
  * size says little about how much page is visible.
- */function useMinWindowSize(){let settleTimer=null;const saveSize=async size=>{try{await api.storage.local.set({[_common_ui_window__WEBPACK_IMPORTED_MODULE_1__.UI_WINDOW_SIZE_KEY]:size});}catch(e){// not saving only means the next window may need to resize once
-}};const enforce=async()=>{try{const win=await api.windows.getCurrent();// Maximised, minimised and fullscreen sizes are not the user's chosen size
-if(win.state!=='normal')return;const size=(0,_common_ui_window__WEBPACK_IMPORTED_MODULE_1__.minimumWindowSize)({width:win.width,height:win.height},{width:window.outerWidth,height:window.outerHeight},{width:window.innerWidth,height:window.innerHeight});if(size)await api.windows.update(win.id,size);await saveSize(size||{width:win.width,height:win.height});}catch(e){// A tiled window may refuse the update; the page still works
+ */function useMinWindowSize(){let settleTimer;const saveSize=async size=>{try{await _useRecorderApi__WEBPACK_IMPORTED_MODULE_2__.extensionApi.storage.local.set({[_common_ui_window__WEBPACK_IMPORTED_MODULE_1__.UI_WINDOW_SIZE_KEY]:size});}catch(e){// not saving only means the next window may need to resize once
+}};const enforce=async()=>{try{const win=await _useRecorderApi__WEBPACK_IMPORTED_MODULE_2__.extensionApi.windows.getCurrent();// Maximised, minimised and fullscreen sizes are not the user's chosen size
+if(win.state!=='normal')return;const size=(0,_common_ui_window__WEBPACK_IMPORTED_MODULE_1__.minimumWindowSize)({width:win.width,height:win.height},{width:window.outerWidth,height:window.outerHeight},{width:window.innerWidth,height:window.innerHeight});if(size&&win.id!==undefined)await _useRecorderApi__WEBPACK_IMPORTED_MODULE_2__.extensionApi.windows.update(win.id,size);await saveSize(size||{width:win.width,height:win.height});}catch(e){// A tiled window may refuse the update; the page still works
 console.warn('[studio window] could not enforce minimum size',e);}};const onResize=()=>{clearTimeout(settleTimer);settleTimer=setTimeout(enforce,RESIZE_SETTLE_MS);};(0,vue__WEBPACK_IMPORTED_MODULE_0__.onMounted)(()=>{window.addEventListener('resize',onResize);enforce();});(0,vue__WEBPACK_IMPORTED_MODULE_0__.onUnmounted)(()=>{clearTimeout(settleTimer);window.removeEventListener('resize',onResize);});}
 
 /***/ },
 
-/***/ "./ui/composables/useRecorderApi.js"
+/***/ "./ui/composables/useRecorderApi.ts"
 /*!******************************************!*\
-  !*** ./ui/composables/useRecorderApi.js ***!
+  !*** ./ui/composables/useRecorderApi.ts ***!
   \******************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   extensionApi: () => (/* binding */ extensionApi),
 /* harmony export */   useRecorderApi: () => (/* binding */ useRecorderApi)
 /* harmony export */ });
 // Copyright 2026 testMate
@@ -14201,15 +14346,17 @@ __webpack_require__.r(__webpack_exports__);
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-const api=typeof browser!=='undefined'?browser:chrome;function useRecorderApi(){const callBg=async(method,...args)=>{try{const message={tmsStudio:method};if(method==='start'){message.url=args[0];message.sessionId=args[1];message.clearSiteData=!!args[2];}if(method==='replaceSteps'){// Strip Vue reactive proxies: Firefox structured-clones messages and
+// The page uses the browser's own API: `browser` in Firefox, `chrome` in
+// Chromium, whose MV3 API also returns promises
+const scope=globalThis;const extensionApi=scope.browser??scope.chrome;/** The arguments of each background method. *//** What each background method answers. *//** Builds the request message for a method and its arguments. */function requestFor(method,args){const call={method,args};switch(call.method){case'start':return{tmsStudio:'start',url:call.args[0],sessionId:call.args[1],clearSiteData:!!call.args[2]};case'replaceSteps':// Strip Vue reactive proxies: Firefox structured-clones messages and
 // throws DataCloneError on Proxy objects (Chrome JSON-serializes).
-message.steps=JSON.parse(JSON.stringify(args[0]));message.functions=JSON.parse(JSON.stringify(args[1]||[]));}if(method==='resolveSuggestion'){message.id=args[0];message.outcome=args[1];}const response=await api.runtime.sendMessage(message);if(response&&response.ok!==false){return response;}return{ok:false,error:response&&response.error||'Background unavailable. Reload extension and try again.'};}catch(err){return{ok:false,error:err&&err.message?err.message:String(err)};}};const onUpdated=callback=>{const listener=message=>{if(!message||message.tmsStudioEvent!=='updated')return;callback();};api.runtime.onMessage.addListener(listener);return()=>api.runtime.onMessage.removeListener(listener);};return{callBg,onUpdated};}
+return{tmsStudio:'replaceSteps',steps:JSON.parse(JSON.stringify(call.args[0])),functions:JSON.parse(JSON.stringify(call.args[1]||[]))};case'resolveSuggestion':return{tmsStudio:'resolveSuggestion',id:call.args[0],outcome:call.args[1]};default:return{tmsStudio:call.method};}}function useRecorderApi(){const callBg=async(method,...args)=>{try{const message=requestFor(method,args);const response=await extensionApi.runtime.sendMessage(message);if(response&&response.ok!==false){return response;}return{ok:false,error:response&&response.error||'Background unavailable. Reload extension and try again.'};}catch(err){return{ok:false,error:err&&err.message?err.message:String(err)};}};const onUpdated=callback=>{const listener=message=>{if(!message||message.tmsStudioEvent!=='updated')return;callback();};extensionApi.runtime.onMessage.addListener(listener);return()=>extensionApi.runtime.onMessage.removeListener(listener);};return{callBg,onUpdated};}
 
 /***/ },
 
-/***/ "./ui/utils/function-utils.js"
+/***/ "./ui/utils/function-utils.ts"
 /*!************************************!*\
-  !*** ./ui/utils/function-utils.js ***!
+  !*** ./ui/utils/function-utils.ts ***!
   \************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -14235,7 +14382,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   toParameterName: () => (/* binding */ toParameterName),
 /* harmony export */   validateFunctionDraft: () => (/* binding */ validateFunctionDraft)
 /* harmony export */ });
-/* harmony import */ var _common_function_model__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../common/function-model */ "./common/function-model.js");
+/* harmony import */ var _common_function_model__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../common/function-model */ "./common/function-model.ts");
 // Licensed to the Software Freedom Conservancy (SFC) under one
 // or more contributor license agreements.  See the NOTICE file
 // distributed with this work for additional information
@@ -14257,29 +14404,20 @@ __webpack_require__.r(__webpack_exports__);
 const IDENTIFIER_PATTERN=/^[A-Za-z_][A-Za-z0-9_]*$/;// Parameters may also use `-`, but not at the end, where `$name-` would be
 // ambiguous
 const PARAMETER_NAME_PATTERN=/^[A-Za-z_](?:[A-Za-z0-9_-]*[A-Za-z0-9_])?$/;// Selectable parameter types; an untyped parameter is shown as "any"
-const PARAMETER_TYPES=['string','char','int','float','double','boolean','date','datetime','list','json'];/**
+const PARAMETER_TYPES=['string','char','int','float','double','boolean','date','datetime','list','json'];/** A parameter carrying a value, e.g. the value a removed parameter had. *//** Ties a parameter to the recorded value it replaces. *//** A parameter suggested for a new function. *//** A parameter as edited in the function modal. *//** A function as edited in the function modal. *//** The recording's items, function library and copied items. *//**
  * @param name a function or parameter name
- * @returns {boolean} whether the name is a valid identifier
+ * @returns whether the name is a valid identifier
  */function isValidIdentifier(name){return IDENTIFIER_PATTERN.test(name);}/**
  * @param name a parameter name
- * @returns {boolean} whether the name is valid: ASCII letters, digits, `_`
- * and `-`, starting with a letter or `_` and not ending with `-`
- */function isValidParameterName(name){return PARAMETER_NAME_PATTERN.test(name);}/**
- * Creates a unique ID for a function definition.
- *
- * @returns {string}
- */function createFunctionId(){return (0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.createId)('fn');}/**
- * Creates a unique ID for a function call.
- *
- * @returns {string}
- */function createCallId(){return (0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.createId)('call');}const MAX_SIGNATURE_VALUE_LENGTH=20;const formatSignatureValue=value=>value.length>MAX_SIGNATURE_VALUE_LENGTH?`${value.slice(0,MAX_SIGNATURE_VALUE_LENGTH)}…`:value;/**
+ * @returns whether the name is valid: ASCII letters, digits, `_` and `-`,
+ * starting with a letter or `_` and not ending with `-`
+ */function isValidParameterName(name){return PARAMETER_NAME_PATTERN.test(name);}/** Creates a unique ID for a function definition. */function createFunctionId(){return (0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.createId)('fn');}/** Creates a unique ID for a function call. */function createCallId(){return (0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.createId)('call');}const MAX_SIGNATURE_VALUE_LENGTH=20;const formatSignatureValue=value=>value.length>MAX_SIGNATURE_VALUE_LENGTH?`${value.slice(0,MAX_SIGNATURE_VALUE_LENGTH)}…`:value;/** Enough of a function to show its signature. *//**
  * Formats a function's signature, omitting types for untyped parameters and
  * showing values where set, e.g. `login(username: string = bob, remember)`.
  *
  * @param fn the function definition
  * @param args the call's arguments (by parameter name); defaults to values
  * stored on the parameters
- * @returns {string}
  */function formatSignature(fn,args){return`${fn.name}(${signatureParameters(fn,args).join(', ')})`;}/**
  * The parameters of a signature as formatted by formatSignature, one string
  * per parameter, e.g. `['username: string = bob', 'remember']`.
@@ -14287,7 +14425,6 @@ const PARAMETER_TYPES=['string','char','int','float','double','boolean','date','
  * @param fn the function definition
  * @param args the call's arguments; defaults to values stored on the
  * parameters
- * @returns {string[]}
  */function signatureParameters(fn,args){return(fn.parameters||[]).map(p=>{const declaration=p.type?`${p.name}: ${p.type}`:p.name;const value=args?args[p.name]:p.value;return typeof value==='string'&&value?`${declaration} = ${formatSignatureValue(value)}`:declaration;});}// Commands whose value the user typed or selected, and so may vary per use
 const PARAMETERIZABLE_COMMANDS=['type','editContent','select','addSelection','removeSelection'];const SELECTION_COMMANDS=['select','addSelection','removeSelection'];const SELECTION_PREFIX=/^(label|value|index|id)=/;const MAX_PARAMETER_NAME_LENGTH=40;// autocomplete tokens that qualify a field rather than name it
 const AUTOCOMPLETE_QUALIFIERS=['on','off','shipping','billing','home','work','mobile','fax','pager','webauthn'];/**
@@ -14296,18 +14433,15 @@ const AUTOCOMPLETE_QUALIFIERS=['on','off','shipping','billing','home','work','mo
  *
  * @param command the line's command
  * @param value the line's value
- * @returns {{prefix: string, value: string}}
  */function splitParameterizableValue(command,value){const text=typeof value==='string'?value:'';if(SELECTION_COMMANDS.includes(command)){const match=text.match(SELECTION_PREFIX);if(match)return{prefix:match[0],value:text.slice(match[0].length)};}return{prefix:'',value:text};}/**
  * Turns arbitrary text (a field name, label or locator) into a valid
  * parameter name, or '' if nothing usable remains.
  *
  * @param text the source text
- * @returns {string}
  */function toParameterName(text){if(!text)return'';let name=String(text).trim().replace(/[^A-Za-z0-9_-]+/g,'-').replace(/-{2,}/g,'-').replace(/^-+|-+$/g,'');if(!name)return'';if(/^[0-9]/.test(name))name=`_${name}`;return name.slice(0,MAX_PARAMETER_NAME_LENGTH).replace(/-+$/,'');}const autocompleteName=autocomplete=>{if(!autocomplete)return'';const token=autocomplete.split(/\s+/).filter(t=>t&&!t.startsWith('section-')&&!AUTOCOMPLETE_QUALIFIERS.includes(t)).pop();if(token==='current-password'||token==='new-password')return'password';return toParameterName(token);};const locatorName=target=>{if(!Array.isArray(target))return'';const locator=target.map(entry=>Array.isArray(entry)?entry[0]:entry).find(l=>typeof l==='string'&&/^(id|name)=/.test(l));return locator?toParameterName(locator.replace(/^(id|name)=/,'')):'';};/**
  * Suggests a parameter type from the recorded field context.
  *
  * @param context the line's field context
- * @returns {string}
  */function suggestParameterType(context={}){switch(context.fieldType){case'date':return'date';case'datetime-local':return'datetime';case'checkbox':return'boolean';case'number':{const step=context.step||'';return step==='any'||step.includes('.')?'float':'int';}default:return'string';}}/**
  * Suggests one parameter for each line with a typed or selected value,
  * named from the field (autocomplete, name/id, label, then locator) and
@@ -14317,8 +14451,8 @@ const AUTOCOMPLETE_QUALIFIERS=['on','off','shipping','billing','home','work','mo
  *
  * @param steps the items that will form the function
  * @param functionsById definitions by ID, for nested calls
- * @returns {Array<{stepIndex: number, name: string, type: string, value: string, prefix: string, argument?: string}>}
- */function suggestParameters(steps,functionsById=new Map()){const used=new Set();const suggestions=[];const uniqueName=base=>{let name=base;for(let n=2;used.has(name);n++)name=`${base}${n}`;used.add(name);return name;};steps.forEach((step,stepIndex)=>{if((0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.isFunctionItem)(step)){const fn=functionsById.get(step.functionId);const args=step.arguments||{};(fn&&fn.parameters||[]).forEach(parameter=>{const value=args[parameter.name];if(typeof value!=='string'||!value)return;suggestions.push({stepIndex,argument:parameter.name,name:uniqueName(parameter.name),type:parameter.type||'string',value,prefix:''});});return;}if(!PARAMETERIZABLE_COMMANDS.includes(step.command))return;const{prefix,value}=splitParameterizableValue(step.command,step.value);if(!value)return;const context=step.context||{};const base=[autocompleteName(context.autocomplete),toParameterName(context.fieldName),toParameterName((context.label||'').toLowerCase()),locatorName(step.target)].find(Boolean)||'value';suggestions.push({stepIndex,name:uniqueName(base),type:suggestParameterType(context),value,prefix});});return suggestions;}/**
+ */function suggestParameters(steps,functionsById=new Map()){const used=new Set();const suggestions=[];const uniqueName=base=>{let name=base;for(let n=2;used.has(name);n++)name=`${base}${n}`;used.add(name);return name;};steps.forEach((step,stepIndex)=>{if((0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.isFunctionItem)(step)){const fn=functionsById.get(step.functionId);const args=step.arguments||{};(fn&&fn.parameters||[]).forEach(parameter=>{const value=args[parameter.name];if(typeof value!=='string'||!value)return;suggestions.push({stepIndex,argument:parameter.name,name:uniqueName(parameter.name),// Saved definitions only ever hold types picked from PARAMETER_TYPES
+type:parameter.type||'string',value,prefix:''});});return;}if(!PARAMETERIZABLE_COMMANDS.includes(step.command))return;const{prefix,value}=splitParameterizableValue(step.command,step.value);if(!value)return;const context=step.context||{};const base=[autocompleteName(context.autocomplete),toParameterName(context.fieldName),toParameterName((context.label||'').toLowerCase()),locatorName(step.target)].find(Boolean)||'value';suggestions.push({stepIndex,name:uniqueName(base),type:suggestParameterType(context),value,prefix});});return suggestions;}/**
  * Builds a function's steps and parameters from the selected items and the
  * parameters confirmed in the modal. Linked parameters replace their line's
  * value (or a nested call's argument) with `$name` and take the recorded
@@ -14326,10 +14460,9 @@ const AUTOCOMPLETE_QUALIFIERS=['on','off','shipping','billing','home','work','mo
  * so it stays literal.
  *
  * @param steps the selected items
- * @param parameters confirmed parameters, each optionally with
- * `link: {stepIndex, prefix, value, argument?}`
- * @returns {{steps: Object[], parameters: Array<{name: string, type?: string, value?: string}>}}
- */function linkParameters(steps,parameters){const names=parameters.map(p=>p.name);const links=new Map();const resultParameters=parameters.map(({link,...parameter})=>{if(!link)return parameter;const key=link.argument?`${link.stepIndex}:${link.argument}`:`${link.stepIndex}`;links.set(key,`${link.prefix||''}$${parameter.name}`);return{...parameter,value:link.value};});const resultSteps=steps.map((step,index)=>{if((0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.isFunctionItem)(step)){const args={};Object.keys(step.arguments||{}).forEach(argument=>{const key=`${index}:${argument}`;args[argument]=links.has(key)?links.get(key):(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.escapeParameterReferences)(step.arguments[argument],names);});return{...step,arguments:args};}if(links.has(`${index}`))return{...step,value:links.get(`${index}`)};return{...step,value:(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.escapeParameterReferences)(step.value,names)};});return{steps:resultSteps,parameters:resultParameters};}/**
+ * @param parameters confirmed parameters, each optionally linked to the
+ * value it replaces
+ */function linkParameters(steps,parameters){const names=parameters.map(p=>p.name);const links=new Map();const resultParameters=parameters.map(({link,...parameter})=>{if(!link)return parameter;const key=link.argument?`${link.stepIndex}:${link.argument}`:`${link.stepIndex}`;links.set(key,`${link.prefix||''}$${parameter.name}`);return{...parameter,value:link.value};});const resultSteps=steps.map((step,index)=>{if((0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.isFunctionItem)(step)){const args={};const source=step.arguments||{};Object.keys(source).forEach(argument=>{const key=`${index}:${argument}`;args[argument]=links.get(key)??(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.escapeParameterReferences)(source[argument],names);});return{...step,arguments:args};}const linked=links.get(`${index}`);if(linked!==undefined)return{...step,value:linked};return{...step,value:(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.escapeParameterReferences)(step.value,names)};});return{steps:resultSteps,parameters:resultParameters};}/**
  * Applies edits to an existing function's parameters to its lines: renamed
  * parameters update their `$references`, and removed parameters with a value
  * are replaced by that value as literal text.
@@ -14338,32 +14471,30 @@ const AUTOCOMPLETE_QUALIFIERS=['on','off','shipping','billing','home','work','mo
  * @param previous the parameters before editing
  * @param next the edited parameters, each with `originalName` when it
  * existed before
- * @returns {{steps: Object[], parameters: Array<{name: string, type?: string, value?: string}>}}
  */function applyParameterEdits(steps,previous,next){const renames=new Map();next.forEach(p=>{if(p.originalName)renames.set(p.originalName,p.name);});const removed=previous.filter(p=>!renames.has(p.name));const nextNames=next.map(p=>p.name);const previousNames=previous.map(p=>p.name);// Literal text matching a name that is only now declared must stay literal
-const newNames=nextNames.filter(name=>!previousNames.includes(name));const replacer=name=>{if(!previousNames.includes(name))return`\\$${name}`;if(renames.has(name))return`$${renames.get(name)}`;const gone=removed.find(p=>p.name===name);if(gone&&typeof gone.value==='string'){return (0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.escapeParameterReferences)(gone.value,nextNames);}return null;};const resultSteps=steps.map(step=>(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.mapItemValues)(step,value=>(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.replaceParameterReferences)(value,[...previousNames,...newNames],replacer)));const resultParameters=next.map(({originalName,...parameter})=>{const before=previous.find(p=>p.name===originalName);return before&&typeof before.value==='string'?{...parameter,value:before.value}:parameter;});return{steps:resultSteps,parameters:resultParameters};}/**
+const newNames=nextNames.filter(name=>!previousNames.includes(name));const replacer=name=>{if(!previousNames.includes(name))return`\\$${name}`;const renamed=renames.get(name);if(renamed!==undefined)return`$${renamed}`;const gone=removed.find(p=>p.name===name);if(gone&&typeof gone.value==='string'){return (0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.escapeParameterReferences)(gone.value,nextNames);}return null;};const resultSteps=steps.map(step=>(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.mapItemValues)(step,value=>(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.replaceParameterReferences)(value,[...previousNames,...newNames],replacer)));const resultParameters=next.map(({originalName,...parameter})=>{const before=previous.find(p=>p.name===originalName);return before&&typeof before.value==='string'?{...parameter,value:before.value}:parameter;});return{steps:resultSteps,parameters:resultParameters};}/**
  * Validates and normalizes a function draft from the function modal.
  *
- * @param draft {{name: string, parameters: Array<{name: string, type: string, link?: Object, originalName?: string}>}}
- * @returns {{errors: string[], value: {name: string, parameters: Array<{name: string, type?: string, link?: Object, originalName?: string}>}}}
+ * @param draft the function as entered
+ * @returns the errors found and the normalized draft
  */function validateFunctionDraft(draft){const errors=[];const name=draft.name.trim();if(!name){errors.push('Function name is required.');}else if(!isValidIdentifier(name)){errors.push('Function name must start with a letter or _ and contain only letters, digits or _.');}const seen=new Set();const parameters=draft.parameters.map((parameter,index)=>{const parameterName=parameter.name.trim();const type=parameter.type.trim();const label=`Parameter ${index+1}`;if(!parameterName){errors.push(`${label} needs a name.`);}else if(!isValidParameterName(parameterName)){errors.push(`${label} name "${parameterName}" must start with a letter or _, use only letters, digits, _ or -, and not end with -.`);}else if(seen.has(parameterName)){errors.push(`Parameter "${parameterName}" is defined more than once.`);}seen.add(parameterName);const result=type?{name:parameterName,type}:{name:parameterName};// Carry the modal's bookkeeping through to linkParameters/applyParameterEdits
-if(parameter.link)result.link=parameter.link;if(parameter.originalName)result.originalName=parameter.originalName;return result;});const value={name,parameters};if(typeof draft.description==='string')value.description=draft.description.trim();return{errors,value};}const referencedNames=(steps,names)=>{const found=new Set();steps.forEach(step=>{const values=(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.isFunctionItem)(step)?Object.values(step.arguments||{}):[step.value];values.forEach(value=>(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.parseParameterReferences)(value,names).forEach(segment=>{if(segment.ref)found.add(segment.ref);}));});return found;};const updateCalls=(items,functionId,update)=>items.map(item=>(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.isFunctionItem)(item)&&item.functionId===functionId?update(item):item);/**
+if(parameter.link)result.link=parameter.link;if(parameter.originalName)result.originalName=parameter.originalName;return result;});const value={name,parameters};if(typeof draft.description==='string')value.description=draft.description.trim();return{errors,value};}const referencedNames=(steps,names)=>{const found=new Set();steps.forEach(step=>{const values=(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.isFunctionItem)(step)?Object.values(step.arguments||{}):[step.value];values.forEach(value=>(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.parseParameterReferences)(value,names).forEach(segment=>{if(segment.ref!==undefined)found.add(segment.ref);}));});return found;};const updateCalls=(items,functionId,update)=>items.map(item=>(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.isFunctionItem)(item)&&item.functionId===functionId?update(item):item);/**
  * Applies an edit of a function definition everywhere it is used. Renamed
  * parameters update the definition's `$references` and every call's
  * arguments. A removed parameter that the definition's steps use is replaced
  * by its value, which every call must agree on (and no other function may
  * pass it on), since the definition is shared by all calls.
  *
- * @param state {{items: Object[], functions: Object[], copied: Object[]}}
+ * @param state the recording's items, functions and copied items
  * @param functionId the edited definition
- * @param edit {{name: string, description?: string, parameters: Array<{name: string, type?: string, originalName?: string}>}}
- * @returns {{error: string}|{items: Object[], functions: Object[], copied: Object[]}}
- */function editFunctionDefinition(state,functionId,edit){const fn=state.functions.find(f=>f.id===functionId);if(!fn)return{error:'Function not found.'};const renames=new Map();edit.parameters.forEach(p=>{if(p.originalName)renames.set(p.originalName,p.name);});const removed=fn.parameters.filter(p=>!renames.has(p.name)).map(p=>p.name);const used=referencedNames(fn.steps,fn.parameters.map(p=>p.name));const callsOf=items=>items.filter(item=>(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.isFunctionItem)(item)&&item.functionId===functionId);const topLevelCalls=[...callsOf(state.items),...callsOf(state.copied)];const nested=state.functions.filter(other=>callsOf(other.steps).length>0);const previous=[];for(const parameter of fn.parameters){if(!removed.includes(parameter.name)||!used.has(parameter.name)){previous.push(parameter);continue;}const passedOn=nested.find(other=>callsOf(other.steps).some(call=>(call.arguments||{})[parameter.name]));if(passedOn){return{error:`Parameter "${parameter.name}" can't be removed: ${passedOn.name} passes it a value.`};}const values=Array.from(new Set(topLevelCalls.map(call=>(call.arguments||{})[parameter.name]).filter(value=>typeof value==='string')));if(values.length>1){return{error:`Parameter "${parameter.name}" can't be removed: its uses give it different values.`};}previous.push(values.length?{...parameter,value:values[0]}:parameter);}const edited=applyParameterEdits(fn.steps,previous,edit.parameters);const updateCall=call=>{const args={};Object.keys(call.arguments||{}).forEach(name=>{if(removed.includes(name))return;args[renames.get(name)||name]=call.arguments[name];});return{...call,arguments:args};};const functions=state.functions.map(other=>{if(other.id===functionId){return{...other,name:edit.name,description:typeof edit.description==='string'?edit.description:other.description||'',parameters:edited.parameters.map(({value,...parameter})=>parameter),steps:updateCalls(edited.steps,functionId,updateCall)};}return{...other,steps:updateCalls(other.steps,functionId,updateCall)};});return{items:updateCalls(state.items,functionId,updateCall),functions,copied:updateCalls(state.copied,functionId,updateCall)};}
+ * @param edit the edited name, description and parameters
+ */function editFunctionDefinition(state,functionId,edit){const fn=state.functions.find(f=>f.id===functionId);if(!fn)return{error:'Function not found.'};const renames=new Map();edit.parameters.forEach(p=>{if(p.originalName)renames.set(p.originalName,p.name);});const removed=fn.parameters.filter(p=>!renames.has(p.name)).map(p=>p.name);const used=referencedNames(fn.steps,fn.parameters.map(p=>p.name));const callsOf=items=>items.filter(item=>(0,_common_function_model__WEBPACK_IMPORTED_MODULE_0__.isFunctionItem)(item)&&item.functionId===functionId);const topLevelCalls=[...callsOf(state.items),...callsOf(state.copied)];const nested=state.functions.filter(other=>callsOf(other.steps).length>0);const previous=[];for(const parameter of fn.parameters){if(!removed.includes(parameter.name)||!used.has(parameter.name)){previous.push(parameter);continue;}const passedOn=nested.find(other=>callsOf(other.steps).some(call=>(call.arguments||{})[parameter.name]));if(passedOn){return{error:`Parameter "${parameter.name}" can't be removed: ${passedOn.name} passes it a value.`};}const values=Array.from(new Set(topLevelCalls.map(call=>(call.arguments||{})[parameter.name]).filter(value=>typeof value==='string')));if(values.length>1){return{error:`Parameter "${parameter.name}" can't be removed: its uses give it different values.`};}previous.push(values.length?{...parameter,value:values[0]}:parameter);}const edited=applyParameterEdits(fn.steps,previous,edit.parameters);const updateCall=call=>{const args={};const source=call.arguments||{};Object.keys(source).forEach(name=>{if(removed.includes(name))return;args[renames.get(name)||name]=source[name];});return{...call,arguments:args};};const functions=state.functions.map(other=>{if(other.id===functionId){return{...other,name:edit.name,description:typeof edit.description==='string'?edit.description:other.description||'',parameters:edited.parameters.map(({value,...parameter})=>parameter),steps:updateCalls(edited.steps,functionId,updateCall)};}return{...other,steps:updateCalls(other.steps,functionId,updateCall)};});return{items:updateCalls(state.items,functionId,updateCall),functions,copied:updateCalls(state.copied,functionId,updateCall)};}
 
 /***/ },
 
-/***/ "./ui/utils/parameter-values.js"
+/***/ "./ui/utils/parameter-values.ts"
 /*!**************************************!*\
-  !*** ./ui/utils/parameter-values.js ***!
+  !*** ./ui/utils/parameter-values.ts ***!
   \**************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -14393,33 +14524,31 @@ __webpack_require__.r(__webpack_exports__);
 // under the License.
 // Values entered for a function call's parameters (TMD-14). Every value is
 // stored as text; the type decides which input is shown and what it accepts.
-const INT_PATTERN=/^-?\d+$/;const DECIMAL_PATTERN=/^-?(\d+(\.\d+)?|\.\d+)$/;const DATE_PATTERN=/^(\d{4})-(\d{2})-(\d{2})$/;const DATETIME_PATTERN=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(:(\d{2})(\.\d{1,3})?)?$/;const characters=text=>Array.from(text);/**
+const INT_PATTERN=/^-?\d+$/;const DECIMAL_PATTERN=/^-?(\d+(\.\d+)?|\.\d+)$/;const DATE_PATTERN=/^(\d{4})-(\d{2})-(\d{2})$/;const DATETIME_PATTERN=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(:(\d{2})(\.\d{1,3})?)?$/;const characters=text=>Array.from(text);/** How a parameter's value is entered. *//**
  * Which input a parameter type uses. Numbers use text inputs (with a numeric
  * keyboard hint) because number inputs accept letters in Firefox but not in
  * Chromium.
  *
  * @param type the parameter's type ('' or undefined for any)
- * @returns {{kind: 'text'|'boolean', inputType: string, inputMode: string, placeholder: string}}
  */function parameterInput(type){switch(type){case'int':return{kind:'text',inputType:'text',inputMode:'numeric',placeholder:'whole number, e.g. 42'};case'float':case'double':return{kind:'text',inputType:'text',inputMode:'decimal',placeholder:'number, e.g. 3.14'};case'char':return{kind:'text',inputType:'text',inputMode:'text',placeholder:'one character'};case'boolean':return{kind:'boolean',inputType:'',inputMode:'',placeholder:''};case'date':return{kind:'text',inputType:'date',inputMode:'',placeholder:''};case'datetime':return{kind:'text',inputType:'datetime-local',inputMode:'',placeholder:''};case'list':return{kind:'text',inputType:'text',inputMode:'text',placeholder:'a, b, c'};case'json':return{kind:'text',inputType:'text',inputMode:'text',placeholder:'{"key": "value"}'};default:return{kind:'text',inputType:'text',inputMode:'text',placeholder:'text'};}}/**
  * Whether text could still become a valid value while it is being typed,
  * e.g. `-` or `3.` for a float. Input that fails this is rejected as typed.
  *
  * @param type the parameter's type
  * @param text the input's text
- * @returns {boolean}
  */function isPartialParameterValue(type,text){switch(type){case'int':return /^-?\d*$/.test(text);case'float':case'double':return /^-?\d*\.?\d*$/.test(text);case'char':return characters(text).length<=1;default:return true;}}const isRealDate=(year,month,day)=>{const date=new Date(Date.UTC(Number(year),Number(month)-1,Number(day)));return date.getUTCFullYear()===Number(year)&&date.getUTCMonth()===Number(month)-1&&date.getUTCDate()===Number(day);};/**
  * Splits one line of comma-separated values. Values are trimmed, and may be
  * quoted ("a, b") with "" for a quote inside quotes.
  *
  * @param text the CSV text
- * @returns {string[]|null} the values, or null if a quote is not closed
+ * @returns the values, or null if a quote is not closed
  */function parseCsvList(text){const values=[];let current='';let quoted=false;let wasQuoted=false;for(let i=0;i<text.length;i++){const char=text[i];if(quoted){if(char==='"'&&text[i+1]==='"'){current+='"';i++;}else if(char==='"'){quoted=false;}else{current+=char;}}else if(char==='"'&&current.trim()===''){quoted=true;wasQuoted=true;current='';}else if(char===','){values.push(wasQuoted?current:current.trim());current='';wasQuoted=false;}else if(!(wasQuoted&&/\s/.test(char))){current+=char;}}if(quoted)return null;values.push(wasQuoted?current:current.trim());return values;}/**
  * Checks a complete value against its type. An empty value has no error;
  * it just has not been entered yet.
  *
  * @param type the parameter's type
  * @param value the entered value
- * @returns {string} an error message, or '' when the value fits
+ * @returns an error message, or '' when the value fits
  */function parameterValueError(type,value){if(typeof value!=='string'||value==='')return'';switch(type){case'int':return INT_PATTERN.test(value)?'':'Enter a whole number.';case'float':case'double':return DECIMAL_PATTERN.test(value)?'':'Enter a number, e.g. 3.14.';case'char':return characters(value).length===1?'':'Enter exactly one character.';case'boolean':return value==='true'||value==='false'?'':'Choose true or false.';case'date':{const match=value.match(DATE_PATTERN);return match&&isRealDate(match[1],match[2],match[3])?'':'Enter a date.';}case'datetime':{const match=value.match(DATETIME_PATTERN);const valid=match&&isRealDate(match[1],match[2],match[3])&&Number(match[4])<24&&Number(match[5])<60&&(match[7]===undefined||Number(match[7])<60);return valid?'':'Enter a date and time.';}case'list':return parseCsvList(value)?'':'Close the quote in the list.';case'json':try{JSON.parse(value);return'';}catch(e){return'Enter valid JSON.';}default:return'';}}/**
  * Where Tab or Enter goes from a parameter: the next one, and from the last
  * one, back to the first without a value. -1 means every parameter has a
@@ -14427,7 +14556,6 @@ const INT_PATTERN=/^-?\d+$/;const DECIMAL_PATTERN=/^-?(\d+(\.\d+)?|\.\d+)$/;cons
  *
  * @param values the entered values, in parameter order
  * @param index the parameter being left
- * @returns {number}
  */function nextParameterIndex(values,index){if(index<values.length-1)return index+1;return values.findIndex(value=>typeof value!=='string'||value==='');}
 
 /***/ },
@@ -15888,15 +16016,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _App_vue_vue_type_template_id_3e7257d8__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./App.vue?vue&type=template&id=3e7257d8 */ "./ui/App.vue?vue&type=template&id=3e7257d8");
-/* harmony import */ var _App_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./App.vue?vue&type=script&lang=js */ "./ui/App.vue?vue&type=script&lang=js");
+/* harmony import */ var _App_vue_vue_type_template_id_3e7257d8_ts_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./App.vue?vue&type=template&id=3e7257d8&ts=true */ "./ui/App.vue?vue&type=template&id=3e7257d8&ts=true");
+/* harmony import */ var _App_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./App.vue?vue&type=script&lang=ts */ "./ui/App.vue?vue&type=script&lang=ts");
 /* harmony import */ var _node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/dist/exportHelper.js */ "../../../node_modules/vue-loader/dist/exportHelper.js");
 
 
 
 
 ;
-const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_App_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_App_vue_vue_type_template_id_3e7257d8__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/App.vue"]])
+const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_App_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_App_vue_vue_type_template_id_3e7257d8_ts_true__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/App.vue"]])
 /* hot reload */
 if (false) // removed by dead control flow
 {}
@@ -15916,15 +16044,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _BulkActions_vue_vue_type_template_id_02e65faf__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BulkActions.vue?vue&type=template&id=02e65faf */ "./ui/components/BulkActions.vue?vue&type=template&id=02e65faf");
-/* harmony import */ var _BulkActions_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BulkActions.vue?vue&type=script&lang=js */ "./ui/components/BulkActions.vue?vue&type=script&lang=js");
+/* harmony import */ var _BulkActions_vue_vue_type_template_id_02e65faf_ts_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BulkActions.vue?vue&type=template&id=02e65faf&ts=true */ "./ui/components/BulkActions.vue?vue&type=template&id=02e65faf&ts=true");
+/* harmony import */ var _BulkActions_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BulkActions.vue?vue&type=script&lang=ts */ "./ui/components/BulkActions.vue?vue&type=script&lang=ts");
 /* harmony import */ var _node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/dist/exportHelper.js */ "../../../node_modules/vue-loader/dist/exportHelper.js");
 
 
 
 
 ;
-const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_BulkActions_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_BulkActions_vue_vue_type_template_id_02e65faf__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/BulkActions.vue"]])
+const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_BulkActions_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_BulkActions_vue_vue_type_template_id_02e65faf_ts_true__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/BulkActions.vue"]])
 /* hot reload */
 if (false) // removed by dead control flow
 {}
@@ -15944,15 +16072,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _CallArguments_vue_vue_type_template_id_6c62cf3c__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./CallArguments.vue?vue&type=template&id=6c62cf3c */ "./ui/components/CallArguments.vue?vue&type=template&id=6c62cf3c");
-/* harmony import */ var _CallArguments_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./CallArguments.vue?vue&type=script&lang=js */ "./ui/components/CallArguments.vue?vue&type=script&lang=js");
+/* harmony import */ var _CallArguments_vue_vue_type_template_id_6c62cf3c_ts_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./CallArguments.vue?vue&type=template&id=6c62cf3c&ts=true */ "./ui/components/CallArguments.vue?vue&type=template&id=6c62cf3c&ts=true");
+/* harmony import */ var _CallArguments_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./CallArguments.vue?vue&type=script&lang=ts */ "./ui/components/CallArguments.vue?vue&type=script&lang=ts");
 /* harmony import */ var _node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/dist/exportHelper.js */ "../../../node_modules/vue-loader/dist/exportHelper.js");
 
 
 
 
 ;
-const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_CallArguments_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_CallArguments_vue_vue_type_template_id_6c62cf3c__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/CallArguments.vue"]])
+const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_CallArguments_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_CallArguments_vue_vue_type_template_id_6c62cf3c_ts_true__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/CallArguments.vue"]])
 /* hot reload */
 if (false) // removed by dead control flow
 {}
@@ -15972,15 +16100,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _FunctionModal_vue_vue_type_template_id_4d204dd9__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FunctionModal.vue?vue&type=template&id=4d204dd9 */ "./ui/components/FunctionModal.vue?vue&type=template&id=4d204dd9");
-/* harmony import */ var _FunctionModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FunctionModal.vue?vue&type=script&lang=js */ "./ui/components/FunctionModal.vue?vue&type=script&lang=js");
+/* harmony import */ var _FunctionModal_vue_vue_type_template_id_4d204dd9_ts_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./FunctionModal.vue?vue&type=template&id=4d204dd9&ts=true */ "./ui/components/FunctionModal.vue?vue&type=template&id=4d204dd9&ts=true");
+/* harmony import */ var _FunctionModal_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./FunctionModal.vue?vue&type=script&lang=ts */ "./ui/components/FunctionModal.vue?vue&type=script&lang=ts");
 /* harmony import */ var _node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/dist/exportHelper.js */ "../../../node_modules/vue-loader/dist/exportHelper.js");
 
 
 
 
 ;
-const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_FunctionModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_FunctionModal_vue_vue_type_template_id_4d204dd9__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/FunctionModal.vue"]])
+const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_FunctionModal_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_FunctionModal_vue_vue_type_template_id_4d204dd9_ts_true__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/FunctionModal.vue"]])
 /* hot reload */
 if (false) // removed by dead control flow
 {}
@@ -16000,15 +16128,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _InsertMenu_vue_vue_type_template_id_20c8f9c4__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./InsertMenu.vue?vue&type=template&id=20c8f9c4 */ "./ui/components/InsertMenu.vue?vue&type=template&id=20c8f9c4");
-/* harmony import */ var _InsertMenu_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./InsertMenu.vue?vue&type=script&lang=js */ "./ui/components/InsertMenu.vue?vue&type=script&lang=js");
+/* harmony import */ var _InsertMenu_vue_vue_type_template_id_20c8f9c4_ts_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./InsertMenu.vue?vue&type=template&id=20c8f9c4&ts=true */ "./ui/components/InsertMenu.vue?vue&type=template&id=20c8f9c4&ts=true");
+/* harmony import */ var _InsertMenu_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./InsertMenu.vue?vue&type=script&lang=ts */ "./ui/components/InsertMenu.vue?vue&type=script&lang=ts");
 /* harmony import */ var _node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/dist/exportHelper.js */ "../../../node_modules/vue-loader/dist/exportHelper.js");
 
 
 
 
 ;
-const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_InsertMenu_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_InsertMenu_vue_vue_type_template_id_20c8f9c4__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/InsertMenu.vue"]])
+const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_InsertMenu_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_InsertMenu_vue_vue_type_template_id_20c8f9c4_ts_true__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/InsertMenu.vue"]])
 /* hot reload */
 if (false) // removed by dead control flow
 {}
@@ -16028,15 +16156,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _RecorderControls_vue_vue_type_template_id_0754b2a0__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./RecorderControls.vue?vue&type=template&id=0754b2a0 */ "./ui/components/RecorderControls.vue?vue&type=template&id=0754b2a0");
-/* harmony import */ var _RecorderControls_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./RecorderControls.vue?vue&type=script&lang=js */ "./ui/components/RecorderControls.vue?vue&type=script&lang=js");
+/* harmony import */ var _RecorderControls_vue_vue_type_template_id_0754b2a0_ts_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./RecorderControls.vue?vue&type=template&id=0754b2a0&ts=true */ "./ui/components/RecorderControls.vue?vue&type=template&id=0754b2a0&ts=true");
+/* harmony import */ var _RecorderControls_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./RecorderControls.vue?vue&type=script&lang=ts */ "./ui/components/RecorderControls.vue?vue&type=script&lang=ts");
 /* harmony import */ var _node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/dist/exportHelper.js */ "../../../node_modules/vue-loader/dist/exportHelper.js");
 
 
 
 
 ;
-const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_RecorderControls_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_RecorderControls_vue_vue_type_template_id_0754b2a0__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/RecorderControls.vue"]])
+const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_RecorderControls_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_RecorderControls_vue_vue_type_template_id_0754b2a0_ts_true__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/RecorderControls.vue"]])
 /* hot reload */
 if (false) // removed by dead control flow
 {}
@@ -16056,15 +16184,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _RecorderHeader_vue_vue_type_template_id_711d7777__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./RecorderHeader.vue?vue&type=template&id=711d7777 */ "./ui/components/RecorderHeader.vue?vue&type=template&id=711d7777");
-/* harmony import */ var _RecorderHeader_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./RecorderHeader.vue?vue&type=script&lang=js */ "./ui/components/RecorderHeader.vue?vue&type=script&lang=js");
+/* harmony import */ var _RecorderHeader_vue_vue_type_template_id_711d7777_ts_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./RecorderHeader.vue?vue&type=template&id=711d7777&ts=true */ "./ui/components/RecorderHeader.vue?vue&type=template&id=711d7777&ts=true");
+/* harmony import */ var _RecorderHeader_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./RecorderHeader.vue?vue&type=script&lang=ts */ "./ui/components/RecorderHeader.vue?vue&type=script&lang=ts");
 /* harmony import */ var _node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/dist/exportHelper.js */ "../../../node_modules/vue-loader/dist/exportHelper.js");
 
 
 
 
 ;
-const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_RecorderHeader_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_RecorderHeader_vue_vue_type_template_id_711d7777__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/RecorderHeader.vue"]])
+const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_RecorderHeader_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_RecorderHeader_vue_vue_type_template_id_711d7777_ts_true__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/RecorderHeader.vue"]])
 /* hot reload */
 if (false) // removed by dead control flow
 {}
@@ -16084,15 +16212,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _StartModal_vue_vue_type_template_id_621e53f7__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./StartModal.vue?vue&type=template&id=621e53f7 */ "./ui/components/StartModal.vue?vue&type=template&id=621e53f7");
-/* harmony import */ var _StartModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./StartModal.vue?vue&type=script&lang=js */ "./ui/components/StartModal.vue?vue&type=script&lang=js");
+/* harmony import */ var _StartModal_vue_vue_type_template_id_621e53f7_ts_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./StartModal.vue?vue&type=template&id=621e53f7&ts=true */ "./ui/components/StartModal.vue?vue&type=template&id=621e53f7&ts=true");
+/* harmony import */ var _StartModal_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./StartModal.vue?vue&type=script&lang=ts */ "./ui/components/StartModal.vue?vue&type=script&lang=ts");
 /* harmony import */ var _node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/dist/exportHelper.js */ "../../../node_modules/vue-loader/dist/exportHelper.js");
 
 
 
 
 ;
-const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_StartModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_StartModal_vue_vue_type_template_id_621e53f7__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/StartModal.vue"]])
+const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_StartModal_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_StartModal_vue_vue_type_template_id_621e53f7_ts_true__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/StartModal.vue"]])
 /* hot reload */
 if (false) // removed by dead control flow
 {}
@@ -16112,15 +16240,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _StepList_vue_vue_type_template_id_3baea8d4__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./StepList.vue?vue&type=template&id=3baea8d4 */ "./ui/components/StepList.vue?vue&type=template&id=3baea8d4");
-/* harmony import */ var _StepList_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./StepList.vue?vue&type=script&lang=js */ "./ui/components/StepList.vue?vue&type=script&lang=js");
+/* harmony import */ var _StepList_vue_vue_type_template_id_3baea8d4_ts_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./StepList.vue?vue&type=template&id=3baea8d4&ts=true */ "./ui/components/StepList.vue?vue&type=template&id=3baea8d4&ts=true");
+/* harmony import */ var _StepList_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./StepList.vue?vue&type=script&lang=ts */ "./ui/components/StepList.vue?vue&type=script&lang=ts");
 /* harmony import */ var _node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../node_modules/vue-loader/dist/exportHelper.js */ "../../../node_modules/vue-loader/dist/exportHelper.js");
 
 
 
 
 ;
-const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_StepList_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_StepList_vue_vue_type_template_id_3baea8d4__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/StepList.vue"]])
+const __exports__ = /*#__PURE__*/(0,_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_StepList_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_StepList_vue_vue_type_template_id_3baea8d4_ts_true__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"ui/components/StepList.vue"]])
 /* hot reload */
 if (false) // removed by dead control flow
 {}
@@ -16130,1275 +16258,273 @@ if (false) // removed by dead control flow
 
 /***/ },
 
-/***/ "./ui/App.vue?vue&type=script&lang=js"
+/***/ "./ui/App.vue?vue&type=script&lang=ts"
 /*!********************************************!*\
-  !*** ./ui/App.vue?vue&type=script&lang=js ***!
+  !*** ./ui/App.vue?vue&type=script&lang=ts ***!
   \********************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_App_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_App_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_0__["default"])
 /* harmony export */ });
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_App_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./App.vue?vue&type=script&lang=js */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/App.vue?vue&type=script&lang=js");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_App_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./App.vue?vue&type=script&lang=ts */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/App.vue?vue&type=script&lang=ts");
  
 
 /***/ },
 
-/***/ "./ui/components/BulkActions.vue?vue&type=script&lang=js"
+/***/ "./ui/components/BulkActions.vue?vue&type=script&lang=ts"
 /*!***************************************************************!*\
-  !*** ./ui/components/BulkActions.vue?vue&type=script&lang=js ***!
+  !*** ./ui/components/BulkActions.vue?vue&type=script&lang=ts ***!
   \***************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_BulkActions_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_BulkActions_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_0__["default"])
 /* harmony export */ });
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_BulkActions_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./BulkActions.vue?vue&type=script&lang=js */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/BulkActions.vue?vue&type=script&lang=js");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_BulkActions_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./BulkActions.vue?vue&type=script&lang=ts */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/BulkActions.vue?vue&type=script&lang=ts");
  
 
 /***/ },
 
-/***/ "./ui/components/CallArguments.vue?vue&type=script&lang=js"
+/***/ "./ui/components/CallArguments.vue?vue&type=script&lang=ts"
 /*!*****************************************************************!*\
-  !*** ./ui/components/CallArguments.vue?vue&type=script&lang=js ***!
+  !*** ./ui/components/CallArguments.vue?vue&type=script&lang=ts ***!
   \*****************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_CallArguments_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_CallArguments_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_0__["default"])
 /* harmony export */ });
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_CallArguments_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./CallArguments.vue?vue&type=script&lang=js */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/CallArguments.vue?vue&type=script&lang=js");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_CallArguments_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./CallArguments.vue?vue&type=script&lang=ts */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/CallArguments.vue?vue&type=script&lang=ts");
  
 
 /***/ },
 
-/***/ "./ui/components/FunctionModal.vue?vue&type=script&lang=js"
+/***/ "./ui/components/FunctionModal.vue?vue&type=script&lang=ts"
 /*!*****************************************************************!*\
-  !*** ./ui/components/FunctionModal.vue?vue&type=script&lang=js ***!
+  !*** ./ui/components/FunctionModal.vue?vue&type=script&lang=ts ***!
   \*****************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_FunctionModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_FunctionModal_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_0__["default"])
 /* harmony export */ });
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_FunctionModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./FunctionModal.vue?vue&type=script&lang=js */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/FunctionModal.vue?vue&type=script&lang=js");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_FunctionModal_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./FunctionModal.vue?vue&type=script&lang=ts */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/FunctionModal.vue?vue&type=script&lang=ts");
  
 
 /***/ },
 
-/***/ "./ui/components/InsertMenu.vue?vue&type=script&lang=js"
+/***/ "./ui/components/InsertMenu.vue?vue&type=script&lang=ts"
 /*!**************************************************************!*\
-  !*** ./ui/components/InsertMenu.vue?vue&type=script&lang=js ***!
+  !*** ./ui/components/InsertMenu.vue?vue&type=script&lang=ts ***!
   \**************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_InsertMenu_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_InsertMenu_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_0__["default"])
 /* harmony export */ });
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_InsertMenu_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./InsertMenu.vue?vue&type=script&lang=js */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/InsertMenu.vue?vue&type=script&lang=js");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_InsertMenu_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./InsertMenu.vue?vue&type=script&lang=ts */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/InsertMenu.vue?vue&type=script&lang=ts");
  
 
 /***/ },
 
-/***/ "./ui/components/RecorderControls.vue?vue&type=script&lang=js"
+/***/ "./ui/components/RecorderControls.vue?vue&type=script&lang=ts"
 /*!********************************************************************!*\
-  !*** ./ui/components/RecorderControls.vue?vue&type=script&lang=js ***!
+  !*** ./ui/components/RecorderControls.vue?vue&type=script&lang=ts ***!
   \********************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_RecorderControls_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_RecorderControls_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_0__["default"])
 /* harmony export */ });
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_RecorderControls_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./RecorderControls.vue?vue&type=script&lang=js */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/RecorderControls.vue?vue&type=script&lang=js");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_RecorderControls_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./RecorderControls.vue?vue&type=script&lang=ts */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/RecorderControls.vue?vue&type=script&lang=ts");
  
 
 /***/ },
 
-/***/ "./ui/components/RecorderHeader.vue?vue&type=script&lang=js"
+/***/ "./ui/components/RecorderHeader.vue?vue&type=script&lang=ts"
 /*!******************************************************************!*\
-  !*** ./ui/components/RecorderHeader.vue?vue&type=script&lang=js ***!
+  !*** ./ui/components/RecorderHeader.vue?vue&type=script&lang=ts ***!
   \******************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_RecorderHeader_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_RecorderHeader_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_0__["default"])
 /* harmony export */ });
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_RecorderHeader_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./RecorderHeader.vue?vue&type=script&lang=js */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/RecorderHeader.vue?vue&type=script&lang=js");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_RecorderHeader_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./RecorderHeader.vue?vue&type=script&lang=ts */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/RecorderHeader.vue?vue&type=script&lang=ts");
  
 
 /***/ },
 
-/***/ "./ui/components/StartModal.vue?vue&type=script&lang=js"
+/***/ "./ui/components/StartModal.vue?vue&type=script&lang=ts"
 /*!**************************************************************!*\
-  !*** ./ui/components/StartModal.vue?vue&type=script&lang=js ***!
+  !*** ./ui/components/StartModal.vue?vue&type=script&lang=ts ***!
   \**************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_StartModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_StartModal_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_0__["default"])
 /* harmony export */ });
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_StartModal_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./StartModal.vue?vue&type=script&lang=js */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/StartModal.vue?vue&type=script&lang=js");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_StartModal_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./StartModal.vue?vue&type=script&lang=ts */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/StartModal.vue?vue&type=script&lang=ts");
  
 
 /***/ },
 
-/***/ "./ui/components/StepList.vue?vue&type=script&lang=js"
+/***/ "./ui/components/StepList.vue?vue&type=script&lang=ts"
 /*!************************************************************!*\
-  !*** ./ui/components/StepList.vue?vue&type=script&lang=js ***!
+  !*** ./ui/components/StepList.vue?vue&type=script&lang=ts ***!
   \************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_StepList_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_StepList_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_0__["default"])
 /* harmony export */ });
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_3_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_StepList_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./StepList.vue?vue&type=script&lang=js */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-3.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/StepList.vue?vue&type=script&lang=js");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_StepList_vue_vue_type_script_lang_ts__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./StepList.vue?vue&type=script&lang=ts */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/StepList.vue?vue&type=script&lang=ts");
  
 
 /***/ },
 
-/***/ "./ui/App.vue?vue&type=template&id=3e7257d8"
-/*!**************************************************!*\
-  !*** ./ui/App.vue?vue&type=template&id=3e7257d8 ***!
-  \**************************************************/
+/***/ "./ui/App.vue?vue&type=template&id=3e7257d8&ts=true"
+/*!**********************************************************!*\
+  !*** ./ui/App.vue?vue&type=template&id=3e7257d8&ts=true ***!
+  \**********************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_App_vue_vue_type_template_id_3e7257d8__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_App_vue_vue_type_template_id_3e7257d8_ts_true__WEBPACK_IMPORTED_MODULE_0__.render)
 /* harmony export */ });
-/* harmony import */ var _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_App_vue_vue_type_template_id_3e7257d8__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./App.vue?vue&type=template&id=3e7257d8 */ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/App.vue?vue&type=template&id=3e7257d8");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_App_vue_vue_type_template_id_3e7257d8_ts_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./App.vue?vue&type=template&id=3e7257d8&ts=true */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/App.vue?vue&type=template&id=3e7257d8&ts=true");
 
 
 /***/ },
 
-/***/ "./ui/components/BulkActions.vue?vue&type=template&id=02e65faf"
-/*!*********************************************************************!*\
-  !*** ./ui/components/BulkActions.vue?vue&type=template&id=02e65faf ***!
-  \*********************************************************************/
+/***/ "./ui/components/BulkActions.vue?vue&type=template&id=02e65faf&ts=true"
+/*!*****************************************************************************!*\
+  !*** ./ui/components/BulkActions.vue?vue&type=template&id=02e65faf&ts=true ***!
+  \*****************************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_BulkActions_vue_vue_type_template_id_02e65faf__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_BulkActions_vue_vue_type_template_id_02e65faf_ts_true__WEBPACK_IMPORTED_MODULE_0__.render)
 /* harmony export */ });
-/* harmony import */ var _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_BulkActions_vue_vue_type_template_id_02e65faf__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./BulkActions.vue?vue&type=template&id=02e65faf */ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/BulkActions.vue?vue&type=template&id=02e65faf");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_BulkActions_vue_vue_type_template_id_02e65faf_ts_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./BulkActions.vue?vue&type=template&id=02e65faf&ts=true */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/BulkActions.vue?vue&type=template&id=02e65faf&ts=true");
 
 
 /***/ },
 
-/***/ "./ui/components/CallArguments.vue?vue&type=template&id=6c62cf3c"
-/*!***********************************************************************!*\
-  !*** ./ui/components/CallArguments.vue?vue&type=template&id=6c62cf3c ***!
-  \***********************************************************************/
+/***/ "./ui/components/CallArguments.vue?vue&type=template&id=6c62cf3c&ts=true"
+/*!*******************************************************************************!*\
+  !*** ./ui/components/CallArguments.vue?vue&type=template&id=6c62cf3c&ts=true ***!
+  \*******************************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_CallArguments_vue_vue_type_template_id_6c62cf3c__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_CallArguments_vue_vue_type_template_id_6c62cf3c_ts_true__WEBPACK_IMPORTED_MODULE_0__.render)
 /* harmony export */ });
-/* harmony import */ var _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_CallArguments_vue_vue_type_template_id_6c62cf3c__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./CallArguments.vue?vue&type=template&id=6c62cf3c */ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/CallArguments.vue?vue&type=template&id=6c62cf3c");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_CallArguments_vue_vue_type_template_id_6c62cf3c_ts_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./CallArguments.vue?vue&type=template&id=6c62cf3c&ts=true */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/CallArguments.vue?vue&type=template&id=6c62cf3c&ts=true");
 
 
 /***/ },
 
-/***/ "./ui/components/FunctionModal.vue?vue&type=template&id=4d204dd9"
-/*!***********************************************************************!*\
-  !*** ./ui/components/FunctionModal.vue?vue&type=template&id=4d204dd9 ***!
-  \***********************************************************************/
+/***/ "./ui/components/FunctionModal.vue?vue&type=template&id=4d204dd9&ts=true"
+/*!*******************************************************************************!*\
+  !*** ./ui/components/FunctionModal.vue?vue&type=template&id=4d204dd9&ts=true ***!
+  \*******************************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_FunctionModal_vue_vue_type_template_id_4d204dd9__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_FunctionModal_vue_vue_type_template_id_4d204dd9_ts_true__WEBPACK_IMPORTED_MODULE_0__.render)
 /* harmony export */ });
-/* harmony import */ var _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_FunctionModal_vue_vue_type_template_id_4d204dd9__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./FunctionModal.vue?vue&type=template&id=4d204dd9 */ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/FunctionModal.vue?vue&type=template&id=4d204dd9");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_FunctionModal_vue_vue_type_template_id_4d204dd9_ts_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./FunctionModal.vue?vue&type=template&id=4d204dd9&ts=true */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/FunctionModal.vue?vue&type=template&id=4d204dd9&ts=true");
 
 
 /***/ },
 
-/***/ "./ui/components/InsertMenu.vue?vue&type=template&id=20c8f9c4"
-/*!********************************************************************!*\
-  !*** ./ui/components/InsertMenu.vue?vue&type=template&id=20c8f9c4 ***!
-  \********************************************************************/
+/***/ "./ui/components/InsertMenu.vue?vue&type=template&id=20c8f9c4&ts=true"
+/*!****************************************************************************!*\
+  !*** ./ui/components/InsertMenu.vue?vue&type=template&id=20c8f9c4&ts=true ***!
+  \****************************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_InsertMenu_vue_vue_type_template_id_20c8f9c4__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_InsertMenu_vue_vue_type_template_id_20c8f9c4_ts_true__WEBPACK_IMPORTED_MODULE_0__.render)
 /* harmony export */ });
-/* harmony import */ var _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_InsertMenu_vue_vue_type_template_id_20c8f9c4__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./InsertMenu.vue?vue&type=template&id=20c8f9c4 */ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/InsertMenu.vue?vue&type=template&id=20c8f9c4");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_InsertMenu_vue_vue_type_template_id_20c8f9c4_ts_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./InsertMenu.vue?vue&type=template&id=20c8f9c4&ts=true */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/InsertMenu.vue?vue&type=template&id=20c8f9c4&ts=true");
 
 
 /***/ },
 
-/***/ "./ui/components/RecorderControls.vue?vue&type=template&id=0754b2a0"
+/***/ "./ui/components/RecorderControls.vue?vue&type=template&id=0754b2a0&ts=true"
+/*!**********************************************************************************!*\
+  !*** ./ui/components/RecorderControls.vue?vue&type=template&id=0754b2a0&ts=true ***!
+  \**********************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_RecorderControls_vue_vue_type_template_id_0754b2a0_ts_true__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_RecorderControls_vue_vue_type_template_id_0754b2a0_ts_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./RecorderControls.vue?vue&type=template&id=0754b2a0&ts=true */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/RecorderControls.vue?vue&type=template&id=0754b2a0&ts=true");
+
+
+/***/ },
+
+/***/ "./ui/components/RecorderHeader.vue?vue&type=template&id=711d7777&ts=true"
+/*!********************************************************************************!*\
+  !*** ./ui/components/RecorderHeader.vue?vue&type=template&id=711d7777&ts=true ***!
+  \********************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_RecorderHeader_vue_vue_type_template_id_711d7777_ts_true__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_RecorderHeader_vue_vue_type_template_id_711d7777_ts_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./RecorderHeader.vue?vue&type=template&id=711d7777&ts=true */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/RecorderHeader.vue?vue&type=template&id=711d7777&ts=true");
+
+
+/***/ },
+
+/***/ "./ui/components/StartModal.vue?vue&type=template&id=621e53f7&ts=true"
+/*!****************************************************************************!*\
+  !*** ./ui/components/StartModal.vue?vue&type=template&id=621e53f7&ts=true ***!
+  \****************************************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_StartModal_vue_vue_type_template_id_621e53f7_ts_true__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_StartModal_vue_vue_type_template_id_621e53f7_ts_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./StartModal.vue?vue&type=template&id=621e53f7&ts=true */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/StartModal.vue?vue&type=template&id=621e53f7&ts=true");
+
+
+/***/ },
+
+/***/ "./ui/components/StepList.vue?vue&type=template&id=3baea8d4&ts=true"
 /*!**************************************************************************!*\
-  !*** ./ui/components/RecorderControls.vue?vue&type=template&id=0754b2a0 ***!
+  !*** ./ui/components/StepList.vue?vue&type=template&id=3baea8d4&ts=true ***!
   \**************************************************************************/
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_RecorderControls_vue_vue_type_template_id_0754b2a0__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */   render: () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_StepList_vue_vue_type_template_id_3baea8d4_ts_true__WEBPACK_IMPORTED_MODULE_0__.render)
 /* harmony export */ });
-/* harmony import */ var _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_RecorderControls_vue_vue_type_template_id_0754b2a0__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./RecorderControls.vue?vue&type=template&id=0754b2a0 */ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/RecorderControls.vue?vue&type=template&id=0754b2a0");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_2_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_6_use_0_StepList_vue_vue_type_template_id_3baea8d4_ts_true__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./StepList.vue?vue&type=template&id=3baea8d4&ts=true */ "../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-2.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[6].use[0]!./ui/components/StepList.vue?vue&type=template&id=3baea8d4&ts=true");
 
-
-/***/ },
-
-/***/ "./ui/components/RecorderHeader.vue?vue&type=template&id=711d7777"
-/*!************************************************************************!*\
-  !*** ./ui/components/RecorderHeader.vue?vue&type=template&id=711d7777 ***!
-  \************************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_RecorderHeader_vue_vue_type_template_id_711d7777__WEBPACK_IMPORTED_MODULE_0__.render)
-/* harmony export */ });
-/* harmony import */ var _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_RecorderHeader_vue_vue_type_template_id_711d7777__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./RecorderHeader.vue?vue&type=template&id=711d7777 */ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/RecorderHeader.vue?vue&type=template&id=711d7777");
-
-
-/***/ },
-
-/***/ "./ui/components/StartModal.vue?vue&type=template&id=621e53f7"
-/*!********************************************************************!*\
-  !*** ./ui/components/StartModal.vue?vue&type=template&id=621e53f7 ***!
-  \********************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_StartModal_vue_vue_type_template_id_621e53f7__WEBPACK_IMPORTED_MODULE_0__.render)
-/* harmony export */ });
-/* harmony import */ var _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_StartModal_vue_vue_type_template_id_621e53f7__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./StartModal.vue?vue&type=template&id=621e53f7 */ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/StartModal.vue?vue&type=template&id=621e53f7");
-
-
-/***/ },
-
-/***/ "./ui/components/StepList.vue?vue&type=template&id=3baea8d4"
-/*!******************************************************************!*\
-  !*** ./ui/components/StepList.vue?vue&type=template&id=3baea8d4 ***!
-  \******************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* reexport safe */ _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_StepList_vue_vue_type_template_id_3baea8d4__WEBPACK_IMPORTED_MODULE_0__.render)
-/* harmony export */ });
-/* harmony import */ var _node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_1_node_modules_vue_loader_dist_index_js_ruleSet_1_rules_4_use_0_StepList_vue_vue_type_template_id_3baea8d4__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./StepList.vue?vue&type=template&id=3baea8d4 */ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/StepList.vue?vue&type=template&id=3baea8d4");
-
-
-/***/ },
-
-/***/ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/App.vue?vue&type=template&id=3e7257d8"
-/*!**********************************************************************************************************************************************************************************************************!*\
-  !*** ../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/App.vue?vue&type=template&id=3e7257d8 ***!
-  \**********************************************************************************************************************************************************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* binding */ render)
-/* harmony export */ });
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
-
-
-function render(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_RecorderHeader = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("RecorderHeader")
-  const _component_RecorderControls = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("RecorderControls")
-  const _component_BulkActions = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("BulkActions")
-  const _component_StepList = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("StepList")
-  const _component_StartModal = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("StartModal")
-  const _component_FunctionModal = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("FunctionModal")
-
-  return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, [
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_RecorderHeader, { "status-text": $setup.statusText }, null, 8 /* PROPS */, ["status-text"]),
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_RecorderControls, {
-      "is-recording": $setup.isRecording,
-      "is-paused": $setup.isPaused,
-      onRecord: $setup.openModal,
-      onPauseToggle: $setup.togglePause,
-      onStop: $setup.stopRecording,
-      onClear: $setup.clearSteps
-    }, null, 8 /* PROPS */, ["is-recording", "is-paused", "onRecord", "onPauseToggle", "onStop", "onClear"]),
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_BulkActions, {
-      "show-bulk-bar": $setup.showBulkBar,
-      "has-selected-steps": $setup.hasSelectedSteps,
-      "can-create-function": !$setup.createFunctionBlocker,
-      "create-function-title": $setup.createFunctionBlocker || 'Create function from selected',
-      "copied-steps-count": $setup.copiedSteps.length,
-      "is-paste-mode": $setup.isPasteMode,
-      icons: $setup.icons,
-      onDeleteSelected: $setup.deleteSelectedSteps,
-      onCopySelected: $setup.copySelectedSteps,
-      onCutSelected: $setup.cutSelectedSteps,
-      onCreateFunction: $setup.openCreateFunctionModal,
-      onPasteClick: $setup.onPasteClick,
-      onHide: $setup.hideBulkActions
-    }, null, 8 /* PROPS */, ["show-bulk-bar", "has-selected-steps", "can-create-function", "create-function-title", "copied-steps-count", "is-paste-mode", "icons", "onDeleteSelected", "onCopySelected", "onCutSelected", "onCreateFunction", "onPasteClick", "onHide"]),
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_StepList, {
-      steps: $setup.uiSteps,
-      functions: $setup.functions,
-      suggestion: $setup.suggestion,
-      "argument-editor": $setup.argumentEditor,
-      "selected-step-ids": $setup.selectedStepIds,
-      "has-selected-steps": $setup.hasSelectedSteps,
-      "is-paste-mode": $setup.isPasteMode,
-      "dragging-step-id": $setup.draggingStepId,
-      icons: $setup.icons,
-      "step-text": $setup.stepText,
-      onToggleSelect: $setup.toggleStepSelection,
-      onDeleteStep: $setup.removeStepById,
-      onDragStart: $setup.startDrag,
-      onPasteInsert: $setup.insertCopiedSteps,
-      onToggleCollapse: $setup.toggleFunctionCollapsed,
-      onEditFunction: $setup.openEditFunctionModal,
-      onRenameFunction: $setup.renameFunction,
-      onAcceptSuggestion: $setup.acceptSuggestion,
-      onDismissSuggestion: $setup.dismissSuggestion,
-      onInsertFunction: $setup.insertFunction,
-      onEditArguments: $setup.openArgumentEditor,
-      onSaveArguments: $setup.saveArguments,
-      onCancelArguments: $setup.closeArgumentEditor
-    }, null, 8 /* PROPS */, ["steps", "functions", "suggestion", "argument-editor", "selected-step-ids", "has-selected-steps", "is-paste-mode", "dragging-step-id", "icons", "step-text", "onToggleSelect", "onDeleteStep", "onDragStart", "onPasteInsert", "onToggleCollapse", "onEditFunction", "onRenameFunction", "onAcceptSuggestion", "onDismissSuggestion", "onInsertFunction", "onEditArguments", "onSaveArguments", "onCancelArguments"]),
-    _cache[2] || (_cache[2] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", { class: "hint" }, "Recording opens in a new browser window.", -1 /* CACHED */)),
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_StartModal, {
-      show: $setup.showModal,
-      "start-url": $setup.startUrl,
-      "clear-site-data": $setup.clearSiteData,
-      "confirm-disabled": $setup.confirmStartDisabled,
-      onCancel: $setup.closeModal,
-      onConfirm: $setup.confirmStart,
-      "onUpdate:startUrl": _cache[0] || (_cache[0] = $event => ($setup.startUrl = $event)),
-      "onUpdate:clearSiteData": _cache[1] || (_cache[1] = $event => ($setup.clearSiteData = $event))
-    }, null, 8 /* PROPS */, ["show", "start-url", "clear-site-data", "confirm-disabled", "onCancel", "onConfirm"]),
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_FunctionModal, {
-      show: $setup.functionModal.show,
-      mode: $setup.functionModal.mode,
-      "initial-name": $setup.functionModal.name,
-      "initial-description": $setup.functionModal.description,
-      "initial-parameters": $setup.functionModal.parameters,
-      note: $setup.functionModal.note,
-      validate: $setup.functionModal.validate,
-      icons: $setup.icons,
-      onCancel: $setup.closeFunctionModal,
-      onSave: $setup.saveFunctionModal
-    }, null, 8 /* PROPS */, ["show", "mode", "initial-name", "initial-description", "initial-parameters", "note", "validate", "icons", "onCancel", "onSave"])
-  ], 64 /* STABLE_FRAGMENT */))
-}
-
-/***/ },
-
-/***/ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/BulkActions.vue?vue&type=template&id=02e65faf"
-/*!*****************************************************************************************************************************************************************************************************************************!*\
-  !*** ../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/BulkActions.vue?vue&type=template&id=02e65faf ***!
-  \*****************************************************************************************************************************************************************************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* binding */ render)
-/* harmony export */ });
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
-
-
-const _hoisted_1 = ["aria-hidden"]
-const _hoisted_2 = ["disabled", "hidden", "innerHTML"]
-const _hoisted_3 = ["disabled", "hidden", "innerHTML"]
-const _hoisted_4 = ["disabled", "hidden", "innerHTML"]
-const _hoisted_5 = ["hidden", "title"]
-const _hoisted_6 = ["disabled"]
-const _hoisted_7 = ["disabled", "hidden", "title", "innerHTML"]
-const _hoisted_8 = ["innerHTML"]
-
-function render(_ctx, _cache, $props, $setup, $data, $options) {
-  return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-    class: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["bulk-actions", { 'is-visible': $props.showBulkBar }]),
-    "aria-hidden": !$props.showBulkBar
-  }, [
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-      class: "bulk-icon-btn bulk-delete",
-      type: "button",
-      disabled: !$props.hasSelectedSteps,
-      hidden: !$props.hasSelectedSteps,
-      title: "Delete selected",
-      onClick: _cache[0] || (_cache[0] = $event => (_ctx.$emit('delete-selected'))),
-      innerHTML: $props.icons.trash
-    }, null, 8 /* PROPS */, _hoisted_2),
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-      class: "bulk-icon-btn bulk-copy",
-      type: "button",
-      disabled: !$props.hasSelectedSteps,
-      hidden: !$props.hasSelectedSteps,
-      title: "Copy selected",
-      onClick: _cache[1] || (_cache[1] = $event => (_ctx.$emit('copy-selected'))),
-      innerHTML: $props.icons.copy
-    }, null, 8 /* PROPS */, _hoisted_3),
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-      class: "bulk-icon-btn bulk-cut",
-      type: "button",
-      disabled: !$props.hasSelectedSteps,
-      hidden: !$props.hasSelectedSteps,
-      title: "Cut selected",
-      onClick: _cache[2] || (_cache[2] = $event => (_ctx.$emit('cut-selected'))),
-      innerHTML: $props.icons.scissors
-    }, null, 8 /* PROPS */, _hoisted_4),
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Tooltip lives on the wrapper so it shows while the button is disabled "),
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
-      class: "bulk-function-wrap",
-      hidden: !$props.hasSelectedSteps,
-      title: $props.createFunctionTitle
-    }, [
-      (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-        class: "bulk-icon-btn bulk-function",
-        type: "button",
-        disabled: !$props.canCreateFunction,
-        "aria-label": "Create function from selected",
-        onClick: _cache[3] || (_cache[3] = $event => (_ctx.$emit('create-function')))
-      }, [...(_cache[6] || (_cache[6] = [
-        (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", { class: "fx-label" }, "f(x)", -1 /* CACHED */)
-      ]))], 8 /* PROPS */, _hoisted_6)
-    ], 8 /* PROPS */, _hoisted_5),
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-      class: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["bulk-icon-btn bulk-paste", { active: $props.isPasteMode }]),
-      type: "button",
-      disabled: $props.copiedStepsCount === 0,
-      hidden: $props.copiedStepsCount === 0,
-      title: $props.isPasteMode ? 'Cancel paste mode' : 'Paste copied',
-      onClick: _cache[4] || (_cache[4] = $event => (_ctx.$emit('paste-click'))),
-      innerHTML: $props.icons.paste
-    }, null, 10 /* CLASS, PROPS */, _hoisted_7),
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-      class: "bulk-icon-btn bulk-close",
-      type: "button",
-      title: "Hide bulk actions",
-      onClick: _cache[5] || (_cache[5] = $event => (_ctx.$emit('hide'))),
-      innerHTML: $props.icons.close
-    }, null, 8 /* PROPS */, _hoisted_8)
-  ], 10 /* CLASS, PROPS */, _hoisted_1))
-}
-
-/***/ },
-
-/***/ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/CallArguments.vue?vue&type=template&id=6c62cf3c"
-/*!*******************************************************************************************************************************************************************************************************************************!*\
-  !*** ../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/CallArguments.vue?vue&type=template&id=6c62cf3c ***!
-  \*******************************************************************************************************************************************************************************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* binding */ render)
-/* harmony export */ });
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
-
-
-const _hoisted_1 = ["aria-label"]
-const _hoisted_2 = ["for"]
-const _hoisted_3 = { class: "call-argument-name" }
-const _hoisted_4 = { class: "call-argument-type" }
-const _hoisted_5 = ["id", "value", "onChange", "onKeydown"]
-const _hoisted_6 = ["id", "type", "inputmode", "placeholder", "value", "onInput", "onKeydown"]
-const _hoisted_7 = {
-  key: 2,
-  class: "call-argument-error",
-  role: "alert"
-}
-
-function render(_ctx, _cache, $props, $setup, $data, $options) {
-  return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-    ref: "root",
-    class: "call-arguments",
-    role: "group",
-    "aria-label": `Values for ${$props.fn.name}`,
-    onMousedown: _cache[0] || (_cache[0] = (...args) => ($setup.keepFocusInside && $setup.keepFocusInside(...args))),
-    onFocusout: _cache[1] || (_cache[1] = (...args) => ($setup.onFocusOut && $setup.onFocusOut(...args)))
-  }, [
-    ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)($props.fn.parameters, (parameter, index) => {
-      return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-        key: parameter.name,
-        class: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["call-argument", { invalid: !!$setup.errors[index], missing: !$setup.draft[index] }])
-      }, [
-        (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", {
-          class: "call-argument-label",
-          for: $setup.inputId(index)
-        }, [
-          (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_3, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(parameter.name), 1 /* TEXT */),
-          (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_4, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(parameter.type || 'any'), 1 /* TEXT */)
-        ], 8 /* PROPS */, _hoisted_2),
-        ($setup.inputFor(parameter).kind === 'boolean')
-          ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("select", {
-              key: 0,
-              id: $setup.inputId(index),
-              ref_for: true,
-              ref: el => $setup.setInput(index, el),
-              class: "modal-input call-argument-input",
-              value: $setup.draft[index],
-              onChange: $event => ($setup.setValue(index, $event.target.value)),
-              onKeydown: $event => ($setup.onKeydown(index, $event))
-            }, [...(_cache[2] || (_cache[2] = [
-              (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("option", { value: "" }, null, -1 /* CACHED */),
-              (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("option", { value: "true" }, "true", -1 /* CACHED */),
-              (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("option", { value: "false" }, "false", -1 /* CACHED */)
-            ]))], 40 /* PROPS, NEED_HYDRATION */, _hoisted_5))
-          : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("input", {
-              key: 1,
-              id: $setup.inputId(index),
-              ref_for: true,
-              ref: el => $setup.setInput(index, el),
-              class: "modal-input call-argument-input",
-              type: $setup.inputFor(parameter).inputType,
-              inputmode: $setup.inputFor(parameter).inputMode || null,
-              placeholder: $setup.inputFor(parameter).placeholder,
-              value: $setup.draft[index],
-              autocomplete: "off",
-              spellcheck: "false",
-              onInput: $event => ($setup.onInput(index, $event)),
-              onKeydown: $event => ($setup.onKeydown(index, $event))
-            }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_6)),
-        ($setup.errors[index])
-          ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_7, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.errors[index]), 1 /* TEXT */))
-          : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)
-      ], 2 /* CLASS */))
-    }), 128 /* KEYED_FRAGMENT */)),
-    _cache[3] || (_cache[3] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", { class: "call-arguments-hint" }, " Tab or Enter: next value · Shift+Tab: back · Esc: cancel ", -1 /* CACHED */))
-  ], 40 /* PROPS, NEED_HYDRATION */, _hoisted_1))
-}
-
-/***/ },
-
-/***/ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/FunctionModal.vue?vue&type=template&id=4d204dd9"
-/*!*******************************************************************************************************************************************************************************************************************************!*\
-  !*** ../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/FunctionModal.vue?vue&type=template&id=4d204dd9 ***!
-  \*******************************************************************************************************************************************************************************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* binding */ render)
-/* harmony export */ });
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
-
-
-const _hoisted_1 = {
-  id: "function-modal-title",
-  class: "modal-title"
-}
-const _hoisted_2 = { class: "function-params-header" }
-const _hoisted_3 = {
-  key: 0,
-  class: "function-params-empty"
-}
-const _hoisted_4 = {
-  key: 1,
-  class: "function-param function-param-columns",
-  "aria-hidden": "true"
-}
-const _hoisted_5 = ["onUpdate:modelValue", "aria-label"]
-const _hoisted_6 = ["onUpdate:modelValue", "aria-label"]
-const _hoisted_7 = ["value"]
-const _hoisted_8 = ["title", "onClick", "innerHTML"]
-const _hoisted_9 = {
-  key: 0,
-  class: "function-param-hint"
-}
-const _hoisted_10 = {
-  key: 1,
-  class: "function-param-hint"
-}
-const _hoisted_11 = {
-  key: 2,
-  class: "function-params-note"
-}
-const _hoisted_12 = {
-  key: 3,
-  class: "function-params-note"
-}
-const _hoisted_13 = {
-  key: 4,
-  class: "function-errors"
-}
-const _hoisted_14 = { class: "modal-actions" }
-
-function render(_ctx, _cache, $props, $setup, $data, $options) {
-  return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-    class: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["modal", { show: $props.show }]),
-    "aria-hidden": "false"
-  }, [
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-      class: "modal-backdrop",
-      onClick: _cache[0] || (_cache[0] = $event => (_ctx.$emit('cancel')))
-    }),
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-      class: "modal-card function-modal",
-      role: "dialog",
-      "aria-labelledby": "function-modal-title",
-      onKeydown: _cache[8] || (_cache[8] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($event => (_ctx.$emit('cancel')), ["prevent"]), ["esc"]))
-    }, [
-      (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_1, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($props.mode === 'edit' ? 'Edit Function' : 'Create Function'), 1 /* TEXT */),
-      _cache[13] || (_cache[13] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", {
-        class: "modal-label",
-        for: "function-name"
-      }, "Name", -1 /* CACHED */)),
-      (0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
-        id: "function-name",
-        ref: "nameInput",
-        "onUpdate:modelValue": _cache[1] || (_cache[1] = $event => (($setup.name) = $event)),
-        class: "modal-input",
-        placeholder: "login",
-        autocomplete: "off",
-        onKeydown: _cache[2] || (_cache[2] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)((...args) => ($setup.save && $setup.save(...args)), ["prevent"]), ["enter"]))
-      }, null, 544 /* NEED_HYDRATION, NEED_PATCH */), [
-        [vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, $setup.name]
-      ]),
-      _cache[14] || (_cache[14] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", {
-        class: "modal-label function-description-label",
-        for: "function-description"
-      }, "Description", -1 /* CACHED */)),
-      (0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("textarea", {
-        id: "function-description",
-        "onUpdate:modelValue": _cache[3] || (_cache[3] = $event => (($setup.description) = $event)),
-        class: "modal-input function-description",
-        rows: "2",
-        placeholder: "What this function does (optional)"
-      }, null, 512 /* NEED_PATCH */), [
-        [vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, $setup.description]
-      ]),
-      (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_2, [
-        _cache[9] || (_cache[9] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", { class: "modal-label" }, "Parameters", -1 /* CACHED */)),
-        (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-          class: "function-param-add",
-          type: "button",
-          onClick: _cache[4] || (_cache[4] = (...args) => ($setup.addParameter && $setup.addParameter(...args)))
-        }, " + Add parameter ")
-      ]),
-      ($setup.parameters.length === 0)
-        ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_3, "No parameters."))
-        : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_4, [...(_cache[10] || (_cache[10] = [
-            (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", null, "Name", -1 /* CACHED */),
-            (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", null, "Type", -1 /* CACHED */)
-          ]))])),
-      ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)($setup.parameters, (parameter, index) => {
-        return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-          key: parameter.key,
-          class: "function-param"
-        }, [
-          (0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
-            "onUpdate:modelValue": $event => ((parameter.name) = $event),
-            class: "modal-input",
-            autocomplete: "off",
-            "aria-label": `Parameter ${index + 1} name`,
-            onKeydown: _cache[5] || (_cache[5] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)((...args) => ($setup.save && $setup.save(...args)), ["prevent"]), ["enter"]))
-          }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_5), [
-            [vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, parameter.name]
-          ]),
-          (0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("select", {
-            "onUpdate:modelValue": $event => ((parameter.type) = $event),
-            class: "modal-input",
-            "aria-label": `Parameter ${index + 1} type`
-          }, [
-            _cache[11] || (_cache[11] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("option", { value: "" }, "any", -1 /* CACHED */)),
-            ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)($setup.typeOptions(parameter), (type) => {
-              return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("option", {
-                key: type,
-                value: type
-              }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(type), 9 /* TEXT, PROPS */, _hoisted_7))
-            }), 128 /* KEYED_FRAGMENT */))
-          ], 8 /* PROPS */, _hoisted_6), [
-            [vue__WEBPACK_IMPORTED_MODULE_0__.vModelSelect, parameter.type]
-          ]),
-          (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-            class: "function-param-remove",
-            type: "button",
-            title: `Remove parameter ${index + 1}`,
-            onClick: $event => ($setup.removeParameter(index)),
-            innerHTML: $props.icons.close
-          }, null, 8 /* PROPS */, _hoisted_8),
-          (parameter.link)
-            ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_9, " From line " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(parameter.link.lineLabel) + ": " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(parameter.link.value), 1 /* TEXT */))
-            : (parameter.value)
-              ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_10, " Value: " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(parameter.value), 1 /* TEXT */))
-              : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)
-        ]))
-      }), 128 /* KEYED_FRAGMENT */)),
-      ($setup.hasLinkedParameters)
-        ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_11, [...(_cache[12] || (_cache[12] = [
-            (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Linked lines will use ", -1 /* CACHED */),
-            (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("code", null, "$name", -1 /* CACHED */),
-            (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" in place of the recorded value. Remove a parameter to keep that line's value fixed. ", -1 /* CACHED */)
-          ]))]))
-        : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true),
-      ($props.note)
-        ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_12, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($props.note), 1 /* TEXT */))
-        : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true),
-      ($setup.errors.length)
-        ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("ul", _hoisted_13, [
-            ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)($setup.errors, (error) => {
-              return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("li", { key: error }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(error), 1 /* TEXT */))
-            }), 128 /* KEYED_FRAGMENT */))
-          ]))
-        : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true),
-      (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_14, [
-        (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-          type: "button",
-          onClick: _cache[6] || (_cache[6] = $event => (_ctx.$emit('cancel')))
-        }, "Cancel"),
-        (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-          class: "primary",
-          type: "button",
-          onClick: _cache[7] || (_cache[7] = (...args) => ($setup.save && $setup.save(...args)))
-        }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($props.mode === 'edit' ? 'Save' : 'Create'), 1 /* TEXT */)
-      ])
-    ], 32 /* NEED_HYDRATION */)
-  ], 2 /* CLASS */))
-}
-
-/***/ },
-
-/***/ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/InsertMenu.vue?vue&type=template&id=20c8f9c4"
-/*!****************************************************************************************************************************************************************************************************************************!*\
-  !*** ../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/InsertMenu.vue?vue&type=template&id=20c8f9c4 ***!
-  \****************************************************************************************************************************************************************************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* binding */ render)
-/* harmony export */ });
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
-
-
-const _hoisted_1 = ["aria-expanded", "innerHTML"]
-const _hoisted_2 = {
-  key: 0,
-  class: "insert-dropdown",
-  role: "menu"
-}
-const _hoisted_3 = {
-  key: 1,
-  class: "insert-dropdown insert-functions"
-}
-const _hoisted_4 = ["aria-activedescendant"]
-const _hoisted_5 = {
-  key: 0,
-  class: "insert-empty"
-}
-const _hoisted_6 = {
-  key: 1,
-  class: "insert-empty"
-}
-const _hoisted_7 = {
-  key: 2,
-  ref: "list",
-  class: "insert-function-list",
-  role: "listbox"
-}
-const _hoisted_8 = ["id", "aria-selected", "onMouseenter", "onClick"]
-const _hoisted_9 = { class: "insert-function-signature" }
-const _hoisted_10 = {
-  key: 0,
-  class: "insert-function-description"
-}
-
-function render(_ctx, _cache, $props, $setup, $data, $options) {
-  return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-    ref: "root",
-    class: "insert-menu",
-    onKeydown: _cache[7] || (_cache[7] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)((...args) => ($setup.close && $setup.close(...args)), ["prevent","stop"]), ["esc"]))
-  }, [
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-      class: "insert-button",
-      type: "button",
-      title: "Insert a line or function",
-      "aria-haspopup": "menu",
-      "aria-expanded": $setup.view !== null,
-      onClick: _cache[0] || (_cache[0] = (...args) => ($setup.toggle && $setup.toggle(...args))),
-      innerHTML: $props.icons.plus
-    }, null, 8 /* PROPS */, _hoisted_1),
-    ($setup.view === 'menu')
-      ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_2, [
-          _cache[8] || (_cache[8] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-            class: "insert-option",
-            type: "button",
-            role: "menuitem",
-            disabled: "",
-            title: "Coming once recorded lines can be edited (TMD-13)"
-          }, [
-            (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" New line "),
-            (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", { class: "insert-option-note" }, "coming soon")
-          ], -1 /* CACHED */)),
-          (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-            ref: "functionOption",
-            class: "insert-option",
-            type: "button",
-            role: "menuitem",
-            onClick: _cache[1] || (_cache[1] = (...args) => ($setup.showFunctions && $setup.showFunctions(...args)))
-          }, " Function ", 512 /* NEED_PATCH */)
-        ]))
-      : ($setup.view === 'functions')
-        ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_3, [
-            (0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
-              ref: "searchInput",
-              "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => (($setup.query) = $event)),
-              class: "modal-input insert-search",
-              placeholder: "Search functions",
-              "aria-label": "Search functions",
-              autocomplete: "off",
-              spellcheck: "false",
-              role: "combobox",
-              "aria-autocomplete": "list",
-              "aria-activedescendant": $setup.matches.length ? $setup.optionId($setup.activeIndex) : null,
-              onKeydown: [
-                _cache[3] || (_cache[3] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($event => ($setup.move(1)), ["prevent"]), ["down"])),
-                _cache[4] || (_cache[4] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($event => ($setup.move(-1)), ["prevent"]), ["up"])),
-                _cache[5] || (_cache[5] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($event => ($setup.choose($setup.activeIndex)), ["prevent"]), ["enter"]))
-              ]
-            }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_4), [
-              [vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, $setup.query]
-            ]),
-            ($props.functions.length === 0)
-              ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_5, " No functions in this recording yet. Select lines and use f(x) to create one. "))
-              : ($setup.matches.length === 0)
-                ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_6, "No functions match."))
-                : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("ul", _hoisted_7, [
-                    ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)($setup.matches, (fn, index) => {
-                      return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("li", {
-                        id: $setup.optionId(index),
-                        key: fn.id,
-                        class: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["insert-function", { active: index === $setup.activeIndex }]),
-                        role: "option",
-                        "aria-selected": index === $setup.activeIndex,
-                        onMousedown: _cache[6] || (_cache[6] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(() => {}, ["prevent"])),
-                        onMouseenter: $event => ($setup.activeIndex = index),
-                        onClick: $event => ($setup.choose(index))
-                      }, [
-                        (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_9, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.signature(fn)), 1 /* TEXT */),
-                        (fn.description)
-                          ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_10, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(fn.description), 1 /* TEXT */))
-                          : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)
-                      ], 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_8))
-                    }), 128 /* KEYED_FRAGMENT */))
-                  ], 512 /* NEED_PATCH */))
-          ]))
-        : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)
-  ], 544 /* NEED_HYDRATION, NEED_PATCH */))
-}
-
-/***/ },
-
-/***/ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/RecorderControls.vue?vue&type=template&id=0754b2a0"
-/*!**********************************************************************************************************************************************************************************************************************************!*\
-  !*** ../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/RecorderControls.vue?vue&type=template&id=0754b2a0 ***!
-  \**********************************************************************************************************************************************************************************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* binding */ render)
-/* harmony export */ });
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
-
-
-const _hoisted_1 = { class: "actions" }
-const _hoisted_2 = ["disabled"]
-const _hoisted_3 = ["disabled"]
-const _hoisted_4 = ["disabled"]
-
-function render(_ctx, _cache, $props, $setup, $data, $options) {
-  return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_1, [
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-      class: "primary",
-      disabled: $props.isRecording,
-      onClick: _cache[0] || (_cache[0] = $event => (_ctx.$emit('record')))
-    }, "Record", 8 /* PROPS */, _hoisted_2),
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-      class: "pause",
-      disabled: !$props.isRecording,
-      onClick: _cache[1] || (_cache[1] = $event => (_ctx.$emit('pause-toggle')))
-    }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($props.isPaused ? 'Resume' : 'Pause'), 9 /* TEXT, PROPS */, _hoisted_3),
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-      class: "stop",
-      disabled: !$props.isRecording,
-      onClick: _cache[2] || (_cache[2] = $event => (_ctx.$emit('stop')))
-    }, "Stop", 8 /* PROPS */, _hoisted_4),
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-      onClick: _cache[3] || (_cache[3] = $event => (_ctx.$emit('clear')))
-    }, "Clear")
-  ]))
-}
-
-/***/ },
-
-/***/ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/RecorderHeader.vue?vue&type=template&id=711d7777"
-/*!********************************************************************************************************************************************************************************************************************************!*\
-  !*** ../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/RecorderHeader.vue?vue&type=template&id=711d7777 ***!
-  \********************************************************************************************************************************************************************************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* binding */ render)
-/* harmony export */ });
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
-
-
-const _hoisted_1 = { class: "status" }
-
-function render(_ctx, _cache, $props, $setup, $data, $options) {
-  return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("header", null, [
-    _cache[0] || (_cache[0] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("h1", null, "Testmate Studio", -1 /* CACHED */)),
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_1, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($props.statusText), 1 /* TEXT */)
-  ]))
-}
-
-/***/ },
-
-/***/ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/StartModal.vue?vue&type=template&id=621e53f7"
-/*!****************************************************************************************************************************************************************************************************************************!*\
-  !*** ../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/StartModal.vue?vue&type=template&id=621e53f7 ***!
-  \****************************************************************************************************************************************************************************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* binding */ render)
-/* harmony export */ });
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
-
-
-const _hoisted_1 = { class: "modal-card" }
-const _hoisted_2 = ["value"]
-const _hoisted_3 = {
-  class: "modal-check",
-  for: "clear-site-data"
-}
-const _hoisted_4 = ["checked"]
-const _hoisted_5 = { class: "modal-actions" }
-const _hoisted_6 = ["disabled"]
-
-function render(_ctx, _cache, $props, $setup, $data, $options) {
-  return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-    class: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["modal", { show: $props.show }]),
-    "aria-hidden": "false"
-  }, [
-    _cache[8] || (_cache[8] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", { class: "modal-backdrop" }, null, -1 /* CACHED */)),
-    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_1, [
-      _cache[6] || (_cache[6] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", { class: "modal-title" }, "Start Recording", -1 /* CACHED */)),
-      _cache[7] || (_cache[7] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", {
-        class: "modal-label",
-        for: "start-url"
-      }, "Start URL", -1 /* CACHED */)),
-      (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
-        id: "start-url",
-        ref: "startInput",
-        value: $props.startUrl,
-        class: "modal-input",
-        placeholder: "https://example.com",
-        onInput: _cache[0] || (_cache[0] = $event => (_ctx.$emit('update:start-url', $event.target.value))),
-        onKeydown: _cache[1] || (_cache[1] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)($event => (_ctx.$emit('confirm')), ["prevent"]), ["enter"]))
-      }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_2),
-      (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", _hoisted_3, [
-        (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
-          id: "clear-site-data",
-          type: "checkbox",
-          checked: $props.clearSiteData,
-          onChange: _cache[2] || (_cache[2] = $event => (_ctx.$emit('update:clear-site-data', $event.target.checked)))
-        }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_4),
-        _cache[5] || (_cache[5] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Clear site data before recording ", -1 /* CACHED */))
-      ]),
-      (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_5, [
-        (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-          onClick: _cache[3] || (_cache[3] = $event => (_ctx.$emit('cancel')))
-        }, "Cancel"),
-        (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-          class: "primary",
-          disabled: $props.confirmDisabled,
-          onClick: _cache[4] || (_cache[4] = $event => (_ctx.$emit('confirm')))
-        }, "Start", 8 /* PROPS */, _hoisted_6)
-      ])
-    ])
-  ], 2 /* CLASS */))
-}
-
-/***/ },
-
-/***/ "../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/StepList.vue?vue&type=template&id=3baea8d4"
-/*!**************************************************************************************************************************************************************************************************************************!*\
-  !*** ../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[1]!../../../node_modules/vue-loader/dist/index.js??ruleSet[1].rules[4].use[0]!./ui/components/StepList.vue?vue&type=template&id=3baea8d4 ***!
-  \**************************************************************************************************************************************************************************************************************************/
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   render: () => (/* binding */ render)
-/* harmony export */ });
-/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");
-
-
-const _hoisted_1 = {
-  key: 0,
-  class: "empty"
-}
-const _hoisted_2 = ["title", "onClick", "innerHTML"]
-const _hoisted_3 = ["title", "onClick", "innerHTML"]
-const _hoisted_4 = { class: "step-select" }
-const _hoisted_5 = ["checked", "onClick"]
-const _hoisted_6 = ["title", "aria-expanded", "onClick", "innerHTML"]
-const _hoisted_7 = { class: "step-text function-title" }
-const _hoisted_8 = {
-  key: 1,
-  class: "function-signature"
-}
-const _hoisted_9 = {
-  key: 2,
-  class: "function-signature"
-}
-const _hoisted_10 = ["onDblclick"]
-const _hoisted_11 = ["onClick"]
-const _hoisted_12 = { class: "function-count" }
-const _hoisted_13 = { class: "step-controls" }
-const _hoisted_14 = ["onClick", "innerHTML"]
-const _hoisted_15 = ["onClick", "innerHTML"]
-const _hoisted_16 = ["onMousedown", "innerHTML"]
-const _hoisted_17 = { class: "step-text" }
-const _hoisted_18 = { class: "step-controls" }
-const _hoisted_19 = ["onClick", "innerHTML"]
-const _hoisted_20 = ["onMousedown", "innerHTML"]
-const _hoisted_21 = { class: "step-text" }
-const _hoisted_22 = {
-  key: 4,
-  class: "suggestion-tip",
-  role: "status"
-}
-const _hoisted_23 = { class: "suggestion-text" }
-const _hoisted_24 = {
-  key: 0,
-  class: "suggestion-detail"
-}
-const _hoisted_25 = { class: "suggestion-actions" }
-
-function render(_ctx, _cache, $props, $setup, $data, $options) {
-  const _component_CallArguments = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("CallArguments")
-  const _component_InsertMenu = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("InsertMenu")
-
-  return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-    class: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["steps", { 'show-checkboxes': $props.hasSelectedSteps }])
-  }, [
-    ($props.steps.length === 0)
-      ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_1, "No recorded steps yet."))
-      : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true),
-    ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)($props.steps, (item, index) => {
-      return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-        key: item._uiId,
-        class: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["step-item", {
-        'function-block': $setup.isFunctionItem(item),
-        collapsed: $setup.isFunctionItem(item) && item.collapsed,
-        selected: $props.selectedStepIds.has(item._uiId),
-        suggested: $setup.isSuggested(index),
-        dragging: $props.draggingStepId === item._uiId,
-        'paste-target': $props.isPasteMode,
-      }])
-      }, [
-        ($props.isPasteMode)
-          ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("button", {
-              key: 0,
-              class: "paste-insert paste-insert-before",
-              title: `Paste before this ${$setup.isFunctionItem(item) ? 'function' : 'step'}`,
-              onClick: $event => (_ctx.$emit('paste-insert', item._uiId, 'before')),
-              innerHTML: $props.icons.plus
-            }, null, 8 /* PROPS */, _hoisted_2))
-          : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true),
-        ($props.isPasteMode)
-          ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("button", {
-              key: 1,
-              class: "paste-insert paste-insert-after",
-              title: `Paste after this ${$setup.isFunctionItem(item) ? 'function' : 'step'}`,
-              onClick: $event => (_ctx.$emit('paste-insert', item._uiId, 'after')),
-              innerHTML: $props.icons.plus
-            }, null, 8 /* PROPS */, _hoisted_3))
-          : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true),
-        (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-          class: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["step", { 'function-header': $setup.isFunctionItem(item) }])
-        }, [
-          (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", _hoisted_4, [
-            (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
-              class: "step-checkbox",
-              type: "checkbox",
-              checked: $props.selectedStepIds.has(item._uiId),
-              onMousedown: _cache[0] || (_cache[0] = (...args) => ($setup.preventShiftTextSelection && $setup.preventShiftTextSelection(...args))),
-              onClick: $event => (_ctx.$emit('toggle-select', item._uiId, $event.shiftKey))
-            }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_5)
-          ]),
-          ($setup.isFunctionItem(item))
-            ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, { key: 0 }, [
-                (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-                  class: "function-toggle",
-                  type: "button",
-                  title: item.collapsed ? 'Expand function' : 'Collapse function',
-                  "aria-expanded": !item.collapsed,
-                  onClick: $event => (_ctx.$emit('toggle-collapse', item._uiId)),
-                  innerHTML: item.collapsed ? $props.icons.caretRight : $props.icons.caretDown
-                }, null, 8 /* PROPS */, _hoisted_6),
-                (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_7, [
-                  ($setup.renamingId === item._uiId)
-                    ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, { key: 0 }, [
-                        (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(index + 1) + ". ", 1 /* TEXT */),
-                        (0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
-                          ref_for: true,
-                          ref: "renameInput",
-                          "onUpdate:modelValue": _cache[1] || (_cache[1] = $event => (($setup.renameValue) = $event)),
-                          class: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["function-rename-input", { invalid: $setup.renameInvalid }]),
-                          "aria-label": "Function name",
-                          onKeydown: [
-                            _cache[2] || (_cache[2] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)((...args) => ($setup.commitRename && $setup.commitRename(...args)), ["prevent"]), ["enter"])),
-                            _cache[3] || (_cache[3] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withKeys)((0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)((...args) => ($setup.cancelRename && $setup.cancelRename(...args)), ["prevent"]), ["esc"]))
-                          ],
-                          onBlur: _cache[4] || (_cache[4] = (...args) => ($setup.onRenameBlur && $setup.onRenameBlur(...args)))
-                        }, null, 34 /* CLASS, NEED_HYDRATION */), [
-                          [vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, $setup.renameValue]
-                        ])
-                      ], 64 /* STABLE_FRAGMENT */))
-                    : (!$setup.definitionOf(item))
-                      ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_8, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(index + 1) + ". Missing function", 1 /* TEXT */))
-                      : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_9, [
-                          (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
-                            class: "function-name",
-                            title: "Double-click to rename",
-                            onDblclick: $event => ($setup.startRename(item))
-                          }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(index + 1) + ". " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.definitionOf(item).name), 41 /* TEXT, PROPS, NEED_HYDRATION */, _hoisted_10),
-                          _cache[10] || (_cache[10] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)("(", -1 /* CACHED */)),
-                          ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)($setup.callParameters(item), (text, parameterIndex) => {
-                            return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, { key: parameterIndex }, [
-                              (parameterIndex > 0)
-                                ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, { key: 0 }, [
-                                    (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(", ")
-                                  ], 64 /* STABLE_FRAGMENT */))
-                                : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true),
-                              (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
-                                class: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["function-argument", { missing: !$setup.hasValue(item, parameterIndex) }]),
-                                title: "Click to enter a value",
-                                onClick: $event => (_ctx.$emit('edit-arguments', item._uiId, parameterIndex))
-                              }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(text), 11 /* TEXT, CLASS, PROPS */, _hoisted_11)
-                            ], 64 /* STABLE_FRAGMENT */))
-                          }), 128 /* KEYED_FRAGMENT */)),
-                          _cache[11] || (_cache[11] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(")", -1 /* CACHED */))
-                        ])),
-                  (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_12, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.lineCount(item)) + " line" + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.lineCount(item) === 1 ? '' : 's'), 1 /* TEXT */)
-                ]),
-                (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_13, [
-                  (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-                    class: "step-edit",
-                    title: "Edit function",
-                    onClick: $event => (_ctx.$emit('edit-function', item._uiId)),
-                    innerHTML: $props.icons.pen
-                  }, null, 8 /* PROPS */, _hoisted_14),
-                  (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-                    class: "step-delete",
-                    title: "Delete function",
-                    onClick: $event => (_ctx.$emit('delete-step', item._uiId)),
-                    innerHTML: $props.icons.trash
-                  }, null, 8 /* PROPS */, _hoisted_15),
-                  (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-                    class: "step-handle",
-                    title: "Drag to reorder",
-                    onMousedown: $event => (_ctx.$emit('drag-start', $event, item._uiId)),
-                    innerHTML: $props.icons.grip
-                  }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_16)
-                ])
-              ], 64 /* STABLE_FRAGMENT */))
-            : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, { key: 1 }, [
-                (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_17, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($props.stepText(item, `${index + 1}`)), 1 /* TEXT */),
-                (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_18, [
-                  (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-                    class: "step-delete",
-                    title: "Delete step",
-                    onClick: $event => (_ctx.$emit('delete-step', item._uiId)),
-                    innerHTML: $props.icons.trash
-                  }, null, 8 /* PROPS */, _hoisted_19),
-                  (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-                    class: "step-handle",
-                    title: "Drag to reorder",
-                    onMousedown: $event => (_ctx.$emit('drag-start', $event, item._uiId)),
-                    innerHTML: $props.icons.grip
-                  }, null, 40 /* PROPS, NEED_HYDRATION */, _hoisted_20)
-                ])
-              ], 64 /* STABLE_FRAGMENT */))
-        ], 2 /* CLASS */),
-        ($setup.isFunctionItem(item) && $setup.isEditingArguments(item))
-          ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_CallArguments, {
-              key: $props.argumentEditor.token,
-              fn: $setup.definitionOf(item),
-              values: item.arguments || {},
-              "focus-index": $props.argumentEditor.focusIndex,
-              onSave: $event => (_ctx.$emit('save-arguments', item._uiId, $event)),
-              onCancel: _cache[5] || (_cache[5] = $event => (_ctx.$emit('cancel-arguments')))
-            }, null, 8 /* PROPS */, ["fn", "values", "focus-index", "onSave"]))
-          : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true),
-        ($setup.isFunctionItem(item) && !item.collapsed)
-          ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, { key: 3 }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)($setup.callRows(item, `${index + 1}`), (row) => {
-              return ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-                key: row.key,
-                class: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["step function-child", { 'function-child-call': row.isCall }]),
-                style: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeStyle)({ paddingLeft: `${64 + row.depth * 16}px` })
-              }, [
-                (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_21, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(row.text), 1 /* TEXT */)
-              ], 6 /* CLASS, STYLE */))
-            }), 128 /* KEYED_FRAGMENT */))
-          : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true),
-        ($props.suggestion && $props.suggestion.end === index)
-          ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_22, [
-              (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_23, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.suggestionText), 1 /* TEXT */),
-              ($props.suggestion.kind === 'form' && $props.suggestion.groupLabel)
-                ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_24, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($props.suggestion.groupLabel), 1 /* TEXT */))
-                : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true),
-              (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_25, [
-                ($props.suggestion.kind === 'match')
-                  ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, { key: 0 }, [
-                      (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-                        class: "primary",
-                        type: "button",
-                        onClick: _cache[6] || (_cache[6] = $event => (_ctx.$emit('accept-suggestion', 'use')))
-                      }, " Use " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($setup.functionName($props.suggestion.functionId)), 1 /* TEXT */),
-                      (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-                        type: "button",
-                        onClick: _cache[7] || (_cache[7] = $event => (_ctx.$emit('accept-suggestion', 'create')))
-                      }, "Add as new")
-                    ], 64 /* STABLE_FRAGMENT */))
-                  : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("button", {
-                      key: 1,
-                      class: "primary",
-                      type: "button",
-                      onClick: _cache[8] || (_cache[8] = $event => (_ctx.$emit('accept-suggestion', 'create')))
-                    }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)($props.suggestion.kind === 'wrap' ? 'Wrap in function' : 'Create function'), 1 /* TEXT */)),
-                (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-                  type: "button",
-                  onClick: _cache[9] || (_cache[9] = $event => (_ctx.$emit('dismiss-suggestion')))
-                }, "Dismiss")
-              ])
-            ]))
-          : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)
-      ], 2 /* CLASS */))
-    }), 128 /* KEYED_FRAGMENT */)),
-    ($props.steps.length > 0)
-      ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_InsertMenu, {
-          key: 1,
-          functions: $props.functions,
-          icons: $props.icons,
-          onInsertFunction: $setup.onInsertFunction
-        }, null, 8 /* PROPS */, ["functions", "icons", "onInsertFunction"]))
-      : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)
-  ], 2 /* CLASS */))
-}
 
 /***/ },
 
@@ -34695,7 +33821,7 @@ var __webpack_exports__ = {};
 // This entry needs to be wrapped in an IIFE because it needs to be isolated against other modules in the chunk.
 (() => {
 /*!********************!*\
-  !*** ./ui/main.js ***!
+  !*** ./ui/main.ts ***!
   \********************/
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "../../../node_modules/vue/dist/vue.runtime.esm-bundler.js");

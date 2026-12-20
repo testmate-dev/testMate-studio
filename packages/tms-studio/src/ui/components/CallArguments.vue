@@ -39,7 +39,7 @@
         :ref="el => setInput(index, el)"
         class="modal-input call-argument-input"
         :value="draft[index]"
-        @change="setValue(index, $event.target.value)"
+        @change="setValue(index, ($event.target as HTMLSelectElement).value)"
         @keydown="onKeydown(index, $event)"
       >
         <option value=""></option>
@@ -52,7 +52,7 @@
         :ref="el => setInput(index, el)"
         class="modal-input call-argument-input"
         :type="inputFor(parameter).inputType"
-        :inputmode="inputFor(parameter).inputMode || null"
+        :inputmode="inputFor(parameter).inputMode || undefined"
         :placeholder="inputFor(parameter).placeholder"
         :value="draft[index]"
         autocomplete="off"
@@ -68,8 +68,10 @@
   </div>
 </template>
 
-<script>
-import { nextTick, onMounted, ref, watch } from 'vue'
+<script lang="ts">
+import { defineComponent, nextTick, onMounted, ref, watch } from 'vue'
+import type { PropType } from 'vue'
+import type { CallArguments, FunctionDefinition, FunctionParameter } from '../../common/types'
 import {
   isPartialParameterValue,
   nextParameterIndex,
@@ -84,66 +86,69 @@ let instanceCount = 0
  * moves to the next parameter until every one has a value; leaving the
  * inputs saves, Escape cancels.
  */
-export default {
-  emits: ['save', 'cancel'],
+export default defineComponent({
+  emits: {
+    save: (_args: CallArguments) => true,
+    cancel: () => true,
+  },
   props: {
     // the called definition
-    fn: { type: Object, required: true },
+    fn: { type: Object as PropType<FunctionDefinition>, required: true },
     // the call's current values, by parameter name
-    values: { type: Object, default: () => ({}) },
+    values: { type: Object as PropType<CallArguments>, default: () => ({}) },
     // the parameter that gets the cursor
     focusIndex: { type: Number, default: 0 },
   },
   setup(props, { emit }) {
-    const root = ref(null)
+    const root = ref<HTMLElement | null>(null)
     // by parameter index; template refs in v-for don't keep their order
-    const inputs = []
-    const setInput = (index, el) => {
-      inputs[index] = el
+    const inputs: Array<HTMLInputElement | HTMLSelectElement | null> = []
+    const setInput = (index: number, el: unknown) => {
+      inputs[index] = el as HTMLInputElement | HTMLSelectElement | null
     }
     const instance = instanceCount++
-    const valueOf = parameter =>
+    const valueOf = (parameter: FunctionParameter) =>
       typeof props.values[parameter.name] === 'string' ? props.values[parameter.name] : ''
-    const draft = ref(props.fn.parameters.map(valueOf))
-    const errors = ref(props.fn.parameters.map(() => ''))
+    const draft = ref<string[]>(props.fn.parameters.map(valueOf))
+    const errors = ref<string[]>(props.fn.parameters.map(() => ''))
     let finished = false
 
-    const inputId = index => `call-argument-${instance}-${index}`
-    const inputFor = parameter => parameterInput(parameter.type)
+    const inputId = (index: number) => `call-argument-${instance}-${index}`
+    const inputFor = (parameter: FunctionParameter) => parameterInput(parameter.type)
 
-    const focus = async index => {
+    const focus = async (index: number) => {
       await nextTick()
       const input = inputs[index]
       if (!input) return
       input.focus()
-      if (typeof input.select === 'function' && input.type === 'text') input.select()
+      if (input instanceof HTMLInputElement && input.type === 'text') input.select()
     }
 
-    const setValue = (index, value) => {
+    const setValue = (index: number, value: string) => {
       draft.value[index] = value
       errors.value[index] = ''
     }
 
     // Rejects keystrokes and pastes the type can't accept, keeping the caret
-    const onInput = (index, event) => {
-      const input = event.target
+    const onInput = (index: number, event: Event) => {
+      const input = event.target as HTMLInputElement
       const type = props.fn.parameters[index].type
       if (isPartialParameterValue(type, input.value)) {
         setValue(index, input.value)
         return
       }
-      const caret = input.selectionStart - (input.value.length - draft.value[index].length)
+      const caret = (input.selectionStart ?? 0) - (input.value.length - draft.value[index].length)
       input.value = draft.value[index]
       if (input.type === 'text') input.setSelectionRange(Math.max(caret, 0), Math.max(caret, 0))
     }
 
     // Date pickers report an incomplete date as ''; read what they show
-    const currentValue = index => {
+    const currentValue = (index: number) => {
       const input = inputs[index]
       return input ? input.value : draft.value[index]
     }
 
-    const checkValue = index => {
+    const checkValue = (index: number) => {
       const value = currentValue(index)
       draft.value[index] = value
       const error = parameterValueError(props.fn.parameters[index].type, value)
@@ -153,7 +158,7 @@ export default {
 
     // Values that fit their type; anything else keeps the call's old value
     const result = () => {
-      const args = {}
+      const args: CallArguments = {}
       props.fn.parameters.forEach((parameter, index) => {
         const value = parameterValueError(parameter.type, draft.value[index])
           ? valueOf(parameter)
@@ -175,7 +180,7 @@ export default {
       emit('cancel')
     }
 
-    const onKeydown = (index, event) => {
+    const onKeydown = (index: number, event: KeyboardEvent) => {
       if (event.isComposing) return
       if (event.key === 'Escape') {
         event.preventDefault()
@@ -198,18 +203,20 @@ export default {
     }
 
     // Clicking the panel's labels and padding must not count as leaving it
-    const keepFocusInside = event => {
-      if (event.target.closest('input, select')) return
+    const keepFocusInside = (event: MouseEvent) => {
+      const target = event.target as Element
+      if (target.closest('input, select')) return
       event.preventDefault()
-      const label = event.target.closest('label')
+      const label = target.closest('label')
       if (label) {
         const index = inputs.findIndex(input => input && input.id === label.htmlFor)
         if (index >= 0) focus(index)
       }
     }
 
-    const onFocusOut = event => {
-      if (event.relatedTarget && root.value && root.value.contains(event.relatedTarget)) return
+    const onFocusOut = (event: FocusEvent) => {
+      const next = event.relatedTarget as Node | null
+      if (next && root.value && root.value.contains(next)) return
       props.fn.parameters.forEach((parameter, index) => checkValue(index))
       finish()
     }
@@ -235,5 +242,5 @@ export default {
       onFocusOut,
     }
   },
-}
+})
 </script>

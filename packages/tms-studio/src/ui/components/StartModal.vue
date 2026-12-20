@@ -26,7 +26,7 @@
         :value="startUrl"
         class="modal-input"
         placeholder="https://example.com"
-        @input="$emit('update:start-url', $event.target.value)"
+        @input="$emit('update:start-url', ($event.target as HTMLInputElement).value)"
         @keydown.enter.prevent="$emit('confirm')"
       />
       <label class="modal-check" for="clear-site-data">
@@ -34,7 +34,7 @@
           id="clear-site-data"
           type="checkbox"
           :checked="clearSiteData"
-          @change="$emit('update:clear-site-data', $event.target.checked)"
+          @change="$emit('update:clear-site-data', ($event.target as HTMLInputElement).checked)"
         />
         Clear site data before recording
       </label>
@@ -46,10 +46,10 @@
   </div>
 </template>
 
-<script>
-import { nextTick, ref, watch } from 'vue'
+<script lang="ts">
+import { defineComponent, nextTick, ref, watch } from 'vue'
 
-export default {
+export default defineComponent({
   emits: ['cancel', 'confirm', 'update:start-url', 'update:clear-site-data'],
   props: {
     show: { type: Boolean, required: true },
@@ -58,7 +58,7 @@ export default {
     confirmDisabled: { type: Boolean, required: true },
   },
   setup(props) {
-    const startInput = ref(null)
+    const startInput = ref<HTMLInputElement | null>(null)
 
     watch(
       () => props.show,
@@ -73,5 +73,5 @@ export default {
 
     return { startInput }
   },
-}
+})
 </script>

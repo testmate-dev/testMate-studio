@@ -25,12 +25,14 @@
   </div>
 </template>
 
-<script>
-export default {
+<script lang="ts">
+import { defineComponent } from 'vue'
+
+export default defineComponent({
   emits: ['record', 'pause-toggle', 'stop', 'clear'],
   props: {
     isRecording: { type: Boolean, required: true },
     isPaused: { type: Boolean, required: true },
   },
-}
+})
 </script>

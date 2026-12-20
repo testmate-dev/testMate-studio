@@ -1,3 +1,36 @@
+(function webpackUniversalModuleDefinition(root, factory) {
+	if(typeof exports === 'object' && typeof module === 'object')
+		module.exports = factory();
+	else if(typeof define === 'function' && define.amd)
+		define([], factory);
+	else {
+		var a = factory();
+		for(var i in a) (typeof exports === 'object' ? exports : root)[i] = a[i];
+	}
+})(self, () => {
+return /******/ (() => { // webpackBootstrap
+/******/ 	"use strict";
+/******/ 	// The require scope
+/******/ 	var __webpack_require__ = {};
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	(() => {
+/******/ 		// define __esModule on exports
+/******/ 		__webpack_require__.r = (exports) => {
+/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
+/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 			}
+/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/************************************************************************/
+var __webpack_exports__ = {};
+/*!***************************!*\
+  !*** ./content/prompt.ts ***!
+  \***************************/
+__webpack_require__.r(__webpack_exports__);
 // Licensed to the Software Freedom Conservancy (SFC) under one
 // or more contributor license agreements.  See the NOTICE file
 // distributed with this work for additional information
@@ -20,188 +53,13 @@
 // The original code is copyright its Selenium IDE authors, as stated
 // above. Changes and new code are copyright 2026 testMate. Both are
 // licensed under the Apache License, Version 2.0.
-
-window.__side = {}
-
-window.__originalPrompt = window.prompt
-window.__originalConfirmation = window.confirm
-window.__originalAlert = window.alert
-
-window.__side.id = 0
-window.__side.promises = {}
-
-window.__side.postMessage = async (target, message) => {
-  window.__side.id++
-  const p = new Promise((res, rej) => {
-    window.__side.promises[window.__side.id] = { res, rej }
-  })
-  target.postMessage(
-    {
-      ...message,
-      direction: 'from-page-script',
-      id: window.__side.id,
-    },
-    '*'
-  )
-
-  return p
-}
-
-window.addEventListener('message', event => {
-  if (
-    event.source == window &&
-    event.data &&
-    event.data.direction == 'from-content-script' &&
-    event.data.id
-  ) {
-    if (event.data.error) {
-      window.__side.promises[event.data.id].rej(new Error(event.data.message))
-    } else {
-      window.__side.promises[event.data.id].res(event.data.result)
-    }
-    // potential memory leak so using delete
-    delete window.__side.promises[event.data.id]
-  }
-})
-
-window.__side.handler = event => {
-  if (
-    event.source == window &&
-    event.data &&
-    event.data.direction == 'from-content-script'
-  ) {
-    if (event.data.attach) {
-      attach()
-    } else if (event.data.detach) {
-      window.prompt = window.__originalPrompt
-      window.confirm = window.__originalConfirmation
-      window.alert = window.__originalAlert
-      return
-    }
-  }
-}
-
-function attach() {
-  window.__side.attach()
-  removeRecorderTracingAttribute()
-}
-
-function autHasRecorderTracingAttribute() {
-  return window.document.querySelector('[data-side-attach-once-loaded]')
-}
-
-function removeRecorderTracingAttribute() {
-  if (autHasRecorderTracingAttribute())
-    window.document.body.removeAttribute('data-side-attach-once-loaded')
-}
-
-if (window == window.top) {
-  window.addEventListener('message', window.__side.handler)
-}
-
-window.__side.getFrameLocation = () => {
-  let frameLocation = ''
-  let currentWindow = window
-  let currentParentWindow
-  while (currentWindow !== window.top) {
-    currentParentWindow = currentWindow.parent
-    for (let idx = 0; idx < currentParentWindow.frames.length; idx++)
-      if (currentParentWindow.frames[idx] === currentWindow) {
-        frameLocation = ':' + idx + frameLocation
-        currentWindow = currentParentWindow
-        break
-      }
-  }
-  frameLocation = 'root' + frameLocation
-  return frameLocation
-}
-
-window.__side.setWindowHandle = async (handle, sessionId) => {
-  await window.__side.postMessage(
-    window,
-    {
-      direction: 'from-page-script',
-      action: 'set-handle',
-      args: {
-        handle,
-        sessionId,
-      },
-    },
-    '*'
-  )
-}
-
-window.__side.setActiveContext = async sessionId => {
-  let frameLocation = window.__side.getFrameLocation()
-  await window.__side.postMessage(
-    window,
-    {
-      direction: 'from-page-script',
-      action: 'set-frame',
-      args: {
-        sessionId,
-        frameLocation,
-      },
-    },
-    '*'
-  )
-}
-
-window.__side.highlight = async element => {
-  element.setAttribute('data-side-highlight', '')
-  await window.__side.postMessage(window, {
-    action: 'find',
-    query: '*[data-side-highlight]',
-  })
-  element.removeAttribute('data-side-highlight')
-}
-
-window.__side.attach = () => {
-  window.prompt = function(text, defaultText) {
-    let result = window.__originalPrompt(text, defaultText)
-    let frameLocation = window.__side.getFrameLocation()
-    window.top.postMessage(
-      {
-        direction: 'from-page-script',
-        recordedType: 'prompt',
-        recordedMessage: text,
-        recordedResult: result,
-        frameLocation: frameLocation,
-      },
-      '*'
-    )
-    return result
-  }
-  window.confirm = function(text) {
-    let result = window.__originalConfirmation(text)
-    let frameLocation = window.__side.getFrameLocation()
-    window.top.postMessage(
-      {
-        direction: 'from-page-script',
-        recordedType: 'confirm',
-        recordedMessage: text,
-        recordedResult: result,
-        frameLocation: frameLocation,
-      },
-      '*'
-    )
-    return result
-  }
-  window.alert = function(text) {
-    let result = window.__originalAlert(text)
-    let frameLocation = window.__side.getFrameLocation()
-    window.top.postMessage(
-      {
-        direction: 'from-page-script',
-        recordedType: 'alert',
-        recordedMessage: text,
-        recordedResult: result,
-        frameLocation: frameLocation,
-      },
-      '*'
-    )
-    return result
-  }
-}
-
-if (autHasRecorderTracingAttribute()) attach()
+// Runs in the page itself (see prompt-injector.ts), so it can wrap the page's
+// prompt, confirm and alert and report what they were asked and answered.
+/** A reply from the content script to a message posted by this script. *//** What this script adds to the page's window. */const page=window;// Filled in below
+page.__side={};page.__originalPrompt=page.prompt;page.__originalConfirmation=page.confirm;page.__originalAlert=page.alert;page.__side.id=0;page.__side.promises={};page.__side.postMessage=async(target,message)=>{page.__side.id++;const p=new Promise((res,rej)=>{page.__side.promises[page.__side.id]={res,rej};});target.postMessage({...message,direction:'from-page-script',id:page.__side.id},'*');return p;};page.addEventListener('message',event=>{if(event.source==page&&event.data&&event.data.direction=='from-content-script'&&event.data.id){const pending=page.__side.promises[event.data.id];if(event.data.error){pending.rej(new Error(event.data.message));}else{pending.res(event.data.result);}// potential memory leak so using delete
+delete page.__side.promises[event.data.id];}});page.__side.handler=event=>{if(event.source==page&&event.data&&event.data.direction=='from-content-script'){if(event.data.attach){attach();}else if(event.data.detach){page.prompt=page.__originalPrompt;page.confirm=page.__originalConfirmation;page.alert=page.__originalAlert;return;}}};function attach(){page.__side.attach();removeRecorderTracingAttribute();}function autHasRecorderTracingAttribute(){return page.document.querySelector('[data-side-attach-once-loaded]');}function removeRecorderTracingAttribute(){if(autHasRecorderTracingAttribute())page.document.body.removeAttribute('data-side-attach-once-loaded');}if(page==page.top){page.addEventListener('message',page.__side.handler);}page.__side.getFrameLocation=()=>{let frameLocation='';let currentWindow=page;let currentParentWindow;while(currentWindow!==page.top){currentParentWindow=currentWindow.parent;for(let idx=0;idx<currentParentWindow.frames.length;idx++)if(currentParentWindow.frames[idx]===currentWindow){frameLocation=':'+idx+frameLocation;currentWindow=currentParentWindow;break;}}frameLocation='root'+frameLocation;return frameLocation;};page.__side.setWindowHandle=async(handle,sessionId)=>{await page.__side.postMessage(page,{direction:'from-page-script',action:'set-handle',args:{handle,sessionId}});};page.__side.setActiveContext=async sessionId=>{let frameLocation=page.__side.getFrameLocation();await page.__side.postMessage(page,{direction:'from-page-script',action:'set-frame',args:{sessionId,frameLocation}});};page.__side.highlight=async element=>{element.setAttribute('data-side-highlight','');await page.__side.postMessage(page,{action:'find',query:'*[data-side-highlight]'});element.removeAttribute('data-side-highlight');};/** Tells the top window what a dialog asked and what the user answered. */const reportDialog=(recordedType,recordedMessage,recordedResult)=>{let frameLocation=page.__side.getFrameLocation();page.top?.postMessage({direction:'from-page-script',recordedType,recordedMessage,recordedResult,frameLocation:frameLocation},'*');};page.__side.attach=()=>{page.prompt=function(text,defaultText){let result=page.__originalPrompt(text,defaultText);reportDialog('prompt',text,result);return result;};page.confirm=function(text){let result=page.__originalConfirmation(text);reportDialog('confirm',text,result);return result;};page.alert=function(text){let result=page.__originalAlert(text);reportDialog('alert',text,result);return result;};};if(autHasRecorderTracingAttribute())attach();
+/******/ 	return __webpack_exports__;
+/******/ })()
+;
+});
+//# sourceMappingURL=prompt.js.map

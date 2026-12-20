@@ -36,7 +36,9 @@ module.exports = {
   entry: {
     background: ['./background'],
     record: ['./content'],
-    ui: ['./ui/main.js'],
+    ui: ['./ui/main.ts'],
+    // Runs in the page itself, injected by content/prompt-injector.ts
+    prompt: ['./content/prompt.ts'],
   },
   output: {
     path: path.resolve(__dirname, 'build/assets'),
@@ -45,7 +47,7 @@ module.exports = {
     libraryTarget: 'umd',
   },
   resolve: {
-    extensions: ['.js', '.json', '.vue'],
+    extensions: ['.ts', '.js', '.json', '.vue'],
     alias: {
       vue$: 'vue/dist/vue.runtime.esm-bundler.js',
     },
@@ -60,24 +62,26 @@ module.exports = {
         test: /\.css$/,
         use: ['style-loader', 'css-loader'],
       },
+      // Process JS and TypeScript with Babel. This rule stays at the top
+      // level: vue-loader copies only top-level rules to the render
+      // functions it compiles from templates, which hold TypeScript too.
+      {
+        test: /\.(js|ts)$/,
+        include: [path.resolve(__dirname, 'src')],
+        use: [
+          {
+            loader: 'babel-loader',
+            options: {
+              compact: true,
+            },
+          },
+        ],
+      },
       {
         // "oneOf" will traverse all following loaders until one will
         // match the requirements. When no loader matches it will fall
         // back to the "file" loader at the end of the loader list.
         oneOf: [
-          // Process JS with Babel.
-          {
-            test: /\.(js)$/,
-            include: [path.resolve(__dirname, 'src')],
-            use: [
-              {
-                loader: 'babel-loader',
-                options: {
-                  compact: true,
-                },
-              },
-            ],
-          },
           {
             test: /\.(png|jpe?g|gif|svg|ico|webp|woff2?|eot|ttf|otf)$/i,
             type: 'asset/resource',
@@ -103,7 +107,6 @@ module.exports = {
     new CopyWebpackPlugin({
       patterns: [
         { from: 'background/config.js', to: './' },
-        { from: 'content/prompt.js', to: './' },
         { from: 'content/highlight.css', to: './' },
         { from: 'ui/ui.html', to: '../ui.html' },
         { from: 'manifest.json', to: '../' },

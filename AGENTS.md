@@ -17,6 +17,22 @@ yarn workspace tms-studio build   # or: cd packages/tms-studio && yarn build
 yarn start                        # watch mode (webpack -w)
 ```
 
+## Type Checking
+
+The extension is written in TypeScript (strict). Babel strips the types when
+webpack and Jest run, so neither of them reports type errors: run the type
+check separately.
+
+```bash
+yarn workspace tms-studio typecheck   # vue-tsc: checks .ts and .vue files
+```
+
+- Vue components use `<script lang="ts">` with `defineComponent`, and type
+  Object, Array and Function props with `PropType`.
+- Shared types live in `src/common/types.ts` (recordings and functions),
+  `src/common/messages.ts` (extension messages) and `src/ui/types.ts` (UI state).
+- Avoid `any`. Where a cast is needed, add a comment saying why it holds.
+
 ## Test Commands
 
 ```bash
@@ -24,7 +40,7 @@ yarn start                        # watch mode (webpack -w)
 yarn jest packages/tms-studio --no-coverage
 
 # Run a single test file
-yarn jest packages/tms-studio/__tests__/common/selector-stability.spec.js --no-coverage
+yarn jest packages/tms-studio/__tests__/common/selector-stability.spec.ts --no-coverage
 
 # Update snapshots
 yarn jest -u

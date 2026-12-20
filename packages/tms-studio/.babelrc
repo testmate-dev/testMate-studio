@@ -1,4 +1,5 @@
 {
+  "presets": [["@babel/preset-typescript", { "allExtensions": true }]],
   "env": {
     "test": {
       "presets": [
