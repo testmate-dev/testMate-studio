@@ -15,6 +15,12 @@
 // KIND, either express or implied.  See the License for the
 // specific language governing permissions and limitations
 // under the License.
+//
+// Derived from Selenium IDE (https://github.com/SeleniumHQ/selenium-ide),
+// packages/side-recorder/src/content/record-handlers.js.
+// The original code is copyright its Selenium IDE authors, as stated
+// above. Changes and new code are copyright 2026 testMate. Both are
+// licensed under the Apache License, Version 2.0.
 
 import browser from 'webextension-polyfill'
 import LocatorBuilders from './locator-builders'

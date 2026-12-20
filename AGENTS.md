@@ -9,162 +9,84 @@
 
 ## Build Commands
 
-### Building All Packages
+The repo holds a single package, the browser extension in `packages/tms-studio`
+(webpack). Its build output goes to `packages/tms-studio/build/`.
+
 ```bash
-yarn build                    # Build root packages (recorder, postprocessor, commons)
-yarn workspaces foreach -p run build  # Build all workspaces
-```
-
-### Building Individual Packages
-```bash
-# Babel-based packages (most packages)
-yarn workspace tms-commons build
-yarn workspace tms-postprocessor build
-
-# Webpack-based package (browser extension)
-cd packages/tms-studio && yarn build
-
-# TypeScript package (includes type checking)
-cd packages/tms-model && yarn build
-```
-
-### Watching for Changes
-```bash
-yarn watch                    # Watch root packages
-yarn workspace tms-commons watch
-cd packages/tms-studio && yarn watch
+yarn workspace tms-studio build   # or: cd packages/tms-studio && yarn build
+yarn start                        # watch mode (webpack -w)
 ```
 
 ## Test Commands
 
-### Running Tests
 ```bash
 # Run all tests
-yarn test
+yarn jest packages/tms-studio --no-coverage
 
 # Run a single test file
-yarn jest packages/tms-postprocessor/__tests__/index.spec.js --no-coverage
-
-# Run tests matching a pattern
-yarn jest --testPathPattern="recorder"
+yarn jest packages/tms-studio/__tests__/common/selector-stability.spec.js --no-coverage
 
 # Update snapshots
 yarn jest -u
 ```
 
-### Note on Test Setup
-- Tests use Jest with Babel transpilation
-- Some packages require building dependencies first (tms-commons, tms-model)
-- Run `yarn workspace tms-commons build` before testing packages that depend on it
+## Reading diffs
+
+`git diff` output here gets huge: `packages/tms-studio/build/` is committed bundle
+output, and large deletions are common. Run `git diff --stat` first, then diff only
+the paths you need, leaving out the bundle:
+`git diff -- . ':!packages/tms-studio/build'`. If a diff is still large, write it to
+a scratch file and grep it instead of printing it.
 
 ## Code Style Guidelines
 
 Note: This project does not currently use ESLint or Prettier. Code style follows the conventions below.
 
 ### File Headers
-All source files must include the Apache 2.0 license header:
+The project is licensed under Apache 2.0 (`LICENSE`, `NOTICE`). Every source
+file needs a licence header, and a file that already has one keeps it as is.
+
+- **New files written by testMate** get the testMate header (use `/* */` in CSS
+  and `<!-- -->` in `.vue` and `.html` files):
 ```javascript
-// Licensed to the Software Freedom Conservancy (SFC) under one
-// or more contributor license agreements.  See the NOTICE file
-// distributed with this work for additional information
-// regarding copyright ownership.  The SFC licenses this file
-// to you under the Apache License, Version 2.0 (the
-// "License"); you may not use this file except in compliance
-// with the License.  You may obtain a copy of the License at
+// Copyright 2026 testMate
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
 //
 //   http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 ```
-
-### Naming Conventions
-- **Classes**: PascalCase (e.g., `Recorder`, `Playback`)
-- **Functions/variables**: camelCase (e.g., `parseLocator`, `userAgent`)
-- **Constants**: UPPER_SNAKE_CASE for truly constant values
-- **Files**: kebab-case for JS files (e.g., `record-handlers.js`)
+- **Files taken from Selenium IDE** keep their original header (usually the
+  Software Freedom Conservancy one), followed by a note saying where they came
+  from. A file copied unchanged says "Copied from Selenium IDE ...". When you
+  change one, turn its note into the "Derived from" form:
+```javascript
+// Derived from Selenium IDE (https://github.com/SeleniumHQ/selenium-ide),
+// packages/side-recorder/src/content/record-handlers.js.
+// The original code is copyright its Selenium IDE authors, as stated
+// above. Changes and new code are copyright 2026 testMate. Both are
+// licensed under the Apache License, Version 2.0.
+```
+- Never remove or edit an existing copyright or licence header.
+- Write "testMate" in notices, not "testmate.dev".
 
 ### JSDoc Comments
-Use JSDoc for all public APIs:
-```javascript
-/**
- * Parses a Selenium locator, returning its type and the unprefixed locator
- * string as an object.
- *
- * @param locator the locator to parse
- * @returns {{type: string, string: string}}
- */
-export function parseLocator(locator) { ... }
-```
-
-### Import Style
-- Use ES6 import syntax
-- Group imports: external first, then internal
-```javascript
-import browser from 'webextension-polyfill'
-import { handlers, observers } from './record-handlers'
-import { attach, detach } from './prompt-injector'
-```
-
-### Error Handling
-- Use descriptive error messages
-- Prefer specific error types (TypeError, Error)
-- Example: `throw new TypeError('Locator cannot be empty')`
-
-### Class Structure
-```javascript
-export default class Recorder {
-  constructor(window) {
-    this.window = window
-    this.eventListeners = {}
-    this.bindMethods()
-  }
-
-  bindMethods() {
-    this.recalculateFrameLocation = this.recalculateFrameLocation.bind(this)
-  }
-}
-```
-
-### Testing Patterns
-- Use Jest with snapshot testing
-- Test files: `__tests__/*.spec.js` or `**/*.spec.js`
-- Use `describe` and `it` blocks
-- Update snapshots with `yarn jest -u` when changes are intentional
-
-### TypeScript (tms-model only)
-- Strict mode enabled in tsconfig.json
-- Type checking: `cd packages/tms-model && yarn build` (runs tsc)
-- Use proper typing in function signatures
-- Follow existing patterns in `packages/tms-model/src/`
+Use JSDoc for all public APIs.
 
 ### Browser Extension (tms-studio)
 - Use `webextension-polyfill` for cross-browser compatibility
-- Content scripts, background scripts, and UI components in `src/content/`, `src/background/`, `src/ui/`
-
-## Package Structure
-
-```
-packages/
-├── tms-commons/     # Shared utilities and events
-├── tms-postprocessor/  # Recording postprocessing
-├── tms-studio/    # WebExtension recorder (webpack)
-├── tms-model/       # Data models (TypeScript)
-├── tms-runtime/     # Playback and execution
-├── tms-migrate/     # Format migrations
-├── tms-cli/         # Command-line interface
-├── tms-ide/         # IDE integration
-├── tms-testkit/     # Testing utilities
-└── tms-webdriver-testkit/  # WebDriver testing
-```
 
 ## Common Tasks
-
-### Adding a new package
-1. Create package in `packages/<package-name>/`
-2. Add `package.json` with name, scripts, dependencies
-3. Add to root `package.json` workspaces if needed
-4. Add build script using babel or webpack
 
 ### Running the extension
 ```bash
 cd packages/tms-studio && yarn build
-# Load the dist/ folder as unpacked extension in browser
+# Load packages/tms-studio/build/ as an unpacked extension in the browser
 ```
