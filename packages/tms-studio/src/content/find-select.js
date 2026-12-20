@@ -14,6 +14,9 @@
 // KIND, either express or implied.  See the License for the
 // specific language governing permissions and limitations
 // under the License.
+//
+// Copied from Selenium IDE (https://github.com/SeleniumHQ/selenium-ide),
+// packages/side-recorder/src/content/find-select.js.
 
 import browser from 'webextension-polyfill'
 import scrollIntoViewIfNeeded from 'scroll-into-view-if-needed'

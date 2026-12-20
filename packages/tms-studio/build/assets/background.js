@@ -117,6 +117,12 @@ __webpack_require__.r(__webpack_exports__);
 // KIND, either express or implied.  See the License for the
 // specific language governing permissions and limitations
 // under the License.
+//
+// Derived from Selenium IDE (https://github.com/SeleniumHQ/selenium-ide),
+// packages/side-recorder/src/background/recorder.js.
+// The original code is copyright its Selenium IDE authors, as stated
+// above. Changes and new code are copyright 2026 testMate. Both are
+// licensed under the Apache License, Version 2.0.
 class BackgroundRecorder{constructor(windowSession,record,recordOpensWindow,hasRecorded){// The only way to know if a tab is recordable is to assume it is, and verify it sends a record
 // In order to do that we need to optimistically attach the recorder to all tabs, and try to
 // remove it, even if it's in a priviledged tab
@@ -209,6 +215,9 @@ __webpack_require__.r(__webpack_exports__);
 // KIND, either express or implied.  See the License for the
 // specific language governing permissions and limitations
 // under the License.
+//
+// Copied from Selenium IDE (https://github.com/SeleniumHQ/selenium-ide),
+// packages/side-recorder/src/background/select.js.
 let selecting;function select(tabId){return new Promise((res,rej)=>{;(async()=>{if(selecting){await disableSelect();selecting.rej(new Error('Different call for selection sent'));// eslint-disable-next-line require-atomic-updates
 selecting=null;}await webextension_polyfill__WEBPACK_IMPORTED_MODULE_0___default().tabs.sendMessage(tabId,{action:'select',selecting:true});// eslint-disable-next-line require-atomic-updates
 selecting={tabId,res,rej};})();});}async function cancelSelect(){if(selecting){await disableSelect();// eslint-disable-next-line require-atomic-updates
@@ -309,6 +318,12 @@ __webpack_require__.r(__webpack_exports__);
 // KIND, either express or implied.  See the License for the
 // specific language governing permissions and limitations
 // under the License.
+//
+// Derived from Selenium IDE (https://github.com/SeleniumHQ/selenium-ide),
+// packages/side-recorder/src/background/window-session.js.
+// The original code is copyright its Selenium IDE authors, as stated
+// above. Changes and new code are copyright 2026 testMate. Both are
+// licensed under the Apache License, Version 2.0.
 class WindowSession{constructor(){// tabs opened during IDE session
 this.openedTabIds={};// number of tabs opened during IDE session (for select window #)
 this.openedTabCount={};// windows opened during IDE session
@@ -6486,6 +6501,12 @@ __webpack_require__.r(__webpack_exports__);
 // KIND, either express or implied.  See the License for the
 // specific language governing permissions and limitations
 // under the License.
+//
+// Derived from Selenium IDE (https://github.com/SeleniumHQ/selenium-ide),
+// packages/side-recorder/src/background/index.js.
+// The original code is copyright its Selenium IDE authors, as stated
+// above. Changes and new code are copyright 2026 testMate. Both are
+// licensed under the Apache License, Version 2.0.
 const STORAGE_KEY='tms:studioState';let socket=null;let socketListenersReady=false;const windowSession=new _window_session__WEBPACK_IMPORTED_MODULE_3__["default"]();const recordedSteps=[];// The recording's function library (definitions that recorded items call)
 const functionLibrary=[];const suggestions=new _suggestion_engine__WEBPACK_IMPORTED_MODULE_5__["default"]();let activeSessionId=null;let isRecording=false;let isPaused=false;let uiWindowId=null;function getSocket(){if(!socket){// WebSocket only: the default polling transport falls back to JSONP,
 // which needs `document` and breaks in Chrome's MV3 service worker.

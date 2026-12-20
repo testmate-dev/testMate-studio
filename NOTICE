@@ -1,0 +1,29 @@
+testMate Studio
+Copyright 2026 testMate
+
+The browser extension in packages/tms-studio is derived from Selenium IDE
+(https://github.com/SeleniumHQ/selenium-ide), mainly its side-recorder
+package, which carries the Selenium IDE v3 recorder. Selenium IDE is licensed
+under the Apache License, Version 2.0, as is testMate Studio; a copy is in
+LICENSE.
+
+Each source file taken from Selenium IDE keeps its original licence header and
+says where it came from. In files testMate changed, the original code is
+copyright its Selenium IDE authors, and the changes and new code are copyright
+2026 testMate. Files written by testMate carry a testMate header.
+
+These files can't hold comments, so they are listed here:
+packages/tms-studio/src/manifest.json, packages/tms-studio/package.json and
+packages/tms-studio/.babelrc are derived from the same files in
+packages/side-recorder and were changed by testMate in 2026.
+
+The NOTICE file of Selenium IDE follows.
+
+-------------------------------------------------------------------------------
+
+Copyright 2011-2016 Software Freedom Conservancy
+Copyright 2004-2011 Selenium committers
+Copyright 2016-2017 SideeX committers
+
+This software (SideeX 2) preserves several key features of Selenium IDE and provides a number of advanced improvements. The preserved source code is copyrighted by Software Freedom Conservancy (2011-2016) and Selenium committers (2004-2011). The extended part of source code is copyrighted by SideeX committers (2016-2017). 
+
