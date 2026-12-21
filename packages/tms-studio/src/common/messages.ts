@@ -20,6 +20,7 @@ import type {
   CommitTrigger,
   FieldContext,
   FunctionDefinition,
+  HistoryStatus,
   RecordingItem,
   Suggestion,
   Target,
@@ -84,7 +85,9 @@ export type StudioRequest =
   | { tmsStudio: 'status' }
   | { tmsStudio: 'steps' }
   | { tmsStudio: 'clear' }
-  | { tmsStudio: 'replaceSteps'; steps: unknown[]; functions?: unknown[] }
+  | { tmsStudio: 'replaceSteps'; steps: unknown[]; functions?: unknown[]; label?: string }
+  | { tmsStudio: 'undo' }
+  | { tmsStudio: 'redo' }
   | { tmsStudio: 'resolveSuggestion'; id: string; outcome: 'dismissed' | 'accepted' }
   | { tmsStudio: 'clearSiteData'; url: string }
 
@@ -101,6 +104,8 @@ export interface RecordingSnapshot {
   steps: RecordingItem[]
   functions: FunctionDefinition[]
   suggestion: Suggestion | null
+  // What undo and redo would do (TMD-15)
+  history: HistoryStatus
 }
 
 /** A notification from the background to the studio UI. */

@@ -103,3 +103,12 @@ export interface Suggestion {
 export type ApiResult<T extends object = object> =
   | ({ ok: true } & T)
   | { ok: false; error: string }
+
+/** What undo and redo would do (TMD-15). */
+export interface HistoryStatus {
+  canUndo: boolean
+  canRedo: boolean
+  // What undo or redo would change, e.g. "Delete 2 lines"
+  undoLabel: string | null
+  redoLabel: string | null
+}

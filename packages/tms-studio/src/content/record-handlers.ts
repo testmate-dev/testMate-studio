@@ -387,13 +387,10 @@ addHandler(
       if (mousedown && mousedown.target !== event.target && !(x + y)) {
         this.record('mouseDown', locatorBuilders.buildAll(targetOf(mousedown)), '')
         this.record('mouseUp', locatorBuilders.buildAll(eventTarget), '')
-      } else if (mousedown && mousedown.target === event.target) {
-        let target = locatorBuilders.buildAll(targetOf(mousedown))
-        // setTimeout(function() {
-        //     if (!self.clickLocator)
-        //         this.record("click", target, '');
-        // }.bind(this), 100);
       }
+      // A plain click (mousedown and mouseup on the same element) is recorded
+      // by the click handler. Selenium IDE built its locators here too, for
+      // code that had been commented out, which cost a whole build per click.
     }
     mousedown = undefined
     selectMousedown = undefined

@@ -69,6 +69,8 @@ interface PageCache {
   generated: Map<string, boolean>
   /** class -> how many elements have it */
   classCounts: Map<string, number>
+  /** whether the classes of a path have been counted in one pass */
+  allClassesCounted: boolean
   /** element -> pathSteps */
   pathSteps: Map<Element, BuilderPathStep[]>
   /** type + selector -> the only node found, or null */
@@ -81,9 +83,45 @@ function newPageCache(): PageCache {
     shapeCounts: null,
     generated: new Map(),
     classCounts: new Map(),
+    allClassesCounted: false,
     pathSteps: new Map(),
     singleMatch: new Map(),
   }
+}
+
+// The page cache of the event being recorded. Building the clicked element's
+// locators and then its container's in one event shares the page-wide
+// lookups; the page cannot change while the recorder's handler runs.
+let eventCache: PageCache | null = null
+
+/**
+ * Forgets the page-wide lookups. Called when the recorder starts handling an
+ * event, and in a microtask after they are first used, so they never outlive
+ * a change to the page.
+ */
+export function resetPageCache(): void {
+  eventCache = null
+}
+
+function currentPageCache(): PageCache {
+  if (!eventCache) {
+    eventCache = newPageCache()
+    queueMicrotask(resetPageCache)
+  }
+  return eventCache
+}
+
+// Each buildAll result -> the element it was built for
+const builtElements = new WeakMap<object, Element>()
+
+/**
+ * Returns the element a buildAll result was built for, so the element does
+ * not have to be found again from its locators.
+ *
+ * @param locators a buildAll result (anything else gives undefined)
+ */
+export function elementFor(locators: unknown): Element | undefined {
+  return locators && typeof locators === 'object' ? builtElements.get(locators) : undefined
 }
 
 /** A page cache whose page-wide counts have been taken. */
@@ -131,9 +169,14 @@ function cssString(value: string) {
   return String(value).replace(/["\\]/g, '\\$&').replace(/\n/g, '\\a ')
 }
 
+const XHTML_NAMESPACE = 'http://www.w3.org/1999/xhtml'
+
 export default class LocatorBuilders {
   window: Window
   cache: PageCache | null = null
+  // A locator already known to find its element first, so checking it again
+  // can be skipped; see positionXPath
+  knownMatch: { element: Element; locator: string } | null = null
 
   // Order listed dictates priority, e.g. the 1st listed is top priority
   static order: string[] = []
@@ -169,12 +212,51 @@ export default class LocatorBuilders {
   }
 
   buildAll(el: Element): BuiltLocator[] {
-    // Page-wide lookups are shared by the builders of this call only, since the
-    // page can change between calls
+    return this.withPageCache(() => {
+      const locators = this.buildAllUncached(el)
+      builtElements.set(locators, el)
+      return locators
+    })
+  }
+
+  /**
+   * Builds the first of the given strategies that finds the element, without
+   * running the others.
+   *
+   * @param el the element
+   * @param strategies builder names, in the order to try them
+   * @returns the locator and its strategy, or null when none finds it
+   */
+  buildFirst(el: Element, strategies: string[]): BuiltLocator | null {
+    return this.withPageCache(() => {
+      for (const name of strategies) {
+        try {
+          const locator = this.buildWith(name, el)
+          if (locator && this.findsElement(String(locator), el)) return [String(locator), name]
+        } catch (e) {
+          // a builder that fails is skipped, as in buildAll
+        }
+      }
+      return null
+    })
+  }
+
+  /**
+   * Tells whether a locator's first match is the element, which is what a
+   * built locator has to do to be kept.
+   */
+  findsElement(locator: string, el: Element): boolean {
+    const known = this.knownMatch
+    if (known && known.element === el && known.locator === locator) return true
+    return this.findElement(locator) == el
+  }
+
+  // Page-wide lookups are shared by the builders of one event; see eventCache
+  withPageCache<T>(build: () => T): T {
     const ownsCache = !this.cache
-    if (ownsCache) this.cache = newPageCache()
+    if (ownsCache) this.cache = currentPageCache()
     try {
-      return this.buildAllUncached(el)
+      return build()
     } finally {
       if (ownsCache) this.cache = null
     }
@@ -217,8 +299,7 @@ export default class LocatorBuilders {
           //Samit: The following is a quickfix for above commented code to stop exceptions on almost every locator builder
           //TODO: the builderName should NOT be used as a strategy name, create a feature to allow locatorBuilders to specify this kind of behaviour
           //TODO: Useful if a builder wants to capture a different element like a parent. Use the this.elementEquals
-          let fe = this.findElement(locator)
-          if (el == fe) {
+          if (this.findsElement(locator, el)) {
             locators.push([locator, finderName])
           }
         }
@@ -267,14 +348,41 @@ export default class LocatorBuilders {
   /**
    * Counts the elements with a class, once per buildAll call.
    */
-  classCount(name: string): number {
-    const counts = this.cache && this.cache.classCounts
+  classCount(name: string, element?: Element): number {
+    const cache = this.cache
+    const counts = cache && cache.classCounts
     const known = counts && counts.get(name)
     if (known !== undefined && known !== null) return known
-    const count = this.window.document.getElementsByClassName(name).length
+    const document = this.window.document
+    // Quirks-mode pages match class names ignoring case, so they are counted
+    // one by one as getElementsByClassName sees them
+    if (cache && element && !cache.allClassesCounted && document.compatMode !== 'BackCompat') {
+      // A path asks about every class of the element and its ancestors. On
+      // pages with hashed class names (Penpot) a search per class meant
+      // dozens of searches of the page per click, so those classes are all
+      // counted in one pass instead.
+      const wanted = new Map<string, number>()
+      for (let node: Element | null = element; node; node = node.parentElement) {
+        for (let i = 0; i < node.classList.length; i++) wanted.set(node.classList[i], 0)
+      }
+      const elements = document.getElementsByTagName('*')
+      for (let i = 0; i < elements.length; i++) {
+        const classes = elements[i].classList
+        for (let j = 0; j < classes.length; j++) {
+          const count = wanted.get(classes[j])
+          if (count !== undefined) wanted.set(classes[j], count + 1)
+        }
+      }
+      wanted.forEach((count, value) => cache.classCounts.set(value, count))
+      cache.allClassesCounted = true
+      const counted = cache.classCounts.get(name)
+      if (counted !== undefined) return counted
+    }
+    const count = document.getElementsByClassName(name).length
     if (counts) counts.set(name, count)
     return count
   }
+
 
   /**
    * Returns the element's position among siblings with the same tag, or null
@@ -328,7 +436,7 @@ export default class LocatorBuilders {
     // The rarest fixed class says the most about the element
     const classes = Array.from(element.classList || [])
       .filter(name => isStableClass(name) && !this.isGeneratedValue(name))
-      .map(name => ({ name, count: this.classCount(name) }))
+      .map(name => ({ name, count: this.classCount(name, element) }))
       .sort((a, b) => a.count - b.count)
     if (classes.length) {
       const name = classes[0].name
@@ -615,6 +723,103 @@ export default class LocatorBuilders {
       }
     }
     return index
+  }
+
+  /**
+   * Builds the xpath:position locator by evaluating each candidate path; see
+   * positionXPath, which gives the same result without the page searches.
+   */
+  positionXPathByEvaluate(e: Element, opt_contextNode?: Node | null): string | null {
+    let path = ''
+    let current: Node | null = e
+    while (current != null && current != opt_contextNode) {
+      let currentPath
+      if (current.parentNode != null) {
+        currentPath = this.relativeXPathFromParent(current)
+      } else {
+        currentPath = '/' + this.xpathHtmlElement(current.nodeName.toLowerCase())
+      }
+      path = currentPath + path
+      let locator = '/' + path
+      // findElement needs the strategy prefix; without it this never matched
+      if (e == this.findElement('xpath=' + locator)) {
+        return 'xpath=' + locator
+      }
+      current = current.parentNode
+    }
+    return null
+  }
+
+  /**
+   * Builds the xpath:position locator without asking the browser to search
+   * the page at each level. The builder wants the shortest path from an
+   * ancestor down to the element, such as //div[3]/button, whose first match
+   * in document order is the element. Evaluating every candidate path meant
+   * one search of the whole page per level, which blocked Firefox on large
+   * pages (Penpot) for seconds per click. Here the elements with the
+   * element's tag are collected once and walked up together, applying the
+   * same rules as the browser: a step matches HTML elements only, by name,
+   * and tag[n] means the n-th child of that name.
+   *
+   * @returns the locator, null when no path finds the element first (as
+   * the evaluated version returns), or undefined when the page is one this
+   * does not model, so the evaluated version should run instead
+   */
+  positionXPath(e: Element): string | null | undefined {
+    const document = this.window.document
+    // XHTML pages need the x: prefix, which the bundled library evaluates
+    if (document.contentType == 'application/xhtml+xml') return undefined
+    const levels: Element[] = []
+    for (let node: Element | null = e; node; node = node.parentElement) levels.push(node)
+    if (levels[levels.length - 1] !== document.documentElement) return undefined
+    // A prefixed name (o:p) would be parsed as a namespace prefix
+    if (levels.some(node => node.nodeName.includes(':'))) return undefined
+
+    const indexes = new Map<Element, number>()
+    const indexOf = (node: Element) => {
+      let index = indexes.get(node)
+      if (index === undefined) {
+        index = this.getNodeNbr(node)
+        indexes.set(node, index)
+      }
+      return index
+    }
+    // Unprefixed XPath name tests match only HTML elements in an HTML page
+    const matches = (node: Element | null, level: Element) =>
+      !!node &&
+      node.namespaceURI === XHTML_NAMESPACE &&
+      node.nodeName === level.nodeName &&
+      (indexOf(level) <= 0 || indexOf(node) === indexOf(level))
+
+    // Paths that reach an element no step can match (an SVG element) find
+    // nothing, so only the levels below it can be used
+    let usable = 0
+    while (usable < levels.length && levels[usable].namespaceURI === XHTML_NAMESPACE) usable++
+    if (usable === 0) return null
+
+    // A path of n levels finds an element when the element and its n - 1
+    // nearest ancestors match those levels. Only elements before the target
+    // in document order can be found before it, so the path needs one level
+    // more than any of them matches.
+    let length = 1
+    const sameTag = document.getElementsByTagName(e.nodeName.toLowerCase())
+    for (let i = 0; i < sameTag.length; i++) {
+      const node = sameTag[i]
+      if (node === e) break
+      let matched = 0
+      for (let current: Element | null = node; matched < usable && matches(current, levels[matched]); matched++) {
+        current = current!.parentElement
+      }
+      if (matched >= usable) return null
+      if (matched + 1 > length) length = matched + 1
+    }
+    let path = ''
+    for (let level = 0; level < length; level++) path = this.relativeXPathFromParent(levels[level]) + path
+    const locator = 'xpath=/' + path
+    // Evaluating a long //div/div/... path again took Firefox up to a
+    // second; this has just shown its first match is the element
+    this.knownMatch = { element: e, locator }
+    return locator
   }
 
   preciseXPath(xpath: string, e: Element): string {
@@ -915,24 +1120,11 @@ LocatorBuilders.add('xpath:href', function xpathHref(e) {
 })
 
 LocatorBuilders.add('xpath:position', function xpathPosition(e, opt_contextNode) {
-  let path = ''
-  let current: Node | null = e
-  while (current != null && current != opt_contextNode) {
-    let currentPath
-    if (current.parentNode != null) {
-      currentPath = this.relativeXPathFromParent(current)
-    } else {
-      currentPath = '/' + this.xpathHtmlElement(current.nodeName.toLowerCase())
-    }
-    path = currentPath + path
-    let locator = '/' + path
-    // findElement needs the strategy prefix; without it this never matched
-    if (e == this.findElement('xpath=' + locator)) {
-      return 'xpath=' + locator
-    }
-    current = current.parentNode
+  if (opt_contextNode == null) {
+    const found = this.positionXPath(e)
+    if (found !== undefined) return found
   }
-  return null
+  return this.positionXPathByEvaluate(e, opt_contextNode)
 })
 
 LocatorBuilders.add('xpath:innerText', function xpathInnerText(el) {

@@ -46,6 +46,26 @@ yarn jest packages/tms-studio/__tests__/common/selector-stability.spec.ts --no-c
 yarn jest -u
 ```
 
+## Performance Checks
+
+Every new feature needs a performance check in **both Firefox and
+Chromium/Chrome** before it's reported as done. Passing tests isn't enough:
+the content scripts run on every page the user records, and heavy pages such
+as Penpot will warn about a slow extension.
+
+- Measure before and after the change (against `master`), in both browsers.
+  Headless Firefox through geckodriver and headless Chromium through
+  chromedriver both work.
+- Use a large page, not a toy one: tens of thousands of elements, deep
+  nesting and hashed class names, like Penpot.
+- Measure what the user feels: recorded clicks (typical and worst), typing,
+  hovers, scrolling and DOM changes. Synthetic events are only recorded when
+  the bundle is built with `NODE_ENV=test`.
+- For background or UI features, time the work per action (for example one
+  recorded step or one edit) at realistic and large recording sizes.
+- Report the numbers for both browsers in a table. Call out any regression,
+  even a small one, and say if a target wasn't met.
+
 ## Reading diffs
 
 `git diff` output here gets huge: `packages/tms-studio/build/` is committed bundle

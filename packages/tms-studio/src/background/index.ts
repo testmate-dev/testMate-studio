@@ -31,6 +31,8 @@ import type { WindowSessionState } from './window-session'
 import { select, cancelSelect } from './select'
 import SuggestionEngine from './suggestion-engine'
 import type { SuggestionState } from './suggestion-engine'
+import EditHistory from './edit-history'
+import type { EditState, HistoryState } from './edit-history'
 import { isFunctionItem, migrateLegacyFunctions } from '../common/function-model'
 import { UI_WINDOW_SIZE_KEY, windowSizeToOpen } from '../common/ui-window'
 import { addMessageListener, asMessage } from '../common/messages'
@@ -81,6 +83,7 @@ interface SavedState {
   recordedSteps: unknown[]
   functions: FunctionDefinition[]
   suggestions: SuggestionState
+  history: HistoryState
   activeSessionId: string | null
   isPaused: boolean
   isRecording: boolean
@@ -99,6 +102,8 @@ const recordedSteps: RecordingItem[] = []
 // The recording's function library (definitions that recorded items call)
 const functionLibrary: FunctionDefinition[] = []
 const suggestions = new SuggestionEngine()
+// Undo and redo (TMD-15)
+const history = new EditHistory()
 let activeSessionId: string | null = null
 let isRecording = false
 let isPaused = false
@@ -163,6 +168,7 @@ const snapshotState = (): SavedState => ({
   recordedSteps: recordedSteps.slice(),
   functions: functionLibrary.slice(),
   suggestions: suggestions.serialize(),
+  history: history.serialize(),
   activeSessionId,
   isPaused,
   isRecording,
@@ -233,6 +239,7 @@ async function restoreState() {
     if (!saved || !Array.isArray(saved.recordedSteps)) return
 
     // Steps recorded while restore was in flight came after the saved ones
+    const recordedDuringRestore = recordedSteps.length > 0
     const migrated = migrateLegacyFunctions(
       saved.recordedSteps,
       Array.isArray(saved.functions) ? saved.functions : []
@@ -240,6 +247,9 @@ async function restoreState() {
     recordedSteps.unshift(...migrated.items)
     functionLibrary.unshift(...migrated.functions)
     suggestions.restore(saved.suggestions)
+    // The saved history does not know about lines recorded since
+    if (recordedDuringRestore) history.reset()
+    else history.restore(saved.history)
     activeSessionId = saved.activeSessionId || null
     isPaused = saved.isPaused || false
     isRecording = saved.isRecording || false
@@ -286,9 +296,11 @@ const record = (
   }
   // Field context is studio-only; the socket payload keeps its existing shape
   const sanitizedContext = sanitizeContext(context)
+  const before = editState()
   recordedSteps.push(
     sanitizedContext ? { ...payload.payload, context: sanitizedContext } : payload.payload
   )
+  history.record(`Record ${command}`, before, editState())
   suggestions.afterRecord(recordedSteps, functionLibrary)
   syncSessionState()
   notifyUiUpdate('record')
@@ -572,19 +584,55 @@ const steps = (): ApiResult<RecordingSnapshot> => ({
   steps: recordedSteps.slice(),
   functions: functionLibrary.slice(),
   suggestion: suggestions.suggestion,
+  history: history.status(),
 })
+
+/** The lines and library, as undo and redo see them. */
+const editState = (): EditState => ({
+  items: recordedSteps.slice(),
+  functions: functionLibrary.slice(),
+})
+
+const setEditState = (state: EditState) => {
+  recordedSteps.length = 0
+  recordedSteps.push(...state.items)
+  functionLibrary.length = 0
+  functionLibrary.push(...state.functions)
+}
 
 const resetRecording = () => {
   recordedSteps.length = 0
   functionLibrary.length = 0
   suggestions.reset()
+  history.reset()
 }
 
+// Clear can be undone, so only the lines go; the history stays
 const clear = (): ApiResult => {
-  resetRecording()
-  clearSavedState()
+  const before = editState()
+  recordedSteps.length = 0
+  functionLibrary.length = 0
+  suggestions.reset()
+  const changed = history.record('Clear', before, editState())
+  if (changed) persistState()
+  else clearSavedState()
   notifyUiUpdate('clear')
   return { ok: true }
+}
+
+const undoOrRedo = (direction: 'undo' | 'redo'): ApiResult<RecordingSnapshot> => {
+  const next = direction === 'undo' ? history.undo(editState()) : history.redo(editState())
+  if (!next) {
+    // Nothing to do, or the history was reset because it no longer matched
+    syncSessionState()
+    notifyUiUpdate(direction)
+    return { ok: false, error: `Nothing to ${direction}.` }
+  }
+  setEditState(next)
+  suggestions.afterReplace(recordedSteps, functionLibrary)
+  persistState()
+  notifyUiUpdate(direction)
+  return steps()
 }
 
 const CONTEXT_STRING_FIELDS = [
@@ -696,7 +744,11 @@ const sanitizeFunction = (fn: unknown): FunctionDefinition | null => {
   }
 }
 
-const replaceSteps = (nextSteps: unknown, nextFunctions: unknown): ApiResult<RecordingSnapshot> => {
+const replaceSteps = (
+  nextSteps: unknown,
+  nextFunctions: unknown,
+  label = 'Edit'
+): ApiResult<RecordingSnapshot> => {
   if (!Array.isArray(nextSteps)) {
     return { ok: false, error: 'Steps payload must be an array.' }
   }
@@ -706,6 +758,7 @@ const replaceSteps = (nextSteps: unknown, nextFunctions: unknown): ApiResult<Rec
     Array.isArray(nextFunctions) ? nextFunctions : functionLibrary
   )
   const library = migrated.functions.map(sanitizeFunction).filter(isPresent)
+  const before = editState()
   functionLibrary.length = 0
   functionLibrary.push(...library)
   recordedSteps.length = 0
@@ -713,6 +766,7 @@ const replaceSteps = (nextSteps: unknown, nextFunctions: unknown): ApiResult<Rec
     const sanitized = sanitizeItem(item)
     if (sanitized) recordedSteps.push(sanitized)
   })
+  history.record(label, before, editState())
   suggestions.afterReplace(recordedSteps, functionLibrary)
   persistState()
   notifyUiUpdate('replaceSteps')
@@ -880,7 +934,16 @@ const handleStudioMessage = (message: StudioRequest): Promise<ApiResult> | undef
     case 'clear':
       return Promise.resolve(clear())
     case 'replaceSteps':
-      return Promise.resolve(replaceSteps(message.steps, message.functions))
+      return Promise.resolve(
+        replaceSteps(
+          message.steps,
+          message.functions,
+          typeof message.label === 'string' && message.label ? message.label : undefined
+        )
+      )
+    case 'undo':
+    case 'redo':
+      return Promise.resolve(undoOrRedo(message.tmsStudio))
     case 'resolveSuggestion':
       return Promise.resolve(resolveSuggestion(message.id, message.outcome))
     case 'clearSiteData':
@@ -898,6 +961,8 @@ const api = {
   clear,
   clearSiteData,
   replaceSteps,
+  undo: () => undoOrRedo('undo'),
+  redo: () => undoOrRedo('redo'),
   resolveSuggestion,
 }
 globalThis.tmsApi = api
