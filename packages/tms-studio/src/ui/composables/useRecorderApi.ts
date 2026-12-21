@@ -35,7 +35,9 @@ interface StudioArguments {
   status: []
   steps: []
   clear: []
-  replaceSteps: [steps: RecordingItem[], functions?: FunctionDefinition[]]
+  replaceSteps: [steps: RecordingItem[], functions?: FunctionDefinition[], label?: string]
+  undo: []
+  redo: []
   resolveSuggestion: [id: string, outcome: 'dismissed' | 'accepted']
 }
 
@@ -49,6 +51,8 @@ interface StudioResults {
   steps: ApiResult<RecordingSnapshot>
   clear: ApiResult
   replaceSteps: ApiResult<RecordingSnapshot>
+  undo: ApiResult<RecordingSnapshot>
+  redo: ApiResult<RecordingSnapshot>
   resolveSuggestion: ApiResult
 }
 
@@ -72,6 +76,7 @@ function requestFor<M extends StudioMethod>(method: M, args: StudioArguments[M])
         tmsStudio: 'replaceSteps',
         steps: JSON.parse(JSON.stringify(call.args[0])),
         functions: JSON.parse(JSON.stringify(call.args[1] || [])),
+        label: call.args[2],
       }
     case 'resolveSuggestion':
       return { tmsStudio: 'resolveSuggestion', id: call.args[0], outcome: call.args[1] }

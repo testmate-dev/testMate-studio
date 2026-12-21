@@ -109,27 +109,19 @@ button:disabled {
   border-radius: 10px;
   border: 1px solid #e2ddd5;
   background: #fff;
-  opacity: 0;
-  transform: translateY(-6px);
-  max-height: 0;
-  overflow: hidden;
-  pointer-events: none;
-  transition: opacity 180ms ease, transform 220ms ease, max-height 220ms ease,
-    margin 220ms ease, padding 220ms ease;
 }
 
-.bulk-actions.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-  max-height: 60px;
-  pointer-events: auto;
+/* Separates undo and redo from the actions on selected lines */
+.bulk-divider {
+  width: 1px;
+  align-self: stretch;
+  margin: 2px 2px;
+  background: #e2ddd5;
 }
 
-.bulk-actions:not(.is-visible) {
-  margin: 0;
-  padding-top: 0;
-  padding-bottom: 0;
-  border-width: 0;
+.bulk-icon-btn.bulk-history {
+  color: #6b6257;
+  background: #f8f6f2;
 }
 
 .bulk-icon-btn {
@@ -185,10 +177,6 @@ button:disabled {
   display: inline-flex;
 }
 
-.bulk-function-wrap[hidden] {
-  display: none;
-}
-
 .bulk-icon-btn.bulk-function {
   width: auto;
   padding: 0 8px;
@@ -206,12 +194,6 @@ button:disabled {
   font-family: Georgia, 'Times New Roman', serif;
   font-style: italic;
   font-size: 14px;
-}
-
-.bulk-icon-btn.bulk-close {
-  margin-left: auto;
-  color: #6b6257;
-  background: #f8f6f2;
 }
 
 .steps {

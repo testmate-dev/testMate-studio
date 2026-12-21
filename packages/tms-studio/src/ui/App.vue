@@ -27,7 +27,7 @@
   />
 
   <BulkActions
-    :show-bulk-bar="showBulkBar"
+    :history="history"
     :has-selected-steps="hasSelectedSteps"
     :can-create-function="!createFunctionBlocker"
     :create-function-title="createFunctionBlocker || 'Create function from selected'"
@@ -39,7 +39,8 @@
     @cut-selected="cutSelectedSteps"
     @create-function="openCreateFunctionModal"
     @paste-click="onPasteClick"
-    @hide="hideBulkActions"
+    @undo="undo"
+    @redo="redo"
   />
 
   <StepList
@@ -106,6 +107,8 @@ import {
   faPaste,
   faPenToSquare,
   faPlus,
+  faRotateLeft,
+  faRotateRight,
   faScissors,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons'
@@ -124,6 +127,7 @@ import type { Bindings } from '../common/function-model'
 import type {
   CallArguments,
   FunctionDefinition,
+  HistoryStatus,
   RecordedLine,
   RecordingItem,
   Suggestion,
@@ -164,11 +168,17 @@ export default defineComponent({
     // The recording's function library; items call these definitions
     const functions = ref<FunctionDefinition[]>([])
     const suggestion = ref<Suggestion | null>(null)
+    // What undo and redo would do (TMD-15)
+    const history = ref<HistoryStatus>({
+      canUndo: false,
+      canRedo: false,
+      undoLabel: null,
+      redoLabel: null,
+    })
     const selectedStepIds = reactive(new Set<string>())
     const copiedSteps = ref<RecordingItem[]>([])
     const copiedSourceStepIds = reactive(new Set<string>())
     const isPasteMode = ref(false)
-    const isBulkActionsHidden = ref(false)
     const stepIdCounter = ref(1)
     const draggingStepId = ref<string | null>(null)
     const dragStartOrder = ref('')
@@ -203,6 +213,8 @@ export default defineComponent({
       pen: icon(faPenToSquare).html.join(''),
       caretDown: icon(faCaretDown).html.join(''),
       caretRight: icon(faCaretRight).html.join(''),
+      undo: icon(faRotateLeft).html.join(''),
+      redo: icon(faRotateRight).html.join(''),
     }
 
     const statusText = computed(() => {
@@ -210,16 +222,6 @@ export default defineComponent({
       return status.isPaused ? 'Paused' : 'Recording'
     })
     const hasSelectedSteps = computed(() => selectedStepIds.size > 0)
-    const showBulkBar = computed(
-      () =>
-        (hasSelectedSteps.value || copiedSteps.value.length > 0) &&
-        !isBulkActionsHidden.value
-    )
-
-    const hideBulkActions = () => {
-      isBulkActionsHidden.value = true
-      isPasteMode.value = false
-    }
 
     const stepKey = (step: RecordedLine) =>
       JSON.stringify([
@@ -315,18 +317,20 @@ export default defineComponent({
         uiSteps.value = assignUiIds(stepsRes.steps)
         functions.value = stepsRes.functions || []
         suggestion.value = stepsRes.suggestion || null
+        if (stepsRes.history) history.value = stepsRes.history
         syncSelectionWithSteps()
       }
     }
 
     // Saves the lines and the library; definitions nothing calls any more
-    // (including from copied lines waiting to be pasted) are dropped
-    const persistSteps = async () => {
+    // (including from copied lines waiting to be pasted) are dropped. The
+    // label names the change in the undo history, e.g. "Delete line".
+    const persistSteps = async (label: string) => {
       const library = reachableFunctions(functions.value, [
         ...uiSteps.value,
         ...copiedSteps.value,
       ]).map(serializeFunction)
-      const result = await callBg('replaceSteps', serializeSteps(), library)
+      const result = await callBg('replaceSteps', serializeSteps(), library, label)
       if (!result || !result.ok) {
         alert((result && !result.ok && result.error) || 'Failed to save steps.')
         return false
@@ -377,7 +381,6 @@ export default defineComponent({
       copiedSteps.value = []
       copiedSourceStepIds.clear()
       isPasteMode.value = false
-      isBulkActionsHidden.value = true
       await refresh()
     }
 
@@ -387,7 +390,7 @@ export default defineComponent({
       const prev = uiSteps.value.slice()
       uiSteps.value.splice(index, 1)
       selectedStepIds.delete(stepId)
-      const ok = await persistSteps()
+      const ok = await persistSteps('Delete line')
       if (!ok) uiSteps.value = prev
     }
 
@@ -414,9 +417,6 @@ export default defineComponent({
         selectedStepIds.add(stepId)
       }
       selectionAnchorId = stepId
-      if (selectedStepIds.size > 0) {
-        isBulkActionsHidden.value = false
-      }
     }
 
     const deleteSelectedSteps = async () => {
@@ -425,7 +425,7 @@ export default defineComponent({
       const prev = uiSteps.value.slice()
       uiSteps.value = uiSteps.value.filter(step => !selected.has(step._uiId))
       selectedStepIds.clear()
-      const ok = await persistSteps()
+      const ok = await persistSteps(selected.size === 1 ? 'Delete line' : `Delete ${selected.size} lines`)
       if (!ok) uiSteps.value = prev
     }
 
@@ -440,7 +440,6 @@ export default defineComponent({
         .map(serializeItem)
       selectedStepIds.clear()
       isPasteMode.value = false
-      isBulkActionsHidden.value = false
     }
 
     const cutSelectedSteps = async () => {
@@ -449,7 +448,7 @@ export default defineComponent({
       const selected = new Set(copiedSourceStepIds)
       const prev = uiSteps.value.slice()
       uiSteps.value = uiSteps.value.filter(step => !selected.has(step._uiId))
-      const ok = await persistSteps()
+      const ok = await persistSteps('Cut')
       if (!ok) {
         uiSteps.value = prev
         copiedSteps.value = []
@@ -466,7 +465,7 @@ export default defineComponent({
       uiSteps.value.splice(insertAt, 0, ...newSteps)
       isPasteMode.value = false
       copiedSourceStepIds.clear()
-      const ok = await persistSteps()
+      const ok = await persistSteps('Paste')
       if (!ok) uiSteps.value = prev
     }
 
@@ -474,7 +473,6 @@ export default defineComponent({
     // insert markers on each line (its tooltip reads "Cancel paste mode").
     const onPasteClick = () => {
       isPasteMode.value = !isPasteMode.value
-      if (isPasteMode.value) isBulkActionsHidden.value = false
     }
 
     const selectedIndices = computed(() =>
@@ -498,12 +496,12 @@ export default defineComponent({
         (item): item is UiCall => isFunctionItem(item) && item._uiId === callId
       )
 
-    const updateCall = async (callId: string, changes: Partial<UiCall>) => {
+    const updateCall = async (callId: string, changes: Partial<UiCall>, label: string) => {
       const prev = uiSteps.value
       uiSteps.value = uiSteps.value.map(item =>
         item._uiId === callId && isFunctionItem(item) ? { ...item, ...changes } : item
       )
-      const ok = await persistSteps()
+      const ok = await persistSteps(label)
       if (!ok) uiSteps.value = prev
     }
 
@@ -571,7 +569,7 @@ export default defineComponent({
       functions.value = nextFunctions
       uiSteps.value = next
       selectedStepIds.clear()
-      const ok = await persistSteps()
+      const ok = await persistSteps('Create function')
       if (!ok) {
         uiSteps.value = prevSteps
         functions.value = prevFunctions
@@ -673,7 +671,7 @@ export default defineComponent({
       uiSteps.value = result.items as UiItem[]
       functions.value = result.functions
       copiedSteps.value = result.copied
-      const ok = await persistSteps()
+      const ok = await persistSteps('Edit function')
       if (!ok) {
         uiSteps.value = prev.items
         functions.value = prev.functions
@@ -693,7 +691,7 @@ export default defineComponent({
     const toggleFunctionCollapsed = async (callId: string) => {
       const call = findCall(callId)
       if (!call) return
-      await updateCall(callId, { collapsed: !call.collapsed })
+      await updateCall(callId, { collapsed: !call.collapsed }, 'Collapse function')
     }
 
     const renameFunction = async (callId: string, name: string) => {
@@ -703,7 +701,7 @@ export default defineComponent({
       functions.value = functions.value.map(fn =>
         fn.id === call.functionId ? { ...fn, name } : fn
       )
-      const ok = await persistSteps()
+      const ok = await persistSteps('Rename function')
       if (!ok) functions.value = prev
     }
 
@@ -736,7 +734,7 @@ export default defineComponent({
       if (argumentEditor.value && argumentEditor.value.callId === callId) closeArgumentEditor()
       const call = findCall(callId)
       if (!call || sameArguments(call.arguments || {}, args)) return
-      await updateCall(callId, { arguments: { ...args } })
+      await updateCall(callId, { arguments: { ...args } }, 'Edit arguments')
     }
 
     // Adds a call to the end of the steps, then asks for its values
@@ -749,7 +747,7 @@ export default defineComponent({
         { type: 'function', id, functionId, collapsed: false, arguments: {}, _uiId: id },
       ]
       openArgumentEditor(id)
-      const ok = await persistSteps()
+      const ok = await persistSteps('Insert function')
       if (!ok) {
         uiSteps.value = prev
         closeArgumentEditor()
@@ -762,7 +760,6 @@ export default defineComponent({
       selectedStepIds.clear()
       uiSteps.value.slice(start, end + 1).forEach(item => selectedStepIds.add(item._uiId))
       selectionAnchorId = null
-      isBulkActionsHidden.value = false
     }
 
     const wrapName = (functionIds: string[]) => {
@@ -787,7 +784,7 @@ export default defineComponent({
         const prev = uiSteps.value
         uiSteps.value = replaceRangesWithCalls(uiSteps.value, [current], current.functionId)
         selectedStepIds.clear()
-        const ok = await persistSteps()
+        const ok = await persistSteps('Use function')
         if (!ok) uiSteps.value = prev
         return
       }
@@ -860,7 +857,45 @@ export default defineComponent({
       document.body.classList.remove('dragging')
       document.removeEventListener('mousemove', onDragMove)
       document.removeEventListener('mouseup', finishDrag)
-      if (changed) await persistSteps()
+      if (changed) await persistSteps('Move line')
+    }
+
+    // === Undo and redo (TMD-15) ===
+
+    let historyBusy = false
+    const undoOrRedo = async (direction: 'undo' | 'redo') => {
+      if (historyBusy || isDragging.value) return
+      historyBusy = true
+      try {
+        // The call being edited may not exist afterwards
+        argumentEditor.value = null
+        await callBg(direction)
+        await refresh()
+      } finally {
+        historyBusy = false
+      }
+    }
+    const undo = () => undoOrRedo('undo')
+    const redo = () => undoOrRedo('redo')
+
+    const isTextField = (target: EventTarget | null) =>
+      target instanceof HTMLElement &&
+      (target.isContentEditable || !!target.closest('input, textarea, select'))
+
+    // Ctrl/Cmd+Z undoes; Ctrl/Cmd+Shift+Z and Ctrl+Y redo. Text fields keep
+    // their own undo, and modals have nothing to undo.
+    const onHistoryKeydown = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.altKey) return
+      if (isTextField(event.target) || showModal.value || functionModal.show) return
+      const key = event.key.toLowerCase()
+      if (key === 'z') {
+        event.preventDefault()
+        if (event.shiftKey) redo()
+        else undo()
+      } else if (key === 'y' && !event.shiftKey) {
+        event.preventDefault()
+        redo()
+      }
     }
 
     const startDrag = (event: MouseEvent, stepId: string) => {
@@ -877,18 +912,23 @@ export default defineComponent({
     onMounted(async () => {
       removeUpdateListener = onUpdated(() => refresh())
       window.addEventListener('blur', finishDrag)
+      document.addEventListener('keydown', onHistoryKeydown)
       await refresh()
     })
 
     onUnmounted(() => {
       if (removeUpdateListener) removeUpdateListener()
       window.removeEventListener('blur', finishDrag)
+      document.removeEventListener('keydown', onHistoryKeydown)
       document.removeEventListener('mousemove', onDragMove)
       document.removeEventListener('mouseup', finishDrag)
     })
 
     return {
       icons,
+      history,
+      undo,
+      redo,
       uiSteps,
       functions,
       suggestion,
@@ -907,13 +947,11 @@ export default defineComponent({
       isRecording: computed(() => status.isRecording),
       isPaused: computed(() => status.isPaused),
       hasSelectedSteps,
-      showBulkBar,
       showModal,
       startUrl,
       clearSiteData,
       confirmStartDisabled,
       openModal,
-      hideBulkActions,
       closeModal,
       confirmStart,
       togglePause,

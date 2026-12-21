@@ -26,7 +26,7 @@ import type { Runtime } from 'webextension-polyfill'
 import {handlers, observers} from './record-handlers'
 import type {RecordEventHandler, ObserverEntry} from './record-handlers'
 import {attach, detach} from './prompt-injector'
-import LocatorBuilders from './locator-builders'
+import LocatorBuilders, {elementFor, resetPageCache} from './locator-builders'
 import {FormCommitWatcher, getFieldContext, resolveField} from './form-context'
 import {addMessageListener, asMessage} from '../common/messages'
 import type {BackgroundMessage, ContentMessage} from '../common/messages'
@@ -102,7 +102,11 @@ export default class Recorder {
 			const message: ContentMessage = {formCommit: true, ...commit}
 			browser.runtime.sendMessage(message).catch(() => {
 			})
-		}, this.buildGroupLocator)
+		}, container => {
+			// Its submit handler is an event of its own
+			resetPageCache()
+			return this.buildGroupLocator(container)
+		})
 		this.recalculateFrameLocation = this.recalculateFrameLocation.bind(this)
 		this.attachRecorderHandler = this.attachRecorderHandler.bind(this)
 		this.detachRecorderHandler = this.detachRecorderHandler.bind(this)
@@ -218,7 +222,11 @@ export default class Recorder {
 			return undefined
 		}
 		try {
-			const element = this.locatorBuilders.findElement(target[0][0])
+			// The element the locators were built for, unless the page has
+			// dropped it since; finding it again from a locator can mean a
+			// search of the whole page
+			const built = elementFor(target)
+			const element = built && built.isConnected ? built : this.locatorBuilders.findElement(target[0][0])
 			if (!element || element.nodeType !== 1) return undefined
 			const context = getFieldContext(element, this.buildGroupLocator)
 			this.formCommitWatcher.track(resolveField(element), context)
@@ -236,11 +244,10 @@ export default class Recorder {
 		// Prefer locators that describe the container itself over css:finder,
 		// which on utility-class pages (Tailwind) gives keys like css=.gap-8
 		// that change as the page changes
+		// Only the strategies it picks from are built, not all of them
+		const found = this.locatorBuilders.buildFirst(container, GROUP_LOCATOR_ORDER)
+		if (found) return found[0]
 		const locators = this.locatorBuilders.buildAll(container)
-		for (const strategy of GROUP_LOCATOR_ORDER) {
-			const found = locators.find(([, name]) => name === strategy)
-			if (found) return found[0]
-		}
 		return locators.length ? locators[0][0] : ''
 	}
 
@@ -299,15 +306,23 @@ export default class Recorder {
 				const handlers = Recorder.eventHandlers[eventKey]
 				this.eventListeners[eventKey] = []
 				for (let i = 0; i < handlers.length; i++) {
-					// Keep the bound listener so detach() can remove the same reference
-					const listener = handlers[i].bind(this)
+					// Keep the listener so detach() can remove the same reference.
+					// Each event starts with fresh page-wide lookups.
+					const handler = handlers[i]
+					const listener = (event: Event) => {
+						resetPageCache()
+						return handler.call(this, event)
+					}
 					this.window.document.addEventListener(eventName, listener, capture)
 					this.eventListeners[eventKey].push(listener)
 				}
 			}
 			for (let observerName in Recorder.mutationObservers) {
 				const {callback, config} = Recorder.mutationObservers[observerName]
-				const observer = new MutationObserver(callback.bind(this))
+				const observer = new MutationObserver(mutations => {
+					resetPageCache()
+					callback.call(this, mutations)
+				})
 				observer.observe(this.window.document.body, config)
 				this.mutationObservers[observerName] = observer
 			}
